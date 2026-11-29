@@ -3,12 +3,13 @@
 Roadmap generated from GitHub label state by the Loom Guide role.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-11-28T14:51:59Z (snapshot; compare against live labels)_
+_Generated: 2026-11-29T21:34:18Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
 - **#241**: chore: resync installed Loom surfaces *(held: merge-gate/kept-set files changed; resync waiver not eligible (title not chore(loom): resync installed Loom to vX))*
+- **#243**: chore(loom): resync installed Loom to v0.20.59 *(held: champion critical-file hold)*
 
 ## Very Important
 
@@ -52,6 +53,7 @@ _None._
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
 - **#241**: chore: resync installed Loom surfaces *(held: merge-gate/kept-set files changed; resync waiver not eligible (title not chore(loom): resync installed Loom to vX))*
+- **#243**: chore(loom): resync installed Loom to v0.20.59 *(held: champion critical-file hold)*
 
 ## Proposed
 
@@ -77,14 +79,14 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 1 |
+| Operator merge-risk holds | 2 |
 | Very important | 1 |
 | Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 10 |
 | PRs awaiting review | 0 |
-| Approved PRs awaiting merge | 1 |
+| Approved PRs awaiting merge | 2 |
 | Curated | 7 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |

@@ -3,6 +3,10 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Loom Guide role.
 
+### 2026-11-30
+
+- **PR #241**: chore: resync installed Loom surfaces
+
 ### 2026-11-27
 
 - **PR #239**: docs: record first ACT4 run in README and re-attest item 10

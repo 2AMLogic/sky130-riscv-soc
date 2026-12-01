@@ -5,6 +5,8 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-01
 
+- **PR #251**: docs: prune completed Now items and stale blockers from docs/ROADMAP.md
+- **Issue #250** (closed): Remove stale completed items and self-contradictions from docs/ROADMAP.md
 - **PR #246**: chore(loom): resync installed Loom to v0.20.59
 
 ### 2026-11-30

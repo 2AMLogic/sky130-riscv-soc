@@ -24,15 +24,14 @@ async def clocks(dut, n):
 
 
 async def capture_frame(dut, bit=BIT, timeout=200):
-    """Wait for a start bit on txd_o, then return (start, data byte, stop, bit-edge spacings)."""
+    """Wait for a start bit on txd_o, then return the 10 sampled bits (start, 8 data bits LSB first, stop)."""
     for _ in range(timeout):
         if int(dut.txd_o.value) == 0:
             break
         await FallingEdge(dut.clk_i)
     else:
         raise AssertionError("no start bit")
-    bits, spacings, last = [], [], int(dut.txd_o.value)
-    run = 0
+    bits = []
     # sample each bit in its middle, and check every bit lasts exactly `bit` clocks
     for i in range(10):
         vals = []

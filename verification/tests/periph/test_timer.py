@@ -5,7 +5,6 @@ from cocotb.triggers import FallingEdge
 from periph_bus import Bus
 
 TIME_LO, TIME_HI, CMP_LO, CMP_HI = 0x00, 0x04, 0x08, 0x0C
-M64 = (1 << 64) - 1
 
 
 async def setup(dut):

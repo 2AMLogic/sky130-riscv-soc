@@ -3,6 +3,13 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Loom Guide role.
 
+## Entries
+
+### 2026-12-02
+
+- **PR #260**: test: remove dead helper, unused locals and duplicate unmapped addresses
+- **Issue #257** (closed): Remove dead test helper, unused locals, and duplicate UNMAPPED addresses across verification/
+
 ### 2026-12-01
 
 - **PR #251**: docs: prune completed Now items and stale blockers from docs/ROADMAP.md

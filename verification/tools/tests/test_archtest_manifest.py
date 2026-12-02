@@ -16,8 +16,8 @@ import os
 import shutil
 import struct
 import subprocess
-import tarfile
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,6 +25,19 @@ from pathlib import Path
 MANIFEST = Path(__file__).resolve().parents[1] / "archtest_manifest.py"
 
 COMMIT = "00112233445566778899aabbccddeeff00112233"
+PATCH_PIN = "9929db1c3a84f90f808f39f21678d9cd98776147"
+SM_PATH = "generators/testgen/src/testgen/priv/extensions/Sm.py"
+OLD_GUARD = "#ifdef RVMODEL_MTIME_ADDRESS"
+NEW_GUARD = "#if defined(RVMODEL_MTIME_ADDRESS) && (defined(ZICNTR_SUPPORTED) || defined(UDB_TIME_CSR_IMPLEMENTED))"
+# Sm.py:1477-1483 from the pinned import, including the hunk's context.
+SM_EXCERPT = '''    )
+    lines.extend(
+        [
+            "#ifdef RVMODEL_MTIME_ADDRESS",
+            f"LI(x{r1}, 42)        # value to write to mtime",
+            f"LA(x{r2}, RVMODEL_MTIME_ADDRESS)        # load address of mtime",
+            f"SREG x{r1}, 0(x{r2})        # write mtime = 42 using memory-mapped I/O",
+'''
 RAM_ORIGIN = 0x10000000
 RAM_LENGTH = 0x80000
 TEST_BASE = 0x10004000
@@ -84,7 +97,7 @@ class Fixture:
             [sys.executable, "-I", str(MANIFEST), str(self.out / "selection.json"), str(self.out / "work"),
              str(self.out), str(self.out / "dut" / "link.ld"), str(self.out / "request.json"),
              str(self.out / "bin" / "objcopy"), str(self.out / "lock.json"), str(self.listing)],
-            capture_output=True, text=True)
+            check=False, capture_output=True, text=True)
 
     def manifest(self):
         return json.loads((self.out / "manifest.json").read_text())
@@ -121,7 +134,7 @@ class ConsistentBuild(unittest.TestCase):
         self.assertEqual(test["image_sha256"], hashlib.sha256(image.read_bytes()).hexdigest())
         self.assertEqual(image.parent, self.fx.out / "images" / "rv32i" / "I")
 
-    def test_cold_builder_uses_the_fetched_directory_and_lock(self):
+    def build_fixture(self, pin, source=SM_EXCERPT):
         root = self.fx.root / "checkout"
         scripts = root / "scripts"
         tools = root / "verification" / "tools"
@@ -131,21 +144,27 @@ class ConsistentBuild(unittest.TestCase):
             directory.mkdir(parents=True)
         for name in ("build-archtest.sh", "fetch-arch-test.sh", "fetch-import.sh"):
             shutil.copy(MANIFEST.parents[2] / "scripts" / name, scripts)
+        patches = MANIFEST.parents[2] / "scripts" / "patches"
+        shutil.copytree(patches, scripts / "patches")
         shutil.copy(MANIFEST, tools)
         shutil.copy(self.fx.out / "dut" / "link.ld", dut)
         shutil.copy(self.fx.out / "request.json", dut.parent / "fv_request.json")
         (dut / "archtest_rom.S").touch()
-        (dut.parent / "selection.txt").write_text(self.listing())
+        (dut.parent / "selection.txt").write_text(self.listing().replace(COMMIT, pin))
 
-        # A file:// archive with a different pin from the checkout's default.
+        # The relative lock and file:// archive are independent of the checkout's default.
         gemfile = self.fx.root / "Gemfile"
         gemfile.write_text("# fixture source\n")
         archive = self.fx.root / "act.tgz"
         member = "framework/src/act/data/Gemfile"
+        generator = self.fx.root / "Sm.py"
+        generator.write_text(source)
         with tarfile.open(archive, "w:gz") as tar:
+            tar.add(generator, arcname=f"upstream/{SM_PATH}")
             tar.add(gemfile, arcname=f"upstream/{member}")
         lock = json.loads((self.fx.out / "lock.json").read_text())
-        lock["imports"][0].update(archive=archive.as_uri(), files=[
+        lock["imports"][0].update(commit=pin, archive=archive.as_uri(), files=[
+            {"upstream": SM_PATH, "sha256": hashlib.sha256(generator.read_bytes()).hexdigest()},
             {"upstream": member, "sha256": hashlib.sha256(gemfile.read_bytes()).hexdigest()},
         ])
         (self.fx.root / "selected.lock").write_text(json.dumps(lock))
@@ -156,32 +175,65 @@ class ConsistentBuild(unittest.TestCase):
             path.chmod(0o755)
 
         # Stand in for the external toolchain. Bundler and every uv invocation
-        # must see the file that the real fetcher just verified.
+        # must see the staged files. A marker models uv writing into its cwd.
         for path in (scripts / "setup-env.sh", scripts / "fetch-cve2.sh",
                      scripts / "convert-cve2.sh", firmware / "build-image.sh"):
             stub(path, "exit 0")
         bin_dir = self.fx.out / "bin"
         stub(bin_dir / "bundle", 'cmp "$BUNDLE_GEMFILE" "$FIXTURE/Gemfile"')
-        stub(bin_dir / "uv", f'''cmp "{member}" "$FIXTURE/Gemfile"
+        expected = source.replace(OLD_GUARD, NEW_GUARD) if pin == PATCH_PIN else source
+        (self.fx.root / "expected.py").write_text(expected)
+        stub(bin_dir / "uv", f'''touch "$FIXTURE/uv-called"
+cmp "{member}" "$FIXTURE/Gemfile"
+cmp "{SM_PATH}" "$FIXTURE/expected.py"
+if [ "$1" = sync ]; then
+    test ! -e uv-marker
+    touch uv-marker
+fi
 case "${{4:-}}" in
-    act) cp -R "$FIXTURE/build/work" "$7" ;;
+    act) mkdir -p "$7" && cp -R "$FIXTURE/build/work/." "$7/" ;;
     python) cat "$FIXTURE/build/selection.json" ;;
 esac''')
         for name in ("objcopy", "nm"):
             (bin_dir / f"riscv64-unknown-elf-{name}").symlink_to(name)
 
         # Run outside the checkout with relative overrides, like make -C.
-        result = subprocess.run(
-            [scripts / "build-archtest.sh"], cwd=self.fx.root, capture_output=True, text=True,
-            env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "FIXTURE": str(self.fx.root),
-                 "ARCHTEST_OUT": "alternate source", "ARCHTEST_LOCK": "selected.lock"},
-        )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        build = root / "build" / "archtest"
-        self.assertFalse((build / "upstream").exists())
-        manifest = json.loads((build / "manifest.json").read_text())
-        self.assertEqual(manifest["riscv_arch_test"], COMMIT)
-        self.assertEqual([test["name"] for test in manifest["tests"]], ["rv32i/I/I-add-00.S"])
+        def run():
+            return subprocess.run(
+                [scripts / "build-archtest.sh"], cwd=self.fx.root, check=False, capture_output=True, text=True,
+                env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "FIXTURE": str(self.fx.root),
+                     "ARCHTEST_OUT": "alternate source", "ARCHTEST_LOCK": "selected.lock"},
+            )
+
+        return run, root / "build" / "archtest"
+
+    def check_build_copy(self, pin):
+        run, build = self.build_fixture(pin)
+        for attempt in ("cold", "repeat"):
+            with self.subTest(build=attempt):
+                result = run()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                fetched = self.fx.root / "alternate source"
+                self.assertEqual((fetched / SM_PATH).read_bytes(), (self.fx.root / "Sm.py").read_bytes())
+                self.assertFalse((fetched / "uv-marker").exists())
+                self.assertFalse((build / "upstream").exists())
+                manifest = json.loads((build / "manifest.json").read_text())
+                self.assertEqual(manifest["riscv_arch_test"], pin)
+                self.assertEqual([t["name"] for t in manifest["tests"]], ["rv32i/I/I-add-00.S"])
+
+    def test_builder_patches_only_the_copy_at_the_authorized_pin(self):
+        self.check_build_copy(PATCH_PIN)
+
+    def test_builder_uses_alternate_lock_and_leaves_other_pins_unpatched(self):
+        self.check_build_copy(COMMIT)
+
+    def test_patch_mismatch_stops_before_generation(self):
+        run, build = self.build_fixture(PATCH_PIN, SM_EXCERPT.replace(OLD_GUARD, "#if 1"))
+        result = run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Sm.py", result.stdout + result.stderr)
+        self.assertFalse((self.fx.root / "uv-called").exists())
+        self.assertFalse((build / "manifest.json").exists())
 
     def test_listing_names_every_selected_and_deselected_test(self):
         text = self.listing()

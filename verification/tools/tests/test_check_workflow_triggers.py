@@ -142,10 +142,6 @@ class CheckWorkflowTriggers(unittest.TestCase):
             self.assertEqual(r.returncode, 1, r.stderr)
             self.assertIn("is not the canonical contract form", r.stderr)
 
-    def check_passes(self, text):
-        with workflows_dir({"ci.yml": text}) as d:
-            self.assertEqual(run(d).returncode, 0, run(d).stderr)
-
 
 if __name__ == "__main__":
     unittest.main()

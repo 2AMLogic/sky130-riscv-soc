@@ -43,9 +43,17 @@ overlaps() {
     [[ "$a" == "$b"* || "$b" == "$a"* ]]
 }
 
+entry_path() {
+    # Follow symlinks in the parent, but keep the final entry that rm or mv replaces.
+    local parent
+    parent="$(realpath -m -- "$(dirname -- "$1")")" || return 1
+    realpath -ms -- "$parent/$(basename -- "$1")"
+}
+
 # The fetcher replaces ARCHTEST_OUT and later steps write or replace the build
 # outputs below. Reject any overlap up front so neither side touches the other.
 fetched="$(realpath -m -- "$ARCHTEST_OUT")"
+fetch_entry="$(entry_path "$ARCHTEST_OUT")"
 for output in \
     "$SOURCE" \
     "$WORK" \
@@ -59,10 +67,13 @@ for output in \
     "${CVE2_OUT:-$ROOT/build/cve2/upstream}"
 do
     resolved="$(realpath -m -- "$output")"
-    if overlaps "$fetched" "$resolved"; then
-        echo "ARCHTEST_OUT ($ARCHTEST_OUT) must not overlap build output $output" >&2
-        exit 1
-    fi
+    output_entry="$(entry_path "$output")"
+    for path in "$resolved" "$output_entry"; do
+        if overlaps "$fetched" "$path" || overlaps "$fetch_entry" "$path"; then
+            echo "ARCHTEST_OUT ($ARCHTEST_OUT) must not overlap build output $output" >&2
+            exit 1
+        fi
+    done
 done
 
 # A bench can only use this output after the entire rebuild succeeds.

@@ -198,11 +198,11 @@ esac''')
             (bin_dir / f"riscv64-unknown-elf-{name}").symlink_to(name)
 
         # Run outside the checkout with relative overrides, like make -C.
-        def run(archtest_out="alternate source"):
+        def run(archtest_out="alternate source", **overrides):
             return subprocess.run(
                 [scripts / "build-archtest.sh"], cwd=self.fx.root, check=False, capture_output=True, text=True,
                 env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "FIXTURE": str(self.fx.root),
-                     "ARCHTEST_OUT": archtest_out, "ARCHTEST_LOCK": "selected.lock"},
+                     "ARCHTEST_OUT": archtest_out, "ARCHTEST_LOCK": "selected.lock", **overrides},
             )
 
         return run, root / "build" / "archtest"
@@ -250,6 +250,11 @@ esac''')
         (build.parent / "cve2" / "upstream").mkdir(parents=True)
         (build.parent / "cve2" / "upstream" / "keep.sv").write_text("// existing cve2\n")
         (self.fx.root / "link-to-rom").symlink_to("checkout/build/archtest/rom")
+        (build / "rom" / "import").symlink_to("../other")
+        # The CVE2 fetch also replaces its final symlink, so protect its parent.
+        cve2_out = Path("cve2 cache/upstream")
+        (self.fx.root / cve2_out.parent).mkdir()
+        (self.fx.root / cve2_out).symlink_to(build.parent / "cve2" / "upstream")
 
         def snapshot(path):
             if path.is_symlink():
@@ -281,11 +286,14 @@ esac''')
             "checkout/build/cve2",
             "checkout/build/cve2/upstream",
             "link-to-rom",
+            "checkout/build/archtest/rom/import",
+            "link-to-rom/import",
+            "cve2 cache",
         ):
             with self.subTest(archtest_out=dest):
                 target = self.fx.root / dest
                 before = snapshot(target)
-                result = run(dest)
+                result = run(dest, CVE2_OUT=str(cve2_out))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("ARCHTEST_OUT", result.stderr)
                 self.assertEqual(snapshot(target), before)

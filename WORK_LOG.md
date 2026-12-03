@@ -7,6 +7,7 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-03
 
+- **PR #273**: chore(loom): resync installed Loom to v0.20.78
 - **PR #272**: docs: report all-pass ACT4 run in README and ROADMAP, re-attest item 10
 - **Issue #269** (closed): Update README and ROADMAP with the all-pass ACT4 run and re-attest item 10
 - **PR #270**: test: record the all-pass ACT4 run under the 0008 generator guard

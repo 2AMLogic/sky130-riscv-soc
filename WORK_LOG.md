@@ -5,6 +5,11 @@ Maintained by the Loom Guide role.
 
 ## Entries
 
+### 2026-12-03
+
+- **PR #266**: fix: gate ACT4 mtime CSR reads in a pinned build copy
+- **Issue #221** (closed): ACT4 Sm_mcsr_cntr-00 fails at the pinned commit: cp_mtime_write is generated for a DUT without a time CSR
+
 ### 2026-12-02
 
 - **PR #260**: test: remove dead helper, unused locals and duplicate unmapped addresses

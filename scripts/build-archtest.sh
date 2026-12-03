@@ -30,12 +30,40 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD="$ROOT/build/archtest"
 export ARCHTEST_OUT="${ARCHTEST_OUT:-$BUILD/upstream}"
 export ARCHTEST_LOCK="${ARCHTEST_LOCK:-$ROOT/reuse.lock.json}"
-SOURCE="$(realpath -m -- "$BUILD")/source"
+SOURCE="$BUILD/source"
 WORK="$BUILD/work"
+ROM="$BUILD/rom"
 DUT="$ROOT/verification/tests/archtest/dut"
 REQUEST="$ROOT/verification/tests/archtest/fv_request.json"
 PREFIX=riscv64-unknown-elf   # the toolchain test_config.yaml names; ACT4 needs GCC 15 or later
 JOBS="${JOBS:-2}"
+
+overlaps() {
+    local a="${1%/}/" b="${2%/}/"
+    [[ "$a" == "$b"* || "$b" == "$a"* ]]
+}
+
+# The fetcher replaces ARCHTEST_OUT and later steps write or replace the build
+# outputs below. Reject any overlap up front so neither side touches the other.
+fetched="$(realpath -m -- "$ARCHTEST_OUT")"
+for output in \
+    "$SOURCE" \
+    "$WORK" \
+    "$ROM" \
+    "$BUILD/images" \
+    "$BUILD/manifest.json" \
+    "$BUILD/manifest.json.tmp" \
+    "$BUILD/selection.json" \
+    "$BUILD/selection.txt" \
+    "${CVE2_BUILD:-$ROOT/build/cve2}" \
+    "${CVE2_OUT:-$ROOT/build/cve2/upstream}"
+do
+    resolved="$(realpath -m -- "$output")"
+    if overlaps "$fetched" "$resolved"; then
+        echo "ARCHTEST_OUT ($ARCHTEST_OUT) must not overlap build output $output" >&2
+        exit 1
+    fi
+done
 
 # A bench can only use this output after the entire rebuild succeeds.
 rm -f "$BUILD/manifest.json"
@@ -47,13 +75,6 @@ rm -f "$BUILD/manifest.json"
 PATH="$(dirname "$(readlink -f "$(command -v bundle)")"):$PATH"
 export PATH
 
-# The fetcher replaces ARCHTEST_OUT and the build replaces SOURCE. Keep both
-# trees disjoint even when the caller overrides the fetch directory.
-fetched="$(realpath -m -- "$ARCHTEST_OUT")"
-if [[ "$fetched/" == "$SOURCE/"* || "$SOURCE/" == "$fetched/"* ]]; then
-    echo "ARCHTEST_OUT must be separate from the build copy at $SOURCE" >&2
-    exit 1
-fi
 "$ROOT/scripts/fetch-arch-test.sh"
 "$ROOT/scripts/fetch-cve2.sh"
 "$ROOT/scripts/convert-cve2.sh"
@@ -88,7 +109,6 @@ uv sync --frozen --no-dev
 popd >/dev/null
 
 # The boot ROM jumps to TEST_BASE (dut/link.ld), where every test's entry point is.
-ROM="$BUILD/rom"
 rm -rf "$ROM"
 mkdir -p "$ROM"
 cp "$DUT/archtest_rom.S" "$ROM/"

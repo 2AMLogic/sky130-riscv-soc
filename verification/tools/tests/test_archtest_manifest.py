@@ -198,11 +198,11 @@ esac''')
             (bin_dir / f"riscv64-unknown-elf-{name}").symlink_to(name)
 
         # Run outside the checkout with relative overrides, like make -C.
-        def run():
+        def run(archtest_out="alternate source"):
             return subprocess.run(
                 [scripts / "build-archtest.sh"], cwd=self.fx.root, check=False, capture_output=True, text=True,
                 env={**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "FIXTURE": str(self.fx.root),
-                     "ARCHTEST_OUT": "alternate source", "ARCHTEST_LOCK": "selected.lock"},
+                     "ARCHTEST_OUT": archtest_out, "ARCHTEST_LOCK": "selected.lock"},
             )
 
         return run, root / "build" / "archtest"
@@ -234,6 +234,63 @@ esac''')
         self.assertIn("Sm.py", result.stdout + result.stderr)
         self.assertFalse((self.fx.root / "uv-called").exists())
         self.assertFalse((build / "manifest.json").exists())
+
+    def test_overlapping_archtest_out_is_refused_and_leaves_destination_intact(self):
+        run, build = self.build_fixture(PATCH_PIN)
+
+        # A disjoint caller-relative sibling inside build/archtest/ keeps only the verified import.
+        result = run("checkout/build/archtest/other")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(sorted(p.name for p in (build / "other").iterdir()), ["framework", "generators"])
+        self.assertEqual((build / "other" / SM_PATH).read_bytes(), (self.fx.root / "Sm.py").read_bytes())
+        (self.fx.root / "uv-called").unlink()
+
+        (build / "rom" / "keep.txt").write_text("existing rom content\n")
+        (build / "manifest.json.tmp").write_text("pending manifest\n")
+        (build.parent / "cve2" / "upstream").mkdir(parents=True)
+        (build.parent / "cve2" / "upstream" / "keep.sv").write_text("// existing cve2\n")
+        (self.fx.root / "link-to-rom").symlink_to("checkout/build/archtest/rom")
+
+        def snapshot(path):
+            if path.is_symlink():
+                return ("symlink", os.readlink(path), snapshot(path.resolve()))
+            if path.is_file():
+                return ("file", path.read_bytes())
+            return (
+                "dir",
+                {
+                    str(p.relative_to(path)): ("symlink", os.readlink(p)) if p.is_symlink() else p.read_bytes()
+                    for p in sorted(path.rglob("*"))
+                    if p.is_symlink() or p.is_file()
+                },
+            )
+
+        manifest_before = (build / "manifest.json").read_bytes()
+        for dest in (
+            "checkout/build/archtest/source",
+            "checkout/build/archtest/work",
+            "checkout/build/archtest/work/sky130-riscv-soc",
+            "checkout/build/archtest/rom",
+            "checkout/build/archtest/images",
+            "checkout/build/archtest/manifest.json",
+            "checkout/build/archtest/manifest.json.tmp",
+            "checkout/build/archtest/selection.json",
+            "checkout/build/archtest/selection.txt",
+            "checkout/build/archtest",
+            "checkout",
+            "checkout/build/cve2",
+            "checkout/build/cve2/upstream",
+            "link-to-rom",
+        ):
+            with self.subTest(archtest_out=dest):
+                target = self.fx.root / dest
+                before = snapshot(target)
+                result = run(dest)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("ARCHTEST_OUT", result.stderr)
+                self.assertEqual(snapshot(target), before)
+                self.assertEqual((build / "manifest.json").read_bytes(), manifest_before)
+                self.assertFalse((self.fx.root / "uv-called").exists())
 
     def test_listing_names_every_selected_and_deselected_test(self):
         text = self.listing()

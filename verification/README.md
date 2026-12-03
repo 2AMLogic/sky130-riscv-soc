@@ -62,7 +62,12 @@ ACT4 selects for the SoC (`tests/archtest/dut/` is the configuration; Sail
 produces the reference results), and writes `build/archtest/` — nothing is
 checked in except `tests/archtest/selection.txt`, the selected tests and the
 reason every other candidate is skipped, which the build regenerates and
-refuses to differ from. The suite then runs through `klt functional-verification` at
+refuses to differ from. At the pinned commit the build then applies
+`scripts/patches/act4-9929db1c-mtime.patch` to its copy of the tree before
+generating anything: ACT4's generator reads `mtime` back through the `time`
+CSR for any DUT with an `mtime` address, and CVE2 has no `time` CSR
+([decision record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md)).
+The fetched import is never edited, so a re-pin drops the patch. The suite then runs through `klt functional-verification` at
 `PIN_KLT`: the executable selected by `KLT` (default `klt` on `PATH`) must match the pin and its Python must import
 cocotb (a worktree-local venv with both, first on `PATH`, as the records
 describe). The target takes about seven minutes on a dispatch worker: two to
@@ -73,7 +78,10 @@ record under `records/archtest/` (its `README.md`); `tests/archtest/test_archtes
 and `soc_top_archtest.sv`'s headers describe the testbench. In short: the DUT
 is `rtl/soc_top.sv` with its instruction SRAM elaborated 512 KB deep
 (testbench-only, behind the fabric) and a boot ROM that jumps to the test;
-pass/fail is ACT4's own self-check halt, read from the D-SRAM.
+pass/fail is ACT4's own self-check halt, read from the D-SRAM. The recorded
+result is 132 of 132 selected tests passing
+(`records/archtest/20261203T014212Z-fad2157`); the two records of 2026-11-26,
+from before the patch, hold the runs with one failure.
 
 ## What CI runs, and what stays local
 

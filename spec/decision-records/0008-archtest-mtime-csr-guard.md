@@ -33,3 +33,24 @@ On a re-pin, check how upstream handles both CSR-read bins and rerun the
 negative control and the selected suite. Retire the local patch and its
 build step once the new upstream generator enforces the prerequisite.
 Applying a patch at another commit requires a new decision.
+
+## Effect on coverage, observed (2026-12-03, issue #49)
+
+The December 2 run at `0422fb0` passed all 132 tests with the patched
+generator. [Run archive on #221](https://github.com/2AMLogic/sky130-riscv-soc/issues/221#issuecomment-7362467569)
+The December 3 run at `fad2157` was the first patched run committed under
+`verification/records/archtest/`. It also passed all 132 selected tests, with
+zero failures or skips. [December 3 run record](../../verification/records/archtest/20261203T014212Z-fad2157/README.md)
+
+Both November 26 reports list the same 132 tests in the same order. Only
+`priv/Sm/Sm_mcsr_cntr-00` changed from failing to passing. The December 3
+DUT configuration and 131 flattened test images match the SHA-256 digests
+from the November 26 repeat run (`20261126T233012Z-ab320f4`). Only the
+`priv/Sm/Sm_mcsr_cntr-00` image differs. [Repeat run record](../../verification/records/archtest/20261126T233012Z-ab320f4/README.md)
+
+In that test the guard compiles out cases 546 and 547 (`cp_mtime_write`:
+write `mtime` through memory, read it back through `time` and `timeh`), a
+readback this core could never satisfy. Cases 548 to 550 (`mcycle`,
+`minstret` and memory-mapped `mtime` wraparound) follow the guard and run,
+and the test now ends in ACT4's pass halt. The memory-mapped `mtime` write is
+still exercised, by case 550.

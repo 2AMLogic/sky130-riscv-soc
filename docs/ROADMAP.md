@@ -36,8 +36,8 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 - **Simulation.** CI (`.github/workflows/ci.yml`) runs the crossbar, peripheral, boot and
   firmware tests (banner, echo, GPIO, timer interrupt). `riscv-arch-test` (ACT4) does not run
-  in CI; its committed record (`verification/records/archtest/20261126T233012Z-ab320f4/`) has
-  131 of 132 selected tests passing and one failing (see Next).
+  in CI; its committed record (`verification/records/archtest/20261203T014212Z-fad2157/`) has
+  all 132 selected tests passing, under the generator guard of decision record 0008 (see Next).
 - **Synthesis.** `verification/records/soc-synth/20261117T185051Z-73e3afe/`: 27 612 cells,
   222 096 µm² of standard cells, the eight macros as black boxes, banner test passing on the
   netlist. It makes no timing claim: the only figure is ABC's estimate, and `sta` is `null`.
@@ -82,13 +82,13 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   firmware benches added since.
 - **riscv-arch-test on the RTL SoC (#49).** Ruled 2026-10-28: run the pinned self-checking
   suite against a testbench-only flat RAM. That run is committed: both records under
-  `verification/records/archtest/` carry a `klt functional-verification` report with 131 of 132
-  selected tests passed, one failed and none skipped, and
+  `verification/records/archtest/20261203T014212Z-fad2157/` carries a `klt functional-verification`
+  report with 132 of 132 selected tests passed, none failed and none skipped, under the generator
+  guard of [record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md), and
   [record 0007](../spec/decision-records/0007-archtest-self-check-halt.md) (proposed) maps the
-  self-check halt onto the spec's pass criterion. *Done when:* record 0007 is ratified and a
-  committed run meets `spec/soc.md` § Verification plan row 1 under it, any skipped test listed
-  with a reason. *Blocked by:* #221, the operator ruling on the one failure
-  (`priv/Sm/Sm_mcsr_cntr-00`), and on the ratification of record 0007.
+  self-check halt onto the spec's pass criterion. #49 is closed. *Outstanding:* the operator's
+  ratification of record 0007, which decides how the all-pass run is read against
+  `spec/soc.md` § Verification plan row 1.
 - **After a routed design exists:** DRC (#38), LVS (#39), three-corner `klt sta` (#50), ERC and
   power delivery (#45), SDF-annotated regression (#42), then the second landing of #69. Each
   issue already states its done-criterion.
@@ -117,8 +117,8 @@ characterization skeleton under Now needs #69 split or released.
   `route_allow_congestion` with a long detailed-route run (an earlier one did not converge in
   about 70 minutes). The keep-out now exists upstream (see Next), and klayout-tools#5313 is
   still open for a live before-and-after run with one.
-- **PR #55 and #49** each wait on an operator decision: the hold on PR #55, and #221 for #49
-  (see Next).
+- **PR #55** waits on an operator decision: the hold on PR #55. #49 is complete; ratification
+  of record 0007 is the outstanding decision for reading its run against the spec (see Next).
 - Seven issues (#38, #39, #40, #42, #45, #50, #69) wait on #37 directly or through each other.
 
 ## Not planned

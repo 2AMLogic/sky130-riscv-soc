@@ -33,3 +33,19 @@ On a re-pin, check how upstream handles both CSR-read bins and rerun the
 negative control and the selected suite. Retire the local patch and its
 build step once the new upstream generator enforces the prerequisite.
 Applying a patch at another commit requires a new decision.
+
+## Effect on coverage, observed (2026-12-03, issue #49)
+
+The first run with the patch applied is
+[`verification/records/archtest/20261203T014212Z-fad2157`](../../verification/records/archtest/20261203T014212Z-fad2157/README.md):
+132 of 132 selected tests pass, none failed or skipped, where both runs of
+2026-11-26 recorded 131 passed and this one failure. The selection, the DUT
+configuration and 131 of the 132 test images are those of 2026-11-26; only
+the `priv/Sm/Sm_mcsr_cntr-00` image changed.
+
+In that test the guard compiles out cases 546 and 547 (`cp_mtime_write`:
+write `mtime` through memory, read it back through `time` and `timeh`), a
+readback this core could never satisfy. Cases 548 to 550 (`mcycle`,
+`minstret` and memory-mapped `mtime` wraparound) follow the guard and run,
+and the test now ends in ACT4's pass halt. The memory-mapped `mtime` write is
+still exercised, by case 550.

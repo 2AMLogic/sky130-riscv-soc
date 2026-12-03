@@ -7,6 +7,8 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-03
 
+- **PR #272**: docs: report all-pass ACT4 run in README and ROADMAP, re-attest item 10
+- **Issue #269** (closed): Update README and ROADMAP with the all-pass ACT4 run and re-attest item 10
 - **PR #270**: test: record the all-pass ACT4 run under the 0008 generator guard
 - **Issue #49** (closed): T1 item 5: riscv-arch-test on the RTL SoC via klt functional-verification
 - **PR #266**: fix: gate ACT4 mtime CSR reads in a pinned build copy

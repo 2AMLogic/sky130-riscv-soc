@@ -81,11 +81,11 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   the hold asked for was done on 2026-11-19. The inventory also needs the peripheral and
   firmware benches added since.
 - **riscv-arch-test on the RTL SoC (#49).** Ruled 2026-10-28: run the pinned self-checking
-  suite against a testbench-only flat RAM. That run is committed: both records under
-  `verification/records/archtest/20261203T014212Z-fad2157/` carries a `klt functional-verification`
-  report with 132 of 132 selected tests passed, none failed and none skipped, under the generator
-  guard of [record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md), and
-  [record 0007](../spec/decision-records/0007-archtest-self-check-halt.md) (proposed) maps the
+  suite against a testbench-only flat RAM. The [December 3 `klt functional-verification`
+  report](../verification/records/archtest/20261203T014212Z-fad2157/report.json) records all
+  132 selected tests passing, with zero failures and zero skips, under the generator guard of
+  [record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md).
+  [Record 0007](../spec/decision-records/0007-archtest-self-check-halt.md) (proposed) maps the
   self-check halt onto the spec's pass criterion. #49 is closed. *Outstanding:* the operator's
   ratification of record 0007, which decides how the all-pass run is read against
   `spec/soc.md` § Verification plan row 1.

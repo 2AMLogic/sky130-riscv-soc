@@ -7,7 +7,8 @@
 # its tests, builds the self-checking ELFs it selects for the SoC configuration
 # in verification/tests/archtest/dut/ (the expected results come from the Sail
 # reference model of that same configuration), and writes build/archtest/:
-#   upstream/      the fetched tree, with ACT4's Python environment and generated tests
+#   upstream/      the verified, unmodified ACT4 import
+#   source/        the build copy, with the pinned patch, Python environment and generated tests
 #   work/          ACT4's build directory: the ELFs and the Sail signatures
 #   images/        each selected test flattened to the bytes the bench loads
 #   manifest.json  what verification/tests/archtest/test_archtest.py runs
@@ -29,11 +30,51 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD="$ROOT/build/archtest"
 export ARCHTEST_OUT="${ARCHTEST_OUT:-$BUILD/upstream}"
 export ARCHTEST_LOCK="${ARCHTEST_LOCK:-$ROOT/reuse.lock.json}"
+SOURCE="$BUILD/source"
 WORK="$BUILD/work"
+ROM="$BUILD/rom"
 DUT="$ROOT/verification/tests/archtest/dut"
 REQUEST="$ROOT/verification/tests/archtest/fv_request.json"
 PREFIX=riscv64-unknown-elf   # the toolchain test_config.yaml names; ACT4 needs GCC 15 or later
 JOBS="${JOBS:-2}"
+
+overlaps() {
+    local a="${1%/}/" b="${2%/}/"
+    [[ "$a" == "$b"* || "$b" == "$a"* ]]
+}
+
+entry_path() {
+    # Follow symlinks in the parent, but keep the final entry that rm or mv replaces.
+    local parent
+    parent="$(realpath -m -- "$(dirname -- "$1")")" || return 1
+    realpath -ms -- "$parent/$(basename -- "$1")"
+}
+
+# The fetcher replaces ARCHTEST_OUT and later steps write or replace the build
+# outputs below. Reject any overlap up front so neither side touches the other.
+fetched="$(realpath -m -- "$ARCHTEST_OUT")"
+fetch_entry="$(entry_path "$ARCHTEST_OUT")"
+for output in \
+    "$SOURCE" \
+    "$WORK" \
+    "$ROM" \
+    "$BUILD/images" \
+    "$BUILD/manifest.json" \
+    "$BUILD/manifest.json.tmp" \
+    "$BUILD/selection.json" \
+    "$BUILD/selection.txt" \
+    "${CVE2_BUILD:-$ROOT/build/cve2}" \
+    "${CVE2_OUT:-$ROOT/build/cve2/upstream}"
+do
+    resolved="$(realpath -m -- "$output")"
+    output_entry="$(entry_path "$output")"
+    for path in "$resolved" "$output_entry"; do
+        if overlaps "$fetched" "$path" || overlaps "$fetch_entry" "$path"; then
+            echo "ARCHTEST_OUT ($ARCHTEST_OUT) must not overlap build output $output" >&2
+            exit 1
+        fi
+    done
+done
 
 # A bench can only use this output after the entire rebuild succeeds.
 rm -f "$BUILD/manifest.json"
@@ -49,8 +90,16 @@ export PATH
 "$ROOT/scripts/fetch-cve2.sh"
 "$ROOT/scripts/convert-cve2.sh"
 
+# Start from verified bytes on every build. Patch before either Sail or the
+# DUT sees generated assembly (decision record 0008).
 mkdir -p "$BUILD"
-CDPATH='' pushd -- "$ARCHTEST_OUT" >/dev/null
+rm -rf -- "$SOURCE"
+cp -a -- "$ARCHTEST_OUT" "$SOURCE"
+pin="$(jq -er '.imports[] | select(.from == "riscv-non-isa/riscv-arch-test") | .commit' "$ARCHTEST_LOCK")"
+if [[ "$pin" == 9929db1c3a84f90f808f39f21678d9cd98776147 ]]; then
+    patch --batch --forward --fuzz=0 -d "$SOURCE" -p1 < "$ROOT/scripts/patches/act4-9929db1c-mtime.patch"
+fi
+CDPATH='' pushd -- "$SOURCE" >/dev/null
 
 # ACT4 runs `bundle install` into the Ruby prefix when the udb gems do not
 # satisfy its Gemfile.lock. Refuse before it can: installing is the host's job.
@@ -71,7 +120,6 @@ uv sync --frozen --no-dev
 popd >/dev/null
 
 # The boot ROM jumps to TEST_BASE (dut/link.ld), where every test's entry point is.
-ROM="$BUILD/rom"
 rm -rf "$ROM"
 mkdir -p "$ROM"
 cp "$DUT/archtest_rom.S" "$ROM/"

@@ -97,11 +97,13 @@ multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 and firmware tests in simulation".** The firmware half is done — the cocotb
 boot and firmware tests pass on the RTL under Icarus. The architectural half
 (`riscv-arch-test`, ACT4) has run on the SoC
-([record](verification/records/archtest/20261126T233012Z-ab320f4/)): of 132
-selected tests, 131 passed, one failed (`priv/Sm/Sm_mcsr_cntr-00`, disposition
-tracked in [#221](https://github.com/2AMLogic/sky130-riscv-soc/issues/221)),
-and zero were skipped, so the all-pass milestone remains open
-([#49](https://github.com/2AMLogic/sky130-riscv-soc/issues/49)). `soc_top` has
+([record](verification/records/archtest/20261203T014212Z-fad2157/)): all 132
+selected tests passed, none failed and none were skipped, with the generator
+guard of [decision record 0008](spec/decision-records/0008-archtest-mtime-csr-guard.md)
+applied by the build
+([#49](https://github.com/2AMLogic/sky130-riscv-soc/issues/49), closed).
+[Decision record 0007](spec/decision-records/0007-archtest-self-check-halt.md)
+(proposed) still awaits ratification. `soc_top` has
 also been synthesized ahead of that rung
 ([record](verification/records/soc-synth/20261117T185051Z-73e3afe/), and the
 banner test passes on the netlist), but the *next* rung is "synthesized with

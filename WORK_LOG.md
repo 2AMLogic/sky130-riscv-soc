@@ -7,6 +7,8 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-03
 
+- **PR #270**: test: record the all-pass ACT4 run under the 0008 generator guard
+- **Issue #49** (closed): T1 item 5: riscv-arch-test on the RTL SoC via klt functional-verification
 - **PR #266**: fix: gate ACT4 mtime CSR reads in a pinned build copy
 - **Issue #221** (closed): ACT4 Sm_mcsr_cntr-00 fails at the pinned commit: cp_mtime_write is generated for a DUT without a time CSR
 

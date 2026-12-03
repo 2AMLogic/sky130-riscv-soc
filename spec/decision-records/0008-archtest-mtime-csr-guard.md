@@ -36,12 +36,17 @@ Applying a patch at another commit requires a new decision.
 
 ## Effect on coverage, observed (2026-12-03, issue #49)
 
-The first run with the patch applied is
-[`verification/records/archtest/20261203T014212Z-fad2157`](../../verification/records/archtest/20261203T014212Z-fad2157/README.md):
-132 of 132 selected tests pass, none failed or skipped, where both runs of
-2026-11-26 recorded 131 passed and this one failure. The selection, the DUT
-configuration and 131 of the 132 test images are those of 2026-11-26; only
-the `priv/Sm/Sm_mcsr_cntr-00` image changed.
+The December 2 run at `0422fb0` passed all 132 tests with the patched
+generator. [Run archive on #221](https://github.com/2AMLogic/sky130-riscv-soc/issues/221#issuecomment-7362467569)
+The December 3 run at `fad2157` was the first patched run committed under
+`verification/records/archtest/`. It also passed all 132 selected tests, with
+zero failures or skips. [December 3 run record](../../verification/records/archtest/20261203T014212Z-fad2157/README.md)
+
+Both November 26 reports list the same 132 tests in the same order. Only
+`priv/Sm/Sm_mcsr_cntr-00` changed from failing to passing. The December 3
+DUT configuration and 131 flattened test images match the SHA-256 digests
+from the November 26 repeat run (`20261126T233012Z-ab320f4`). Only the
+`priv/Sm/Sm_mcsr_cntr-00` image differs. [Repeat run record](../../verification/records/archtest/20261126T233012Z-ab320f4/README.md)
 
 In that test the guard compiles out cases 546 and 547 (`cp_mtime_write`:
 write `mtime` through memory, read it back through `time` and `timeh`), a

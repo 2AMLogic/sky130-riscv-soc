@@ -15,15 +15,15 @@ failure of both November 26 runs, `priv/Sm/Sm_mcsr_cntr-00`, passes now that
 [decision record 0008](../../../../spec/decision-records/0008-archtest-mtime-csr-guard.md)
 to its build copy. That patch is the operator's ruling on #221 (2026-12-02,
 option b: a one-line local guard on top of the pinned commit, not a waiver).
-No test is skipped, and the selection and the DUT configuration are the
-November 26 ones, unchanged.
+All 132 tests selected in both November 26 runs ran to completion. The DUT
+configuration matches the November 26 repeat run (`20261126T233012Z-ab320f4`).
 
 Pass/fail is ACT4's self-check halt, as in the two earlier records;
 [record 0007](../../../../spec/decision-records/0007-archtest-self-check-halt.md),
 which lets `spec/soc.md` § Verification plan row 1 be read that way, is still
 proposed.
 
-## The three runs
+## The three committed runs
 
 | Record | Generator | Selected | Passed | Failed | Skipped |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -45,10 +45,13 @@ and after the patch. Reconciled against them and against the selection:
   of the 132 flattened images the bench loaded are byte-identical. Only the
   `priv/Sm/Sm_mcsr_cntr-00` image differs. (Every `elf_sha256` differs: the
   ELFs carry the build directory's absolute path in their DWARF line tables.)
-- Every RTL source, the converted core, the bench, the DUT configuration and
-  `selection.txt` have the sha256 they had on November 26
-  (`provenance.json`). Of the build's inputs only `scripts/build-archtest.sh`
-  changed, and `scripts/setup-env.sh`'s `--check-act4` preflight.
+- The SHA-256 digests for the RTL sources, converted core, testbench, DUT
+  configuration and `selection.txt` match the November 26 repeat run
+  (`20261126T233012Z-ab320f4`). The first run records different digests for
+  `test_archtest.py` and `dut/sky130-riscv-soc.yaml`, and its manifest omits
+  flattened-image hashes. Compared with the repeat run, the build script
+  now applies the generator patch and `scripts/setup-env.sh` has an updated
+  `--check-act4` preflight.
 
 ## The patch and its provenance
 
@@ -65,8 +68,8 @@ build's own output.
 
 ## Effect on coverage
 
-`priv/Sm/Sm_mcsr_cntr-00` has 550 test cases; the generated test is
-`build/archtest/source/tests/priv/Sm/Sm_mcsr_cntr-00.S` after a build.
+The generator emits 255 cases for `priv/Sm/Sm_mcsr_cntr-00`, numbered 296
+through 550 in `build/archtest/source/tests/priv/Sm/Sm_mcsr_cntr-00.S`.
 
 - **Compiled out:** cases 546 and 547, `cp_mtime_write` in both its bins. The
   case writes `mtime` (and `mtimeh`) through memory and reads them back through

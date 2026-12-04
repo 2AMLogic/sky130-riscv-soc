@@ -5,6 +5,10 @@ Maintained by the Loom Guide role.
 
 ## Entries
 
+### 2026-12-04
+
+- **PR #279**: chore(loom): resync installed Loom to v0.20.84
+
 ### 2026-12-03
 
 - **PR #273**: chore(loom): resync installed Loom to v0.20.78

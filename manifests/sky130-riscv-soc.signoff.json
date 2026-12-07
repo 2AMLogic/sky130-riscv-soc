@@ -34,13 +34,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:01a01b2ee72f49cd270916f43b3ee3782f0419b68322f16edb63191d59e2d478",
+        "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:01a01b2ee72f49cd270916f43b3ee3782f0419b68322f16edb63191d59e2d478",
+          "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
           "input_verified": true,
           "members": [
             {
@@ -48,7 +48,7 @@
                 "path": "attest/item1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:672594a8184e3e70285c5b793c2e8362d145ba94c29c694c2fe8c83c04e801f2",
+              "content_hash": "sha256:6dfae246c5ffad20a2575b8dfda7fcd5950db955eb6859364e0bbffad57e7acd",
               "status": "verified"
             },
             {
@@ -72,7 +72,7 @@
                 "path": "netlist/soc_top_synth.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:6d13b4d80f0534bb7faf50bcf9aecf4d4a7e7c20a5f915867736aabccc553a2f",
+              "content_hash": "sha256:527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a",
               "status": "verified"
             },
             {
@@ -152,7 +152,7 @@
                 "path": "rtl/uart.sv",
                 "scope": "repo"
               },
-              "content_hash": "sha256:9f2cc0e1ebb59946ce9da403000eaf9b37ed25778bb44828d06bd948e0733c57",
+              "content_hash": "sha256:873af8d3c977c6be973d6c0387db6646c73fe9710612e343d7ddccf94b0d84c1",
               "status": "verified"
             },
             {

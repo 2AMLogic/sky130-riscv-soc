@@ -34,13 +34,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:c301146587e972d7846ebd02fae1dea79ed191f071f01e5f0f0018d6096ff7fa",
+        "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:c301146587e972d7846ebd02fae1dea79ed191f071f01e5f0f0018d6096ff7fa",
+          "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
           "input_verified": true,
           "members": [
             {
@@ -48,7 +48,7 @@
                 "path": "attest/item1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:f3b465aa5e15a95c3849da20cd79b128b59fdedb9cc291def42718ead6612e83",
+              "content_hash": "sha256:6dfae246c5ffad20a2575b8dfda7fcd5950db955eb6859364e0bbffad57e7acd",
               "status": "verified"
             },
             {
@@ -72,7 +72,7 @@
                 "path": "netlist/soc_top_synth.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:ecb2f46dc97f94653353c14163cd0889903ccdc4076a37cb74c4f532fbd3320a",
+              "content_hash": "sha256:527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a",
               "status": "verified"
             },
             {
@@ -104,7 +104,7 @@
                 "path": "rtl/obi_xbar.sv",
                 "scope": "repo"
               },
-              "content_hash": "sha256:5c34f60038eeb5dd97d64c3161179ae9cadcb969c5917ea9093873525ef20940",
+              "content_hash": "sha256:b052f98181394b90a184ab4650abaf7f92972985af401cae79f5269e8c7300f8",
               "status": "verified"
             },
             {
@@ -120,7 +120,7 @@
                 "path": "rtl/soc_fabric.sv",
                 "scope": "repo"
               },
-              "content_hash": "sha256:37c7397e7991133a6f7227e10a4d7eba726df24ab83be98fc2f88c55eaf39ff9",
+              "content_hash": "sha256:f961c03eb1915855d5e435e9e154872b23aef0269d6cd7e42f97a8da71da25ff",
               "status": "verified"
             },
             {

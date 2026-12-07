@@ -38,8 +38,8 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   firmware tests (banner, echo, GPIO, timer interrupt). `riscv-arch-test` (ACT4) does not run
   in CI; its committed record (`verification/records/archtest/20261203T014212Z-fad2157/`) has
   all 132 selected tests passing, under the generator guard of decision record 0008 (see Next).
-- **Synthesis.** `verification/records/soc-synth/20261117T185051Z-73e3afe/`: 27 612 cells,
-  222 096 µm² of standard cells, the eight macros as black boxes, banner test passing on the
+- **Synthesis.** `verification/records/soc-synth/20261126T082834Z-69d441b/`: 27 592 cells,
+  221 982 µm² of standard cells, the eight macros as black boxes, banner test passing on the
   netlist. It makes no timing claim: the only figure is ABC's estimate, and `sta` is `null`.
 - **Place-and-route.** Floorplan, PDN, placement and clock-tree synthesis pass; global route
   fails with `GRT-0116` in all four recorded runs at the 3.8 mm² die of

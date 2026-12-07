@@ -188,3 +188,39 @@ sits between the netlists of the two records before this one (`b3be3df` →
   92–97 % of overflow sits in capacity-0 macro-interior tiles
   (`layout/pnr-congestion-analysis.md`); nothing in this change claims to.
 - The other `-Wall` unused-signal hits listed above are untouched.
+
+## Re-run after merging `main` (2026-12-07, before the PR opened)
+
+`main` moved 96 commits past `f4b8d9c` while this change waited on #225, so
+`origin/main @ 7182de1` was merged into the branch (`4949e4f`) and the chain
+was re-run on the merged tree with the same pinned klt 0.9.2 (`uvx`
+throwaway, `TMPDIR` unset). `main` changed none of the synthesis inputs —
+`rtl/`, `firmware/soc/banner.hex`, `flow/soc/synth_request.json` and the CVE2
+and SRAM-macro pins are as they were at `f4b8d9c` — but it did change two
+files item 1 attests: `reuse.lock.json` (the riscv-arch-test import and its
+toolchain entries) and `scripts/fetch-import.sh`.
+
+- **Merge control:** `scripts/synth-soc.sh` on the merged tree reproduced this
+  record's netlist byte-for-byte (sha256 `6d13b4d8…`; `status: ok`,
+  27 592 instances, `area_um2` 221 981.648, `sequential_area_um2`
+  70 829.1808), so every figure above is the landed tree's, and the netlist
+  git carried across the merge is those same bytes.
+- **Baseline control, repeated:** the baseline run on an export of
+  `main @ 7182de1` reproduced `main`'s committed netlist byte-for-byte
+  (`4b8ecd67…`; 27 612 instances, 222 095.5072 µm²), so the before column
+  above is still `main`'s.
+- `make -C verification soc-gate` passes on the merged tree against the
+  regenerated netlist (`TESTS=1 PASS=1 FAIL=0`, 618 s), as do
+  `make -C verification xbar periph boot soc soc-negative` and the three
+  `lint_rtl.sh` forms. `soc-gate.log` here is kept rather than replaced: the
+  netlist it records is byte-identical.
+- The `equiv/` proof was repeated from the recipe above: 330 of 330 cells
+  proven at both depths, and the mutated negative control fails on exactly
+  `rom_addr_o_wide_gold[2]` against `rom_addr_o_narrow_gate[0]`.
+  `rtl/obi_xbar.sv` is unchanged since `69d441b`, and `main`'s copy of the
+  `f4b8d9c` file it is proved against is unchanged too.
+- Items 1 and 10 were re-attested on the merged tree (`26e97bb`):
+  `evidence/item1.json` now carries `main`'s `reuse.lock.json` and
+  `scripts/fetch-import.sh` digests beside this change's RTL and netlist
+  digests, and `evidence/item10.json` moved only in `README.md`'s hash. All
+  three `signoff.yml` `--check` legs exit 0.

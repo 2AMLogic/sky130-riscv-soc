@@ -96,8 +96,14 @@ multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 **Current position: part-way through "SoC RTL passing the architectural tests
 and firmware tests in simulation".** The firmware half is done — the cocotb
 boot and firmware tests pass on the RTL under Icarus. The architectural half
-has not run: `riscv-arch-test` on the SoC is still open
-([#49](https://github.com/2AMLogic/sky130-riscv-soc/issues/49)). `soc_top` has
+(`riscv-arch-test`, ACT4) has run on the SoC
+([record](verification/records/archtest/20261203T014212Z-fad2157/)): all 132
+selected tests passed, none failed and none were skipped, with the generator
+guard of [decision record 0008](spec/decision-records/0008-archtest-mtime-csr-guard.md)
+applied by the build
+([#49](https://github.com/2AMLogic/sky130-riscv-soc/issues/49), closed).
+[Decision record 0007](spec/decision-records/0007-archtest-self-check-halt.md)
+(proposed) still awaits ratification. `soc_top` has
 also been synthesized ahead of that rung
 ([record](verification/records/soc-synth/20261126T082834Z-69d441b/), and the
 banner test passes on the netlist), but the *next* rung is "synthesized with
@@ -138,6 +144,7 @@ make -C verification periph                     # GPIO, timer, UART and peripher
 scripts/fetch-cve2.sh && scripts/convert-cve2.sh     # pinned CVE2 -> build/cve2/cve2_top.v (needs sv2v)
 make -C verification boot                       # SoC top boots firmware/boot (needs the converted core)
 make -C verification soc                        # firmware tests: banner, echo, GPIO, timer interrupt (checked-in firmware/soc/*.hex)
+make -C verification archtest                   # riscv-arch-test (ACT4) on the SoC, through klt; builds the images first (needs the ACT4 toolchain: scripts/setup-env.sh --check-act4)
 scripts/synth-soc.sh                            # fetch, convert, klt synthesize soc_top -> netlist/soc_top_synth.v, rewrites attest/item1.json (needs klt, Yosys, sv2v, the sky130A PDK)
 make -C verification soc-gate                   # banner on the synthesized netlist, ~6 min, local only (needs the PDK cell models)
 firmware/soc/build.sh --check                   # soc hex files match their .S sources (needs the pinned RISC-V GCC)

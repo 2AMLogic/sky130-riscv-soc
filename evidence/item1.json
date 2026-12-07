@@ -31,7 +31,7 @@
         "role": "source",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:4c3c64af75d7400c6458552df40fcbab32d4d27fb5ea7d0a830c520bd4ee5a80"
+        "content_hash": "sha256:af07af5ebf430e1a4677ba4da02b17eaaceb4b88605f40292bca3adb40d37d6e"
       },
       {
         "check": "present",
@@ -52,7 +52,7 @@
         "role": "source",
         "path": "rtl/obi_xbar.sv",
         "passed": true,
-        "content_hash": "sha256:b052f98181394b90a184ab4650abaf7f92972985af401cae79f5269e8c7300f8"
+        "content_hash": "sha256:5c34f60038eeb5dd97d64c3161179ae9cadcb969c5917ea9093873525ef20940"
       },
       {
         "check": "present",
@@ -66,7 +66,7 @@
         "role": "source",
         "path": "rtl/soc_fabric.sv",
         "passed": true,
-        "content_hash": "sha256:f961c03eb1915855d5e435e9e154872b23aef0269d6cd7e42f97a8da71da25ff"
+        "content_hash": "sha256:37c7397e7991133a6f7227e10a4d7eba726df24ab83be98fc2f88c55eaf39ff9"
       },
       {
         "check": "present",
@@ -115,7 +115,7 @@
         "role": "source",
         "path": "scripts/fetch-import.sh",
         "passed": true,
-        "content_hash": "sha256:5589cdbaf42d6873a66c10876e9c1fd4c77981df56117143b502fb00b1e55b92"
+        "content_hash": "sha256:2d15ca8849fe997159df8263c7fe1c22741e9f322fb0da26832dc496e1f800f8"
       },
       {
         "check": "present",
@@ -136,7 +136,7 @@
         "role": "derived",
         "path": "netlist/soc_top_synth.v",
         "passed": true,
-        "content_hash": "sha256:6d13b4d80f0534bb7faf50bcf9aecf4d4a7e7c20a5f915867736aabccc553a2f"
+        "content_hash": "sha256:4b8ecd6713e400d92499b24a59cf34058ddff875cfe9c3866fb3e2ed4b6aaf87"
       },
       {
         "check": "recorded_hash",
@@ -159,7 +159,7 @@
             "path": "attest/item1.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:7f934962c21e9f992c3eb6d52273d5a683116ca5b6a71012030706cc4f32632e"
+          "content_hash": "sha256:57e860b912c133b9227eb80eac20936701628c58129f75bfa12e088ecbc1bf99"
         },
         {
           "path": {
@@ -180,14 +180,14 @@
             "path": "netlist/soc_top_synth.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:6d13b4d80f0534bb7faf50bcf9aecf4d4a7e7c20a5f915867736aabccc553a2f"
+          "content_hash": "sha256:4b8ecd6713e400d92499b24a59cf34058ddff875cfe9c3866fb3e2ed4b6aaf87"
         },
         {
           "path": {
             "path": "reuse.lock.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:4c3c64af75d7400c6458552df40fcbab32d4d27fb5ea7d0a830c520bd4ee5a80"
+          "content_hash": "sha256:af07af5ebf430e1a4677ba4da02b17eaaceb4b88605f40292bca3adb40d37d6e"
         },
         {
           "path": {
@@ -208,7 +208,7 @@
             "path": "rtl/obi_xbar.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:b052f98181394b90a184ab4650abaf7f92972985af401cae79f5269e8c7300f8"
+          "content_hash": "sha256:5c34f60038eeb5dd97d64c3161179ae9cadcb969c5917ea9093873525ef20940"
         },
         {
           "path": {
@@ -222,7 +222,7 @@
             "path": "rtl/soc_fabric.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:f961c03eb1915855d5e435e9e154872b23aef0269d6cd7e42f97a8da71da25ff"
+          "content_hash": "sha256:37c7397e7991133a6f7227e10a4d7eba726df24ab83be98fc2f88c55eaf39ff9"
         },
         {
           "path": {
@@ -271,7 +271,7 @@
             "path": "scripts/fetch-import.sh",
             "scope": "repo"
           },
-          "content_hash": "sha256:5589cdbaf42d6873a66c10876e9c1fd4c77981df56117143b502fb00b1e55b92"
+          "content_hash": "sha256:2d15ca8849fe997159df8263c7fe1c22741e9f322fb0da26832dc496e1f800f8"
         },
         {
           "path": {
@@ -288,7 +288,7 @@
           "content_hash": "sha256:c747166487204bfa4cc32d254eeb5a898036111c29872a3cbc0b8f8628c6ab0b"
         }
       ],
-      "content_hash": "sha256:7b0888807b93ec4f9bd33422d6b9cb49a6e71cd17a075af5ae25330dbdf3c553"
+      "content_hash": "sha256:bedd797a8fd1497babd316230115bbbcf9ae8b69ecf4ca111eec3b8fc9418daf"
     }
   }
 }

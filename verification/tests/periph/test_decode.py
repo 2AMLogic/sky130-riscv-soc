@@ -87,7 +87,7 @@ async def interrupt_lines(dut):
 
 @cocotb.test()
 async def instruction_manager_cannot_reach_window(dut):
-    b = await setup(dut)
+    await setup(dut)
     d = dut
     for a in (GPIO, TIMER):
         d.i_req_i.value = 1

@@ -4,7 +4,7 @@ A small RV32IMC microcontroller SoC on sky130 (pinned CVE2 core, OBI crossbar, e
 SRAM macros, boot ROM, UART, GPIO, timer) whose deliverable is a signoff Fmax backed by
 post-route multi-corner timing, built with klayout-tools (`klt`) and the open flow.
 
-Status as of 2026-11-13, `main` @ `4d18ba5`.
+Status as of 2026-12-01, `main` @ `000a895`.
 
 [`WORK_PLAN.md`](../WORK_PLAN.md) and [`WORK_LOG.md`](../WORK_LOG.md) are generated from labels
 and merges and do not say why an item waits; this file does. The verdict of record is
@@ -13,10 +13,9 @@ tracker is [#4](https://github.com/2AMLogic/sky130-riscv-soc/issues/4).
 
 ## Where it stands
 
-On the README's ladder the repo is at **synthesized, not routed**: the spec is ratified, the RTL
-boots firmware in simulation, `soc_top` is synthesized, and place-and-route stops at global
-routing. The README's "Status" line and "Current position" still say specification phase; that
-is stale (see Now 1).
+On the README's ladder the repo is part-way through **RTL passing the architectural and
+firmware tests in simulation**: the spec is ratified, `soc_top` is synthesized ahead of that
+rung with no timing claim, and place-and-route stops at global routing.
 
 Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md` by `klt signoff`
 0.9.2: **2 of 11 met, 1 not applicable, 8 unmet.**
@@ -35,8 +34,10 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 | 10 Repo hygiene | met | `evidence/item10.json` |
 | 11 Power delivery | unmet | #45, waits on #37 and #39 |
 
-- **Simulation.** CI (`.github/workflows/ci.yml`) runs the crossbar, peripheral, boot (both
-  instruction-SRAM configurations) and firmware tests (banner, echo, GPIO, timer interrupt).
+- **Simulation.** CI (`.github/workflows/ci.yml`) runs the crossbar, peripheral, boot and
+  firmware tests (banner, echo, GPIO, timer interrupt). `riscv-arch-test` (ACT4) does not run
+  in CI; its committed record (`verification/records/archtest/20261203T014212Z-fad2157/`) has
+  all 132 selected tests passing, under the generator guard of decision record 0008 (see Next).
 - **Synthesis.** `verification/records/soc-synth/20261126T082834Z-69d441b/`: 27 592 cells,
   221 982 µm² of standard cells, the eight macros as black boxes, banner test passing on the
   netlist. It makes no timing claim: the only figure is ABC's estimate, and `sta` is `null`.
@@ -59,25 +60,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Now
 
-1. **Correct the README's status and re-attest item 10.** The README says "Nothing is designed
-   yet", places the repo at "spec ratified" and says `make boot` stays local (CI runs it).
-   *Done when:* those three statements match `main` and the CI `signoff` workflow passes. The
-   item-10 attestation hashes the README, so the edit and the regenerated
-   `evidence/item10.json` land together.
-2. **Check the SRAM stand-in model against the pinned macro model.** The gate-level regression
-   uses `verification/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v` because the pinned
-   model does not elaborate in Icarus 13.0; the synthesis record names this as the weak point,
-   since nothing compares the two. *Done when:* a script fetches the pinned model, shows the
-   stand-in differs from it only in the documented ways, fails on any other difference, and
-   runs in CI.
-3. **Pre-route timing estimate to answer Gate 2 of record 0001.** The gate asks whether
-   `RV32MFast` and the default `MHPMCounterNum` meet the 20 ns budget; `spec/soc.md` § Deferrals
-   still lists it as open, and synthesis produced no timing. *Done when:* a `klt sta` report on
-   `netlist/soc_top_synth.v` at `tt_025C_1v80` (the one corner with a macro Liberty view) is
-   committed as an append-only record labelled pre-route, with the worst paths named, or the
-   record states why the pinned `klt` could not produce it and links the klayout-tools issue.
-   It is not item-5 evidence and not a signoff Fmax.
-4. **Characterization report skeleton (first landing of #69).** One row per id in
+1. **Characterization report skeleton (first landing of #69).** One row per id in
    `spec/soc.rows.json`, each cited to a record or marked `not_measured` with the issue it waits
    on, under `characterization/`. *Done when:* the report and `rows.json` are committed and the
    record linter passes. #69 carries a blocked label for its second landing; the skeleton has
@@ -87,19 +70,25 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 - **Retry `soc_top` routing with a macro keep-out (#37).** klayout-tools#5314 added
   `macros[].keepout`, independent of the PDN halo, and klayout-tools#5363 added a per-region
-  overflow report; both merged on 2026-11-12, after the four recorded runs. *Done when:* one
-  more append-only record under `verification/records/soc-pnr/` states the overflow by layer
-  for the baseline arrangement with a keep-out set, on a `klt` that contains both changes. A
-  run that still fails is a result, posted on klayout-tools#5313. *Blocked by:* the #37 decision.
+  overflow report; both merged on 2026-11-12, after the four recorded runs, and the pinned `klt`
+  0.9.2 (`PIN_KLT` in `scripts/setup-env.sh`) contains both. *Done when:* one more append-only
+  record under `verification/records/soc-pnr/` states the overflow by layer for the baseline
+  arrangement with a keep-out set. A run that still fails is a result, posted on
+  klayout-tools#5313. *Blocked by:* the #37 decision.
 - **Item 9 attestation (#43, PR #55).** *Done when:* the PR is merged onto current `main`, the
   item-9 envelope is regenerated from a run of the cold-start commands, and item 9 renders
-  `met`. *Blocked by:* a host that can run `make -C verification xbar boot` for the
-  re-attestation. The inventory also needs the peripheral and firmware benches added since.
+  `met`. *Blocked by:* the operator's hold on the PR and its conflict with `main`; the host run
+  the hold asked for was done on 2026-11-19. The inventory also needs the peripheral and
+  firmware benches added since.
 - **riscv-arch-test on the RTL SoC (#49).** Ruled 2026-10-28: run the pinned self-checking
-  suite against a testbench-only flat RAM. *Done when:* a `klt functional-verification` report
-  with per-test pass/fail is committed, with the decision record that maps the self-check halt
-  onto the spec's pass criterion. *Blocked by:* a build host with Sail, riscv-unified-db and a
-  newer RISC-V GCC; three attempts stopped there.
+  suite against a testbench-only flat RAM. The [December 3 `klt functional-verification`
+  report](../verification/records/archtest/20261203T014212Z-fad2157/report.json) records all
+  132 selected tests passing, with zero failures and zero skips, under the generator guard of
+  [record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md).
+  [Record 0007](../spec/decision-records/0007-archtest-self-check-halt.md) (proposed) maps the
+  self-check halt onto the spec's pass criterion. #49 is closed. *Outstanding:* the operator's
+  ratification of record 0007, which decides how the all-pass run is read against
+  `spec/soc.md` § Verification plan row 1.
 - **After a routed design exists:** DRC (#38), LVS (#39), three-corner `klt sta` (#50), ERC and
   power delivery (#45), SDF-annotated regression (#42), then the second landing of #69. Each
   issue already states its done-criterion.
@@ -118,9 +107,9 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Blocked and waiting
 
-**Nothing in the tracker is dispatchable today.** No open issue is in the ready state: nine of
-eleven carry a blocked label, #43 is held by its conflicting PR #55, and #4 is the tracker. Now
-items 1 to 3 need issues; item 4 needs #69 split or released.
+**Nothing in the tracker is dispatchable today.** [`WORK_PLAN.md`](../WORK_PLAN.md), generated
+from the labels, has the live list; this section says only why each item waits. The
+characterization skeleton under Now needs #69 split or released.
 
 - **#37 waits on a decision.** The 2026-11-11 ruling kept the 3.8 mm² die, allowed at most four
   arrangements and said to stop and return if none routed. That stop was reached. The choices
@@ -128,7 +117,8 @@ items 1 to 3 need issues; item 4 needs #69 split or released.
   `route_allow_congestion` with a long detailed-route run (an earlier one did not converge in
   about 70 minutes). The keep-out now exists upstream (see Next), and klayout-tools#5313 is
   still open for a live before-and-after run with one.
-- **PR #55 and #49** each wait on a host with the tools named under Next.
+- **PR #55** waits on an operator decision: the hold on PR #55. #49 is complete; ratification
+  of record 0007 is the outstanding decision for reading its run against the spec (see Next).
 - Seven issues (#38, #39, #40, #42, #45, #50, #69) wait on #37 directly or through each other.
 
 ## Not planned

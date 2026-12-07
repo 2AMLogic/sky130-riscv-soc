@@ -105,7 +105,7 @@ applied by the build
 [Decision record 0007](spec/decision-records/0007-archtest-self-check-halt.md)
 (proposed) still awaits ratification. `soc_top` has
 also been synthesized ahead of that rung
-([record](verification/records/soc-synth/20261117T185051Z-73e3afe/), and the
+([record](verification/records/soc-synth/20261126T082834Z-69d441b/), and the
 banner test passes on the netlist), but the *next* rung is "synthesized with
 timing met at the target" — timing met at the slow corner `ss_100C_1v60`. The
 only timing run recorded is a pre-route, netlist-level estimate at

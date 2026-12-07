@@ -280,7 +280,7 @@
         },
         "statement": {
           "file": "spec/statistical-claims-na.json",
-          "content_hash": "sha256:561697cd0afcb450d74fb2e20e6a16fb7890dc196ca258fa8986344b26bb70f4",
+          "content_hash": "sha256:fb30ce983268b33890bc9dac2c11ed89290920097d09cc56c1554c98367dc622",
           "rows": [
             {
               "id": "1",
@@ -325,7 +325,7 @@
             {
               "id": "8a",
               "class": "design-choice",
-              "reason": "deferred macro count and size per memory; once settled it is a fixed instance list read from the netlist"
+              "reason": "a fixed instance list read from the netlist"
             },
             {
               "id": "9",

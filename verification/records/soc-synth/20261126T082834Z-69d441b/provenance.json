@@ -43,7 +43,7 @@
   "supersedes": {
     "netlist_sha256": "4b8ecd6713e400d92499b24a59cf34058ddff875cfe9c3866fb3e2ed4b6aaf87",
     "recorded_in": "verification/records/soc-synth/20261117T185051Z-73e3afe",
-    "note": "records/soc-sta-preroute/ and records/soc-pnr/ bind that netlist and so describe a netlist one change old. This change is combinational-only (sequential_area_um2 identical at 70829.1808, every flop count identical), so no recorded timing claim moves in the unsafe direction -- but re-running pre-route STA and P&R on the current netlist is outstanding work, not covered here. The SRAM macro instance hierarchy is unchanged, so flow/soc/pnr_request.json macro paths remain valid. Global route on soc_top still fails (GRT-0116, macro-interior congestion); nothing in this change claims to fix that."
+    "note": "The area comparison uses the superseded synthesis netlist (4b8ecd67...). The pre-route STA record and all four P&R records identify the same input netlist (SHA-256 0e03ac74ce0f93691735437e96d910f56cb9bf5d789082ed83a0b72c7d4403c0). Both synthesis results report null for sta. ABC estimates the obi_xbar delay at 1526.14 ps for the area baseline and 1560.32 ps for the new netlist (6d13b4d8...). Actual timing on the new netlist remains unmeasured. The SRAM macro instance hierarchy is unchanged, so flow/soc/pnr_request.json macro paths remain valid. Global route on soc_top still fails (GRT-0116, macro-interior congestion); nothing in this change claims to fix that."
   },
   "equivalence_check": {
     "tool": "yosys equiv_make / equiv_simple -seq 5 / equiv_induct -seq 5 / equiv_status -assert on sv2v output",

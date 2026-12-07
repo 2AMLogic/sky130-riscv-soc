@@ -176,13 +176,14 @@ sits between the netlists of the two records before this one (`b3be3df` →
 
 ## Out of scope here, noted
 
-- `records/soc-sta-preroute/` and `records/soc-pnr/` bind the superseded
-  netlist and so describe a netlist one change old (the record this one
-  supersedes already carried that caveat). This change is combinational-only
-  (`sequential_area_um2` identical, every flop count identical), so no
-  recorded timing claim moves in the unsafe direction, but re-running
-  pre-route STA and P&R on the current netlist is outstanding work, not
-  covered here. The SRAM macro instance hierarchy is unchanged, so
+- The pre-route STA record in `records/soc-sta-preroute/` and all four P&R
+  records in `records/soc-pnr/` identify the same input netlist, SHA-256
+  `0e03ac74ce0f93691735437e96d910f56cb9bf5d789082ed83a0b72c7d4403c0`.
+  The area comparison uses `4b8ecd67…` as its baseline. Both synthesis
+  results report `sta: null`. ABC estimates the `obi_xbar` delay at
+  1526.14 ps for the baseline and 1560.32 ps for the new netlist
+  (`6d13b4d8…`). Actual timing on the new netlist remains unmeasured.
+  The SRAM macro instance hierarchy is unchanged, so
   `flow/soc/pnr_request.json` macro paths remain valid.
 - This does not resolve the #37 global-route failure (`GRT-0116`), where
   92–97 % of overflow sits in capacity-0 macro-interior tiles

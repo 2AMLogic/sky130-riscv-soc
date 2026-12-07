@@ -3,8 +3,51 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Loom Guide role.
 
+## Entries
+
+### 2026-12-05
+
+- **PR #283**: chore(loom): resync installed Loom to v0.20.87
+
+### 2026-12-04
+
+- **PR #279**: chore(loom): resync installed Loom to v0.20.84
+
+### 2026-12-03
+
+- **PR #273**: chore(loom): resync installed Loom to v0.20.78
+- **PR #272**: docs: report all-pass ACT4 run in README and ROADMAP, re-attest item 10
+- **Issue #269** (closed): Update README and ROADMAP with the all-pass ACT4 run and re-attest item 10
+- **PR #270**: test: record the all-pass ACT4 run under the 0008 generator guard
+- **Issue #49** (closed): T1 item 5: riscv-arch-test on the RTL SoC via klt functional-verification
+- **PR #266**: fix: gate ACT4 mtime CSR reads in a pinned build copy
+- **Issue #221** (closed): ACT4 Sm_mcsr_cntr-00 fails at the pinned commit: cp_mtime_write is generated for a DUT without a time CSR
+
+### 2026-12-02
+
+- **PR #260**: test: remove dead helper, unused locals and duplicate unmapped addresses
+- **Issue #257** (closed): Remove dead test helper, unused locals, and duplicate UNMAPPED addresses across verification/
+
+### 2026-12-01
+
+- **PR #251**: docs: prune completed Now items and stale blockers from docs/ROADMAP.md
+- **Issue #250** (closed): Remove stale completed items and self-contradictions from docs/ROADMAP.md
+- **PR #246**: chore(loom): resync installed Loom to v0.20.59
+
+### 2026-11-30
+
+- **PR #241**: chore: resync installed Loom surfaces
+
+### 2026-11-27
+
+- **PR #239**: docs: record first ACT4 run in README and re-attest item 10
+- **Issue #237** (closed): Update the README maturity status with the first ACT4 run
+- **PR #231**: test: run the pinned riscv-arch-test (ACT4) suite on the SoC through klt functional-verification
+
 ### 2026-11-26
 
+- **PR #235**: chore: ignore Loom's .loom/account-ranking.codex runtime file
+- **Issue #233** (closed): .loom/account-ranking.codex is untracked in the main checkout and not ignored: check-main-clean.sh exits 3
 - **PR #224**: fix: cite record 0004 item 2 for the no-1rw-view note, re-attest T1 item 1
 - **Issue #169** (closed): Follow-on: Work identified in PR #163
 

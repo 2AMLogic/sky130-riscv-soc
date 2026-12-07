@@ -32,7 +32,7 @@ the finding is raised on #41; it is not edited to fit.
 | 6 | Memory map, reset vector | functional-behaviour | fixed addresses checked pass/fail by simulation; each address either decodes or it does not |
 | 7 | SRAM source | sourcing-decision | an adopt-or-record choice of where the macros come from, pinned in reuse.lock.json |
 | 8 | SRAM size | capacity-and-area-budget | a fixed capacity plus a deterministic die-area budget evaluated from the layout; deferred as an assumption until place-and-route reports the area reached, and still non-random once settled |
-| 8a | SRAM macro organization | design-choice | deferred macro count and size per memory; once settled it is a fixed instance list read from the netlist |
+| 8a | SRAM macro organization | design-choice | a fixed instance list read from the netlist |
 | 9 | Peripherals | functional-behaviour | pass/fail register and interrupt behaviour checked by directed simulation tests |
 | 10 | Clock and reset | functional-behaviour | a single clock domain and a reset synchroniser checked pass/fail by simulation and by STA constraints |
 | 11 | Signoff Fmax | timing-corner-bounded | a frequency from static timing at a named corner and layout state; STA bounds the path delay at the ratified corners, with no random variable to sample |
@@ -42,12 +42,9 @@ the finding is raised on #41; it is not edited to fit.
 
 ## Deferred rows
 
-Row `8` carries a die budget set as an assumption, and row `8a` (macro
-organization) is ratified but its instance list is still to be confirmed by
-place-and-route. Both stay non-statistical once settled: the budget is a
-single area figure read from the layout, and the organization is a fixed list
-of instances read from the netlist. Neither has a limit that a population of
-samples could pass or fail.
+Row `8` carries a die budget set as an assumption. It stays non-statistical
+once settled: the budget is a single area figure read from the layout. It has
+no limit that a population of samples could pass or fail.
 
 Row `11` is a ratified target whose closure at the slow and fast corners is
 deferred on missing macro Liberty views (`spec/soc.md` § STA corners). When it

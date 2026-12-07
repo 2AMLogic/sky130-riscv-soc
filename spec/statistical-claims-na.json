@@ -43,7 +43,7 @@
     {
       "id": "8a",
       "class": "design-choice",
-      "reason": "deferred macro count and size per memory; once settled it is a fixed instance list read from the netlist"
+      "reason": "a fixed instance list read from the netlist"
     },
     {
       "id": "9",

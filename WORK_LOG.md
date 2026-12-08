@@ -5,6 +5,18 @@ Maintained by the Loom Guide role.
 
 ## Entries
 
+### 2026-12-07
+
+- **PR #297**: chore(loom): resync installed Loom to v0.20.108
+- **PR #295**: docs: stop calling spec row 8a deferred in the T1 item-6 statement
+- **PR #294**: chore(loom): resync installed Loom to v0.20.103
+- **PR #292**: refactor: load UART shifter directly from the holding register
+- **PR #291**: chore(loom): resync installed Loom to v0.20.101
+- **PR #289**: refactor: narrow obi_xbar.rom_addr_o to the 10 bits boot_rom reads
+- **Issue #293** (closed): Remove the stale "deferred" wording for row 8a from the item-6 statement: record 0004 ratified the row before the statement landed
+- **Issue #227** (closed): Remove the unreachable UART transmit bypass at frame start
+- **Issue #225** (closed): Remove the 22 dead bits of obi_xbar.rom_addr_o: boot_rom reads [11:2] only, and 23 cells (+152.65 um2) drive the rest into dangling wires
+
 ### 2026-12-05
 
 - **PR #286**: chore(loom): resync installed Loom to v0.20.92

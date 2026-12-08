@@ -3,7 +3,7 @@
 The Loom Guide generates this backlog snapshot from GitHub labels. The [project roadmap](docs/ROADMAP.md) describes the milestones and why they matter.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-07T00:56:42Z (snapshot; compare against live labels)_
+_Generated: 2026-12-08T07:21:46Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -20,13 +20,15 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
+- **#40**: T1 item 5 (Full corner verification): klt sta over the ratified corners plus riscv-arch-test and SoC suites via klt functional-verification *(held)*
+- **#50**: T1 item 5: klt sta over the three ratified corners on the routed design, macro gap stated *(held)*
 - **#69**: T1 item 8 (characterization): per-row report with Fmax, area and power per ratified corner, attested with klt signoff --attest 8 *(held)*
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-- **#227**: Remove the unreachable UART transmit bypass at frame start
+_None._
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -38,13 +40,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#225**: Remove the 22 dead bits of obi_xbar.rom_addr_o: boot_rom reads [11:2] only, and 23 cells (+152.65 um2) drive the rest into dangling wires
+_None._
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#287**: chore(loom): resync installed Loom to v0.20.95 *(held)*
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -62,10 +64,11 @@ Issues carrying `loom:curated`.
 - **#69**: T1 item 8 (characterization): per-row report with Fmax, area and power per ratified corner, attested with klt signoff --attest 8 *(curated)* *(held)*
 - **#147**: Two decision records share the number 0004, so a bare "record 0004" citation is ambiguous *(curated)* *(held)*
 - **#203**: Bump PIN_KLT 0.9.1 -> 0.9.2 and regenerate the signoff records; report on #37 what the release does and does not change for the soc_top congestion *(curated)* *(held)*
+- **#290**: Remove package.json: its one script, worktree:return, has pointed at a script Loom retired since 2026-11-01 *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-_None._
+- **#290**: Remove package.json: its one script, worktree:return, has pointed at a script Loom retired since 2026-11-01 *(hermit)* *(held)*
 
 ## Epics
 
@@ -77,13 +80,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 1 |
-| Important | 1 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
-| In Progress (`loom:building`) | 1 |
-| Held, no other bucket | 8 |
-| PRs awaiting review | 1 |
+| Important | 3 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| In Progress (`loom:building`) | 0 |
+| Held, no other bucket | 7 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 6 |
-| Architect / Hermit proposals | 0 |
+| Curated | 7 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

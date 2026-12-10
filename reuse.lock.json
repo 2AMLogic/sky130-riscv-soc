@@ -53,10 +53,10 @@
     },
     {
       "from": "riscv-non-isa/riscv-arch-test",
-      "commit": "9929db1c3a84f90f808f39f21678d9cd98776147",
+      "commit": "55b568d5cf3d12bf69117b0a2d8f44348ebfc256",
       "mode": "fetched",
-      "archive": "https://codeload.github.com/riscv-non-isa/riscv-arch-test/tar.gz/9929db1c3a84f90f808f39f21678d9cd98776147",
-      "manifest": "reuse.lock.d/riscv-arch-test-9929db1c.json"
+      "archive": "https://codeload.github.com/riscv-non-isa/riscv-arch-test/tar.gz/55b568d5cf3d12bf69117b0a2d8f44348ebfc256",
+      "manifest": "reuse.lock.d/riscv-arch-test-55b568d5.json"
     }
   ],
   "act4_toolchain": {
@@ -69,10 +69,10 @@
       "sha256": "fe7dadf99dfaee59855b4be5f8d491dc66593bec295090e155a3ec51f0d14f56"
     },
     "ruby": {
-      "version": "3.4.11",
+      "version": "3.4.12",
       "gems": {
-        "udb": "0.1.17",
-        "udb-gen": "0.1.16",
+        "udb": "0.1.18",
+        "udb-gen": "0.1.17",
         "udb_helpers": "0.1.4",
         "idlc": "0.1.8"
       }

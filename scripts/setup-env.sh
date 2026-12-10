@@ -43,8 +43,8 @@ PIN_SAIL="0.16"           # riscv/sail-riscv release 0.16: ACT4's reference mode
 PIN_SAIL_SHA256="f9bb8a32b8f3eddbdf69b3a29d96dff4ba1e77f45877165e0478418367da6bee"  # sail-riscv-Linux-x86_64.tar.gz at PIN_SAIL
 PIN_ACT_GCC="16.1.0"      # riscv64-unknown-elf-gcc 16.1.0 from riscv-collab/riscv-gnu-toolchain release 2026.08.27; ACT4 needs GCC 15 or later
 PIN_ACT_GCC_SHA256="fe7dadf99dfaee59855b4be5f8d491dc66593bec295090e155a3ec51f0d14f56"  # riscv64-elf-ubuntu-24.04-gcc.tar.xz of that release
-PIN_ACT_RUBY="3.4.11"     # ACT4's .mise.toml pins this Ruby
-PIN_ACT_UDB="0.1.17 0.1.16 0.1.4 0.1.8"  # udb udb-gen udb_helpers idlc: the gem versions ACT4's Gemfile.lock pins
+PIN_ACT_RUBY="3.4.12"     # ACT4's .mise.toml pins this Ruby
+PIN_ACT_UDB="0.1.18 0.1.17 0.1.4 0.1.8"  # udb udb-gen udb_helpers idlc: the gem versions ACT4's Gemfile.lock pins
 # ---------------------------------------------------------------------------
 
 PDK_ROOT="${PDK_ROOT:-$HOME/.ciel}"

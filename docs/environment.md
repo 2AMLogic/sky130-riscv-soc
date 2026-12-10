@@ -147,9 +147,9 @@ are copied from it. Three things are not obvious on such a worker:
   and stops instead.
 - ACT4's Python environment (`act`, `testgen`, `covergroupgen`, from its
   `uv.lock`) is created by `uv sync --frozen --no-dev` in `build/archtest/source`,
-  a fresh copy of the verified import. At the authorized pin the build applies
+  a fresh copy of the verified import. At the authorized pin (`55b568d5`) the build applies
   the time CSR guard to this copy before generating the tests.
-  [Decision record 0008](../spec/decision-records/0008-archtest-mtime-csr-guard.md)
+  [Decision record 0009](../spec/decision-records/0009-archtest-mtime-csr-guard-55b568d5.md)
 
 `uv` itself is not pinned: any version that can read ACT4's `uv.lock` produces
 the same environment. The suite's results and their provenance are recorded

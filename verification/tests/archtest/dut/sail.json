@@ -348,7 +348,7 @@
   "platform": {
     // What mvendorid / marchid / mimpid read on this core: cve2_pkg.sv has
     // CSR_MVENDORID_VALUE = {25'hC, 7'h2} = 1538, MARCHID = 35 and
-    // CSR_MIMPID_VALUE = 0. (The upstream CV32E20 file says 36 and 256 here.)
+    // CSR_MIMPID_VALUE = 0. (The upstream CV32E20 file agrees since 55b568d5.)
     "vendorid": 1538,
     "archid": 35,
     "impid": 0,

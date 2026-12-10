@@ -118,8 +118,6 @@
 #define RVMODEL_INTERRUPT_LATENCY 10
 
 ##### Machine Timer #####
-#define RVMODEL_MAX_CYCLES_PER_TIMER_TICK 1
-
 #define RVMODEL_TIMER_INT_SOON_DELAY 10000
 
 // SoC machine timer (rtl/timer.sv): mtime low word at the timer base, mtimecmp

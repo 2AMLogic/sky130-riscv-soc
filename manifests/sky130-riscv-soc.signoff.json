@@ -34,13 +34,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
+        "content_hash": "sha256:835c555bc7e45ddf86639bfcda9a6b38202e9ded7da2b7a186b5c1cd49863eb0",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:e97e4f0e4222770cc38f4619ebb90f0828b84af9d6d3dddbae6fa008670ba745",
+          "content_hash": "sha256:835c555bc7e45ddf86639bfcda9a6b38202e9ded7da2b7a186b5c1cd49863eb0",
           "input_verified": true,
           "members": [
             {
@@ -48,7 +48,7 @@
                 "path": "attest/item1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:6dfae246c5ffad20a2575b8dfda7fcd5950db955eb6859364e0bbffad57e7acd",
+              "content_hash": "sha256:364b407da8c21f6ad9d0db6c8b287fae8602806592d100a35a761072483a4259",
               "status": "verified"
             },
             {
@@ -80,7 +80,7 @@
                 "path": "reuse.lock.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:af07af5ebf430e1a4677ba4da02b17eaaceb4b88605f40292bca3adb40d37d6e",
+              "content_hash": "sha256:3491135c90c70a253b2e0d002b403e9b0717835c22443a06a7d44e7f1d53a8e8",
               "status": "verified"
             },
             {

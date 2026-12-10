@@ -5,6 +5,14 @@ Maintained by the Loom Guide role.
 
 ## Entries
 
+### 2026-12-10
+
+- **PR #300**: build(archtest): re-pin riscv-arch-test to 55b568d5 and carry the mtime guard (Part of #296)
+
+### 2026-12-08
+
+- **PR #299**: chore(loom): resync installed Loom to v0.20.112
+
 ### 2026-12-07
 
 - **PR #297**: chore(loom): resync installed Loom to v0.20.108

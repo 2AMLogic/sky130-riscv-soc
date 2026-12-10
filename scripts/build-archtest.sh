@@ -96,8 +96,8 @@ mkdir -p "$BUILD"
 rm -rf -- "$SOURCE"
 cp -a -- "$ARCHTEST_OUT" "$SOURCE"
 pin="$(jq -er '.imports[] | select(.from == "riscv-non-isa/riscv-arch-test") | .commit' "$ARCHTEST_LOCK")"
-if [[ "$pin" == 9929db1c3a84f90f808f39f21678d9cd98776147 ]]; then
-    patch --batch --forward --fuzz=0 -d "$SOURCE" -p1 < "$ROOT/scripts/patches/act4-9929db1c-mtime.patch"
+if [[ "$pin" == 55b568d5cf3d12bf69117b0a2d8f44348ebfc256 ]]; then
+    patch --batch --forward --fuzz=0 -d "$SOURCE" -p1 < "$ROOT/scripts/patches/act4-55b568d5-mtime.patch"
 fi
 CDPATH='' pushd -- "$SOURCE" >/dev/null
 

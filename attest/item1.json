@@ -38,7 +38,7 @@
           "rtl/soc_top.sv": "bf3e3c84a3b879e5d1799d2ab278aa0aa8d3da482733939933ea562a7422767f",
           "rtl/timer.sv": "894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881",
           "rtl/uart.sv": "873af8d3c977c6be973d6c0387db6646c73fe9710612e343d7ddccf94b0d84c1",
-          "reuse.lock.json": "af07af5ebf430e1a4677ba4da02b17eaaceb4b88605f40292bca3adb40d37d6e",
+          "reuse.lock.json": "3491135c90c70a253b2e0d002b403e9b0717835c22443a06a7d44e7f1d53a8e8",
           "scripts/fetch-import.sh": "2d15ca8849fe997159df8263c7fe1c22741e9f322fb0da26832dc496e1f800f8",
           "scripts/fetch-cve2.sh": "e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986",
           "scripts/convert-cve2.sh": "d8aa67f04510b02fd0715da52f74215ded4a053bd91aa78eabfdf1de97d51260",

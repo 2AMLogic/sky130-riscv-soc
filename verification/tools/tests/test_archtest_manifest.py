@@ -25,17 +25,17 @@ from pathlib import Path
 MANIFEST = Path(__file__).resolve().parents[1] / "archtest_manifest.py"
 
 COMMIT = "00112233445566778899aabbccddeeff00112233"
-PATCH_PIN = "9929db1c3a84f90f808f39f21678d9cd98776147"
+PATCH_PIN = "55b568d5cf3d12bf69117b0a2d8f44348ebfc256"
 SM_PATH = "generators/testgen/src/testgen/priv/extensions/Sm.py"
 OLD_GUARD = "#ifdef RVMODEL_MTIME_ADDRESS"
 NEW_GUARD = "#if defined(RVMODEL_MTIME_ADDRESS) && (defined(ZICNTR_SUPPORTED) || defined(UDB_TIME_CSR_IMPLEMENTED))"
-# Sm.py:1477-1483 from the pinned import, including the hunk's context.
+# Sm.py:1617-1623 from the pinned import, including the hunk's context.
 SM_EXCERPT = '''    )
     lines.extend(
         [
             "#ifdef RVMODEL_MTIME_ADDRESS",
             f"LI(x{r1}, 42)        # value to write to mtime",
-            f"LA(x{r2}, RVMODEL_MTIME_ADDRESS)        # load address of mtime",
+            f"LI_FIXED_LEN(x{r2}, RVMODEL_MTIME_ADDRESS)        # load address of mtime",
             f"SREG x{r1}, 0(x{r2})        # write mtime = 42 using memory-mapped I/O",
 '''
 RAM_ORIGIN = 0x10000000

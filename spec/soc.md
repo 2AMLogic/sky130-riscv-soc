@@ -159,7 +159,7 @@ Suite → claim → pass criterion. Each result is recorded append-only.
 
 | Claim | Suite (issue under #4) | Pass criterion |
 |---|---|---|
-| ISA conformance of the SoC | `riscv-arch-test` (https://github.com/riscv-non-isa/riscv-arch-test, HEAD read `9929db1c3a84f90f808f39f21678d9cd98776147`) for RV32 I, M, C, privileged/Zicsr as applicable to CVE2, run on the simulated SoC | every selected test's signature matches the reference; skipped tests are listed with a reason |
+| ISA conformance of the SoC | `riscv-arch-test` (https://github.com/riscv-non-isa/riscv-arch-test, HEAD read `55b568d5cf3d12bf69117b0a2d8f44348ebfc256`) for RV32 I, M, C, privileged/Zicsr as applicable to CVE2, run on the simulated SoC | every selected test's signature matches the reference; skipped tests are listed with a reason |
 | Crossbar and decode | cocotb unit tests | every mapped region reachable by its allowed managers; unmapped and forbidden accesses get an OBI error; no hang |
 | Peripherals | cocotb register and interrupt tests | register reset values and behaviour match § Peripherals |
 | SoC functional | firmware on the simulated SoC: boot from ROM and print a banner on UART; UART echo; GPIO toggle and readback; timer interrupt taken; code loaded into instruction SRAM and executed | golden UART transcript matches; every interrupt is taken exactly once within its cycle bound |

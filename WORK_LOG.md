@@ -7,7 +7,9 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-10
 
+- **PR #302**: chore: remove the dangling worktree-return script from package.json
 - **PR #300**: build(archtest): re-pin riscv-arch-test to 55b568d5 and carry the mtime guard (Part of #296)
+- **Issue #290** (closed): Remove package.json: its one script, worktree:return, has pointed at a script Loom retired since 2026-11-01
 
 ### 2026-12-08
 

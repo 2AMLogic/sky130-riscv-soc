@@ -5,6 +5,10 @@ Maintained by the Loom Guide role.
 
 ## Entries
 
+### 2026-12-13
+
+- **PR #304**: chore(loom): resync installed Loom to v0.20.125
+
 ### 2026-12-10
 
 - **PR #302**: chore: remove the dangling worktree-return script from package.json

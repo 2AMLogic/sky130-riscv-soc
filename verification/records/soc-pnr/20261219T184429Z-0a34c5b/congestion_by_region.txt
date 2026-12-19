@@ -1,0 +1,6 @@
+direction   region                                tiles  sum overflow  tiles cap=0
+Horizontal  column channel/edge                      38            64            0
+Horizontal  inside macro                             46            52           43
+Vertical    column channel/edge                      11            11            4
+Vertical    inside macro                             38            39           38
+total overflow 166 in 133 tiles

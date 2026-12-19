@@ -1,0 +1,32 @@
+{
+  "commit": "0a34c5be08ef1e548046eb4358b7d45f2819c04f",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.9.2 (PyPI release, uvx --from klayout-tools==0.9.2: the PIN_KLT in scripts/setup-env.sh)",
+    "openroad": "26Q3-1510-g6cb3f2b704 (openroad/orfs image sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f764ccb733218b8a5e55824b)",
+    "pdk": "sky130A from ciel 3.1.0 at /home/ubuntu/.ciel (PIN_CIEL); the pdk_revision above is the open_pdks revision pinned in scripts/setup-env.sh",
+    "host": "loom-crew-1 (AWS dispatch worker), single run"
+  },
+  "command": "OMP_NUM_THREADS=2 scripts/pnr-soc.sh",
+  "note": "Attempt a5, the one attempt authorised by the operator ruling of 2026-12-19 (GCell-aligned macro origins plus macros[].keepout, klt >= 0.9.2). scripts/pnr-soc.sh runs `klt place-and-route flow/soc/pnr_request.json --format json` with target_stage route; klt exited 1 at the route stage with GRT-0116 (klt_error.json is its stderr document). The run started at 2026-12-19T18:44:29Z and took 260 s. A first launch with the left column at x = 13.8 (GCell 2) was rejected at the floorplan stage by pdngen (PDN-0178 / PDN-0179) and never reached placement; its logs were overwritten by the re-run and are described in README.md only.",
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "request": {
+    "file": "flow/soc/pnr_request.json",
+    "sha256": "e2c4d740a5ca72ff6ca504ed03400cbcda7da0dc437894baef19996c0dc31b43"
+  },
+  "pinned_inputs": {
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_liberty_sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba",
+    "sram_macro_lef_sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+    "sram_macro_gds_sha256": "c91d35525d6aa4f42053773eef80ecfc9e3e6eba20c6c6f3ca792a2a1422bb2c"
+  },
+  "outcome": {
+    "stage_reached": "route (global route)",
+    "result": "GRT-0116",
+    "global_route_total_overflow": 166
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "openroad 'route' stage failed: [ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer. -- global-route congestion: total overflow 166 (max H 10 / max V 2); worst layer met3 with overflow 57 -- openroad invocation: {\"directory\": {\"path\": \"build/pnr/openroad-logs/bf5477717e42417cb13d2a4d189eb200\", \"scope\": \"repo\"}, \"invocation_id\": \"bf5477717e42417cb13d2a4d189eb200\", \"metadata_path\": {\"path\": \"build/pnr/openroad-logs/bf5477717e42417cb13d2a4d189eb200/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"build/pnr/soc_top_route_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 1, \"script_name\": \"pnr_soc_top_route.tcl\", \"script_path\": {\"path\": \"build/pnr/pnr_soc_top_route.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"f7adf9344f5e1747f399933e581a0243660efb0df07def92a93a0f1a795a377e\", \"stderr_path\": {\"path\": \"build/pnr/openroad-logs/bf5477717e42417cb13d2a4d189eb200/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"build/pnr/openroad-logs/bf5477717e42417cb13d2a4d189eb200/stdout.log\", \"scope\": \"repo\"}}"
+  }
+}

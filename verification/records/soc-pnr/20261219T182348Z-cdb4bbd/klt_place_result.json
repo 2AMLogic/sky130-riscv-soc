@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "engine_logs": [
+    {
+      "invocation_id": "92981822db7c4b74b19403e1f4b50aee",
+      "script_name": "pnr_soc_top_floorplan.tcl",
+      "script_path": {
+        "path": "build/pnr_probe/out/pnr_soc_top_floorplan.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "5be79a448b90fc03f7d7fc02ac12bcf0fe257fd6491463a0cde508158decb51f",
+      "metrics_path": {
+        "path": "build/pnr_probe/out/soc_top_floorplan_metrics.json",
+        "scope": "repo"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "directory": {
+        "path": "build/pnr_probe/out/openroad-logs/92981822db7c4b74b19403e1f4b50aee",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "build/pnr_probe/out/openroad-logs/92981822db7c4b74b19403e1f4b50aee/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "build/pnr_probe/out/openroad-logs/92981822db7c4b74b19403e1f4b50aee/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "build/pnr_probe/out/openroad-logs/92981822db7c4b74b19403e1f4b50aee/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "de9a3960f919493e97f52fc138170676",
+      "script_name": "pnr_soc_top_place.tcl",
+      "script_path": {
+        "path": "build/pnr_probe/out/pnr_soc_top_place.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "d72cb196cf0b4b8fcc10b864f449298e05d27587e87500738c16f60ccd04637f",
+      "metrics_path": {
+        "path": "build/pnr_probe/out/soc_top_place_metrics.json",
+        "scope": "repo"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "directory": {
+        "path": "build/pnr_probe/out/openroad-logs/de9a3960f919493e97f52fc138170676",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "build/pnr_probe/out/openroad-logs/de9a3960f919493e97f52fc138170676/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "build/pnr_probe/out/openroad-logs/de9a3960f919493e97f52fc138170676/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "build/pnr_probe/out/openroad-logs/de9a3960f919493e97f52fc138170676/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    }
+  ],
+  "hdl_toplevel": "soc_top",
+  "netlist": {
+    "path": "netlist/soc_top_synth.v",
+    "scope": "repo"
+  },
+  "status": "ok",
+  "stage_reached": "place",
+  "seed": 1,
+  "power_basis": {
+    "activity_source": "engine_default",
+    "activity": null,
+    "duty": null,
+    "parasitics": "estimate_only"
+  },
+  "applied": {
+    "placement_density": 0.45,
+    "route_congestion_iterations": 50,
+    "route_allow_congestion": false,
+    "signal_layers": "met1-met5"
+  },
+  "coverage": {
+    "metal_density_fill": {
+      "status": "unsupported",
+      "inserted": false,
+      "reason": "no metal density fill is inserted at any stage; standard-cell gap fillers are not metal fill"
+    },
+    "density_compliance": {
+      "status": "unsupported",
+      "evaluated": false,
+      "reason": "metal density rules are not evaluated by place-and-route; a zero route_drc_violation_count does not imply density compliance"
+    }
+  },
+  "interconnect_corner": "nom",
+  "die_area_um2": 3802500.0,
+  "core_area_um2": 3721390.0,
+  "utilization_pct": 67.8986,
+  "wirelength_um": 1102180.0,
+  "worst_slack_ns": 3.31888,
+  "total_negative_slack_ns": 0,
+  "fmax_mhz": 69.4608,
+  "setup_violation_count": 0,
+  "hold_violation_count": 0,
+  "nominal_hold_slack_ns": 0.22975,
+  "antenna_violation_count": null,
+  "route_drc_violation_count": null,
+  "estimated_power_mw": 35.1268,
+  "clock_skew_ns": null,
+  "worst_setup_slack_ns": null,
+  "worst_hold_slack_ns": null,
+  "corners": null,
+  "congestion": null,
+  "max_transition_violation_count": null,
+  "max_capacitance_violation_count": null,
+  "max_transition_violation_count_vs_library": null,
+  "max_capacitance_violation_count_vs_library": null,
+  "timing_status": "constrained",
+  "stages": [
+    {
+      "name": "floorplan",
+      "die_area_um2": 3802500.0,
+      "core_area_um2": 3721390.0,
+      "utilization_pct": 67.7735,
+      "worst_slack_ns": -63.0613,
+      "total_negative_slack_ns": -172806,
+      "timing_status": "constrained"
+    },
+    {
+      "name": "place",
+      "die_area_um2": 3802500.0,
+      "core_area_um2": 3721390.0,
+      "utilization_pct": 67.8986,
+      "worst_slack_ns": 3.31888,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 1102180.0,
+      "fmax_mhz": 69.4608,
+      "estimated_power_mw": 35.1268,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 0.22975,
+      "timing_status": "constrained"
+    }
+  ],
+  "macros": [
+    {
+      "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[0\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 10.12,
+      "y_um": 21.76,
+      "orientation": "R180",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 10.12,
+      "y_um": 516.8,
+      "orientation": "MY",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 10.12,
+      "y_um": 1011.84,
+      "orientation": "R180",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[3\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 10.12,
+      "y_um": 1506.88,
+      "orientation": "MY",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_bank\\[0\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 1256.72,
+      "y_um": 21.76,
+      "orientation": "MX",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_bank\\[1\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 1256.72,
+      "y_um": 516.8,
+      "orientation": "R0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_bank\\[2\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 1256.72,
+      "y_um": 1011.84,
+      "orientation": "MX",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_bank\\[3\\].u_macro",
+      "lef": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "x_um": 1256.72,
+      "y_um": 1506.88,
+      "orientation": "R0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+      "lib": {
+        "default": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+      },
+      "halo": {
+        "left": 2.0,
+        "bottom": 2.0,
+        "right": 2.0,
+        "top": 2.0
+      },
+      "keepout": null
+    }
+  ],
+  "def_path": null,
+  "pins": [
+    {
+      "name": "VDD",
+      "edge": "north",
+      "x_um": 1695.38,
+      "y_um": 1936.3,
+      "layer": "met5"
+    },
+    {
+      "name": "VSS",
+      "edge": "north",
+      "x_um": 974.97,
+      "y_um": 1928.48,
+      "layer": "met5"
+    },
+    {
+      "name": "clk_i",
+      "edge": "south",
+      "x_um": 38.87,
+      "y_um": 0.2425,
+      "layer": "met2"
+    },
+    {
+      "name": "core_sleep_o",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 956.42,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 975.46,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 960.5,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 974.1,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 964.58,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 979.54,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 970.02,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 972.74,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_i[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 982.26,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 963.22,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 957.78,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 971.38,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 986.34,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 976.82,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 968.66,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 959.14,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_o[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 983.62,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[0]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 989.06,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[1]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 978.18,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[2]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 961.86,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[3]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 990.42,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[4]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 980.9,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[5]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 987.7,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[6]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 967.3,
+      "layer": "met3"
+    },
+    {
+      "name": "gpio_oe_o[7]",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 991.78,
+      "layer": "met3"
+    },
+    {
+      "name": "rst_ni",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 984.98,
+      "layer": "met3"
+    },
+    {
+      "name": "uart_rxd_i",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 993.14,
+      "layer": "met3"
+    },
+    {
+      "name": "uart_txd_o",
+      "edge": "west",
+      "x_um": 0.4,
+      "y_um": 965.94,
+      "layer": "met3"
+    }
+  ],
+  "pin_abutment": [],
+  "instance_groups": [],
+  "unrouted_def_path": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/pnr_probe/out/soc_top.place.def",
+  "gds_path": null,
+  "layer_map": null,
+  "def_net_names": null,
+  "min_area_repair": null,
+  "via_pad_trim": null,
+  "gds_dbu_um": null,
+  "verilog_path": null,
+  "spef_sta": null,
+  "power": {
+    "preset": null,
+    "connects_overridden": false,
+    "pdn": true,
+    "global_connect": true,
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "tapcell_master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+    "tapless": false,
+    "endcap_master": null,
+    "tapcell_distance_um": 14,
+    "filler_masters": [],
+    "straps": [
+      {
+        "layer": "met1",
+        "spacing_um": null
+      },
+      {
+        "layer": "met4",
+        "spacing_um": null
+      },
+      {
+        "layer": "met5",
+        "spacing_um": null
+      }
+    ],
+    "connects": [
+      {
+        "layers": [
+          "met1",
+          "met4"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      },
+      {
+        "layers": [
+          "met4",
+          "met5"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      }
+    ],
+    "row_rail": {
+      "emitted": false,
+      "layer": null,
+      "power_net": null,
+      "ground_net": null,
+      "filler_masters": []
+    },
+    "placed": {
+      "evidence": "def",
+      "def_path": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/pnr_probe/out/soc_top.place.def",
+      "unavailable_reason": null,
+      "status": "complete",
+      "missing": [],
+      "components": 46533,
+      "tapcells": 19011,
+      "endcaps": 0,
+      "fillers": 0,
+      "special_nets": [
+        {
+          "name": "VDD",
+          "use": "POWER",
+          "followpin_segments": 355,
+          "stripe_segments": 30574,
+          "other_segments": 18822,
+          "stripe_layers": [
+            "met4",
+            "met5",
+            "met3",
+            "met2",
+            "met1"
+          ],
+          "vias": 30309
+        },
+        {
+          "name": "VSS",
+          "use": "GROUND",
+          "followpin_segments": 355,
+          "stripe_segments": 31457,
+          "other_segments": 19330,
+          "stripe_layers": [
+            "met4",
+            "met5",
+            "met3",
+            "met2",
+            "met1"
+          ],
+          "vias": 31197
+        }
+      ]
+    }
+  },
+  "warnings": [],
+  "provenance": {
+    "klt_version": "0.9.2",
+    "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
+    "klt_reinstall_spec": "klayout-tools==0.9.2",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "--pdk-root flag",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "deck": {
+      "name": "sky130_fd_sc_hd__tt_025C_1v80",
+      "content_hash": "sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+      "released": false,
+      "path": {
+        "path": null,
+        "scope": "external"
+      }
+    },
+    "input": {
+      "content_hash": "sha256:527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a",
+      "role": "netlist"
+    }
+  }
+}

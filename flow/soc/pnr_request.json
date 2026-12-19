@@ -36,10 +36,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 10.12,
-      "y_um": 21.76,
+      "x_um": 20.7,
+      "y_um": 20.7,
       "orientation": "R180",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro",
@@ -49,10 +50,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 10.12,
-      "y_um": 516.8,
+      "x_um": 20.7,
+      "y_um": 510.6,
       "orientation": "MY",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
@@ -62,10 +64,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 10.12,
-      "y_um": 1011.84,
+      "x_um": 20.7,
+      "y_um": 1007.4,
       "orientation": "R180",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[3\\].u_macro",
@@ -75,10 +78,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 10.12,
-      "y_um": 1506.88,
+      "x_um": 20.7,
+      "y_um": 1504.2,
       "orientation": "MY",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/u_dsram/g_bank\\[0\\].u_macro",
@@ -88,10 +92,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 1256.72,
-      "y_um": 21.76,
+      "x_um": 1255.8,
+      "y_um": 20.7,
       "orientation": "MX",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/u_dsram/g_bank\\[1\\].u_macro",
@@ -101,10 +106,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 1256.72,
-      "y_um": 516.8,
+      "x_um": 1255.8,
+      "y_um": 510.6,
       "orientation": "R0",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/u_dsram/g_bank\\[2\\].u_macro",
@@ -114,10 +120,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 1256.72,
-      "y_um": 1011.84,
+      "x_um": 1255.8,
+      "y_um": 1007.4,
       "orientation": "MX",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     },
     {
       "instance": "u_fabric/u_dsram/g_bank\\[3\\].u_macro",
@@ -127,10 +134,11 @@
       "lib": {
         "default": "../../build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
       },
-      "x_um": 1256.72,
-      "y_um": 1506.88,
+      "x_um": 1255.8,
+      "y_um": 1504.2,
       "orientation": "R0",
-      "halo": 2.0
+      "halo": 2.0,
+      "keepout": 6.9
     }
   ],
   "power": {

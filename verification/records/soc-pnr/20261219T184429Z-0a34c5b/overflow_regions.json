@@ -131,7 +131,7 @@
   "capacity": 26,
   "usage": 29,
   "overflow": 3,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "keepout_band"
  },
  {
@@ -146,7 +146,7 @@
   "capacity": 1,
   "usage": 4,
   "overflow": 3,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  },
  {
@@ -161,7 +161,7 @@
   "capacity": 19,
   "usage": 21,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro",
   "where": "keepout_band"
  },
  {
@@ -236,7 +236,7 @@
   "capacity": 1,
   "usage": 3,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  },
  {
@@ -251,7 +251,7 @@
   "capacity": 0,
   "usage": 2,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  },
  {
@@ -266,7 +266,7 @@
   "capacity": 0,
   "usage": 2,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  },
  {
@@ -281,7 +281,7 @@
   "capacity": 0,
   "usage": 2,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  },
  {
@@ -296,7 +296,7 @@
   "capacity": 0,
   "usage": 2,
   "overflow": 2,
-  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank[2].u_macro",
+  "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
   "where": "inside_footprint"
  }
 ]

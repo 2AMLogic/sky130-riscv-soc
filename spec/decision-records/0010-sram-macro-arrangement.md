@@ -14,7 +14,7 @@ Operator ruling of 2026-12-19 (attended `/fleet:decide`, round `decide-20261219T
 All on klt 0.9.2 and netlist `527458fb…`; records under `verification/records/soc-pnr/`.
 
 - **Router grid**: OpenROAD 26Q3-1510 reports `Grid origin: (0, 0)`; the GCell is 6.9 µm. The macro is 683.1 µm wide, exactly 99 GCells; 416.54 µm high, 60.368 GCells.
-- **What the overflow was made of** (record `20261219T182348Z-cdb4bbd`, a0 arrangement, place stage, no CTS): after 50 iterations 41 nets carry 1 076 of 1 188 overflow, each one run through a macro interior. A 300-iteration budget stopped at 70 iterations with 1 072. One more placement blockage in open space changes neither the blockage count nor any routing resource.
+- **What the overflow was made of** (record `20261219T182348Z-cdb4bbd`, a0 arrangement, place stage, no CTS): after 50 iterations, 1 076 of 1 188 overflow units are inside two instruction SRAM footprints. The report names 19 nets in bank 1 and 22 in bank 2, with one shared net (40 distinct nets, 41 net–footprint pairs). Three pairs occur in one violation each. Other nets form long runs, including a 60-GCell vertical run in bank 2. A 300-iteration budget stopped at 70 iterations with 1 072. One more placement blockage in open space changes neither the blockage count nor any routing resource.
 - **The attempt** (record `20261219T184429Z-0a34c5b`, route stage):
 
 | | a0 (PR #95) | a5 |
@@ -25,7 +25,7 @@ All on klt 0.9.2 and netlist `527458fb…`; records under `verification/records/
 | `keepout` | none | 6.9 µm |
 | Global-route overflow | 1490 (klt git `34a20645`, netlist `0e03ac74…`) | 166 |
 
-  Of the 166, 91 are in 84 GCells inside the two middle left-column macros (81 with capacity 0) and 75 in the channels beside the columns, 64 of those in GCells with capacity above 0 at the east end of the first gap. A 300-iteration budget on the same CTS database stopped at 61 with 172. The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
+  Of the 166, 91 are in 84 GCells inside the two middle left-column macros (81 with capacity 0). All 75 outside units lie between instruction SRAM banks 1 and 2 (second gap, y = 927.14–1007.40 µm). Positive-capacity cells carry 64 horizontal and seven vertical units. Zero-capacity cells carry four vertical units. The first gap carries zero. A 300-iteration budget on the same CTS database stopped at 61 with 172. The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
 - **Not like for like**: a0's 1490 is on another klt build and another netlist (resynthesised in #205). The only same-netlist reference for a0 is the place-stage diagnostic above.
 
 ## Decision
@@ -39,5 +39,5 @@ All on klt 0.9.2 and netlist `527458fb…`; records under `verification/records/
 ## Consequences
 
 - T1 item 2 stays unmet and #38, #39, #40, #42, #45, #50 and #69 stay blocked behind it.
-- The remaining overflow is of two kinds: nets the global router keeps on a path through a macro's zero-capacity GCells, and channel overflow at the east end of the first gap. Neither the iteration budget nor a placement keep-out moves the first kind; that is a question for the operator and for klayout-tools#5313.
+- The remaining overflow includes paths through zero-capacity cells inside macro footprints and congestion in the second gap between instruction SRAM banks 1 and 2. A higher iteration budget leaves interior overflow, and a placement keep-out cannot change routing capacity. The interior paths are a question for the operator and for klayout-tools#5313.
 - The `PDN-0110` warnings are on met5 strap pieces 0.16 to 1.08 µm long at y 1425.6, 1922.4 and 1923.3 µm, just above the top edges (1423.94 and 1920.74 µm) of the third and fourth rows. Their cause is not established; they need a PDN review before any power-complete claim.

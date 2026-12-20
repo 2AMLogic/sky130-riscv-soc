@@ -6,8 +6,9 @@
 CONG.rpt is the file written by `global_route -congestion_report_file`.  Each
 violation is assigned to the macro footprint its g-cell centre lies in
 ("inside"), to the free space between/around the macros of a column
-("channel/edge"), or to the space outside the columns ("open").  The sum of the
-reported congestion and the number of violations whose capacity is 0 are given
+("channel/edge", within 20 um of the column's x extent), or to the space
+outside the columns ("open").  The sum of the reported congestion and the
+number of violations whose capacity is 0 are given
 per bin.  The router's own per-layer table does not carry this breakdown.
 
 With MAX_REGIONS, the table is replaced by a JSON list of the worst MAX_REGIONS
@@ -40,23 +41,30 @@ def margins(m):
 def main(req, lef, rpt, max_regions=None):
     w, h = map(float, re.search(r"SIZE ([\d.]+) BY ([\d.]+)", open(lef).read()).groups())
     macros = json.load(open(req))["macros"]
-    for m in macros:
-        m["_margin"] = margins(m)
     xs = sorted({m["x_um"] for m in macros})
+    bands = [(m, margins(m)) for m in macros] if max_regions is not None else []
 
-    def where(x, y):
+    def footprint_at(x, y):
         for m in macros:
-            mg = m["_margin"]
             if m["x_um"] <= x <= m["x_um"] + w and m["y_um"] <= y <= m["y_um"] + h:
-                return "inside macro", m, "inside_footprint"
-        for m in macros:
-            mg = m["_margin"]
+                return m
+        return None
+
+    def table_bin(x, footprint):
+        if footprint is not None:
+            return "inside macro"
+        if any(x0 - 20 <= x <= x0 + w + 20 for x0 in xs):
+            return "column channel/edge"
+        return "open (std-cell region / die edge)"
+
+    def attribution(x, y, footprint):
+        if footprint is not None:
+            return footprint["instance"], "inside_footprint"
+        for m, mg in bands:
             if (m["x_um"] - mg["left"] <= x <= m["x_um"] + w + mg["right"]
                     and m["y_um"] - mg["bottom"] <= y <= m["y_um"] + h + mg["top"]):
-                return "column channel/edge", m, "keepout_band"
-        if any(x0 - 20 <= x <= x0 + w + 20 for x0 in xs):
-            return "column channel/edge", None, None
-        return "open (std-cell region / die edge)", None, None
+                return m["instance"], "keepout_band"
+        return None, None
 
     n, tot, cap0 = collections.Counter(), collections.Counter(), collections.Counter()
     regions = []
@@ -65,11 +73,15 @@ def main(req, lef, rpt, max_regions=None):
     for m in re.finditer(pat, open(rpt).read(), re.S):
         d, cap, use, cong, x1, y1, x2, y2 = m.groups()
         x1, y1, x2, y2 = map(float, (x1, y1, x2, y2))
-        region, macro, kind = where((x1 + x2) / 2, (y1 + y2) / 2)
-        k = (d, region)
-        n[k] += 1
-        tot[k] += int(cong)
-        cap0[k] += cap == "0"
+        x, y = (x1 + x2) / 2, (y1 + y2) / 2
+        footprint = footprint_at(x, y)
+        if max_regions is None:
+            k = (d, table_bin(x, footprint))
+            n[k] += 1
+            tot[k] += int(cong)
+            cap0[k] += cap == "0"
+            continue
+        instance, kind = attribution(x, y, footprint)
         regions.append({
             "direction": d.lower(),
             "layer": None,
@@ -77,7 +89,7 @@ def main(req, lef, rpt, max_regions=None):
             "capacity": int(cap),
             "usage": int(use),
             "overflow": int(cong),
-            "macro": macro["instance"].replace("\\\\", "\\").replace("\\", "") if macro else None,
+            "macro": instance,
             "where": kind,
         })
     if max_regions is not None:

@@ -46,8 +46,7 @@ capacity is 0. The gaps between macros, which is what the arrangement changes, c
 shift alone moves the total from 1490 to 5119 with identical channel demand, so the total tracks where the
 macro pin tiles land against the router's g-cell grid (6.9 µm tiles in these reports), not channel width.
 Channel width is not the limiting factor at this die size. This is the evidence for klayout-tools#5313
-(an edge keep-out and a per-region overflow report). Section 4 corrects the word "pin": the tiles are not
-single pin tiles.
+(an edge keep-out and a per-region overflow report). Section 4 traces individual nets across interior tiles.
 
 ## 3. Not established
 
@@ -70,19 +69,21 @@ arrangement, klt 0.9.2, the current netlist, no CTS. Not a place-and-route attem
 - **Grid.** `GRT-0023 Grid origin: (0, 0)`; the GCell is 6.9 µm. The macro is exactly 99 GCells wide.
 - **Iteration budget.** Total overflow 23 254 after 1 iteration, 1 188 after 50. With 300 allowed the router
   stopped at 70 with 1 072.
-- **Shape.** After 50 iterations, 41 nets carry 1 076 of the 1 188 (90 %): 22 in the third left macro
-  (bank 2) and 19 in the second (bank 1), all but four of them one run of 5 to 60 tiles through the
-  interior. `rst_n` enters the third left macro at its south edge and runs 22 GCells up and 20 east;
-  `g_isram_1rw1r.u_isram/net2755` runs the full height. The other six macros carry none.
+- **Net counts.** After 50 iterations, 1 076 of 1 188 overflow units lie inside two instruction SRAM
+  footprints. The report names 19 nets in bank 1 and 22 in bank 2. Their overlap is one net,
+  `u_fabric/g_isram_1rw1r.u_isram/net1989`, giving 40 distinct nets across 41 net–footprint pairs.
+  Three pairs occur in a single violation each.
+- **Observed paths.** In bank 2, `rst_n` follows an L-shaped run of 22 vertical GCells from the south
+  edge and 22 horizontal GCells toward the east edge. `u_fabric/g_isram_1rw1r.u_isram/net2821` spans
+  the height of the bank in 60 consecutive vertical GCells.
 - **Placement blockage.** One more `create_blockage` in open corridor changes neither the blockage count nor
   any routing resource. `macros[].keepout` widens only a placement blockage.
 
-So the "capacity-0 tiles inside footprints" are paths, not pins: nets with an endpoint on each side of a macro
-keep a route through its zero-capacity GCells. For the L-shaped examples the way round the corner is about as
-long as the way through, which is consistent with a length-driven choice but does not show the router's reason.
-A larger iteration budget does not reduce this class (two measurements above and § 5), and a placement
-keep-out cannot change routing capacity (blockage test above). a5 has far fewer of these runs; § 5 says why
-that is not yet attributed.
+The long runs show that some nets cross zero-capacity GCells in a macro interior. For the L-shaped run,
+a detour around the corner would be about as long as the observed path. The report gives no routing cost
+for that alternative.
+With a 300-iteration budget, the a0 diagnostic still has 956 units of inside-footprint overflow.
+The placement blockage test above also leaves routing capacity unchanged.
 
 ## 5. Attempt a5 (2026-12-19)
 
@@ -90,11 +91,11 @@ Record `20261219T184429Z-0a34c5b`, route stage, klt 0.9.2: origins on GCell line
 20.7, 510.6, 1007.4, 1504.2 µm), `keepout` 6.9 µm, halo and PDN unchanged, die unchanged. Global route
 still fails: **166** total (met1 26, met2 23, met3 57, met4 27, met5 33).
 
-- 91 in 84 GCells inside the two middle left-column macros, 81 with capacity 0: the same kind of run as in
-  § 4, fewer.
-- 75 beside the columns, 64 of them horizontal and in GCells with capacity above 0: the gap between the
-  first and second rows of the left column, at its east end next to the centre corridor (x 614 to 690, y 925
-  to 1000).
+- 91 units in 84 GCells centred inside instruction SRAM banks 1 and 2. Of these cells, 81 have zero capacity.
+- All 75 outside-footprint units lie between instruction SRAM banks 1 and 2, the second gap from the
+  bottom (y = 927.14–1007.40 µm, 80.26 µm wide, 70 facing pins). Positive-capacity cells carry
+  64 horizontal and seven vertical units. Zero-capacity cells carry the other four vertical units.
+  The first gap (banks 0 and 1, y = 437.24–510.60 µm, 73.36 µm wide, 144 facing pins) has zero overflow.
 - A 300-iteration budget on the same CTS database stopped at 61 iterations with 172.
 - The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
 

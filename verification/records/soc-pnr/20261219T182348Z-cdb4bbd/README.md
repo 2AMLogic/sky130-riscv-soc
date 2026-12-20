@@ -15,7 +15,9 @@
 | 300 | 70 (router stopped) | 1 072 | 956 |
 
    A larger budget does not clear the overflow: with 300 allowed, the router stopped at 70 with 1 072.
-3. **What the remainder is** (`gr_place_iter50_congestion.rpt`): after 50 iterations, 41 nets carry 1 076 of the 1 188, 90 %, and each is one long run through a macro interior: 22 nets in the third left macro (bank 2, longest 60 tiles, the full height), 19 nets in the second left macro (bank 1, longest 52). They are nets that enter at one edge and leave at another: `rst_n` enters the third left macro at its south edge, runs 22 GCells up and 20 east to the east edge; `instr_addr[6]` runs 11 GCells in from the east edge of the second left macro; `g_isram_1rw1r.u_isram/net2755` runs top to bottom. The other six macros carry none. They are not single pin tiles: two nets in the report have exactly one tile.
+3. **Inside the footprints.** After 50 iterations, violations centred in instruction SRAM banks 1 and 2 account for 1 076 of 1 188 overflow (91 % rounded). Their `srcs` fields in `gr_place_iter50_congestion.rpt` name 19 nets in bank 1 and 22 in bank 2. One net, `u_fabric/g_isram_1rw1r.u_isram/net1989`, occurs in both, giving 40 distinct nets across 41 net–footprint pairs. The other six footprints have zero overflow.
+
+   Three pairs occur in just one reported violation each. Others trace long runs in bank 2. For example, `rst_n` appears in 22 consecutive vertical GCells from the south edge and 22 horizontal GCells toward the east edge. The 60 consecutive vertical GCells for `u_fabric/g_isram_1rw1r.u_isram/net2821` span the height of bank 2.
 4. **A placement blockage does not change routing capacity** (`gr_place_blockage_test.log`): with one more `create_blockage -region {900 900 969 969}` in the open corridor, the router reports the same 47 457 blockages, the same per-layer resources and the same totals as `gr_place_iter1`. So `macros[].keepout`, which only widens a placement blockage, cannot reduce channel capacity; neither can it change the zero capacity inside a macro.
 
 ## Limits

@@ -32,8 +32,11 @@ The global-route report of the 2026-10-31 attempts was not kept; the records abo
 ## 2. What the router reports
 
 `scripts/pnr_congestion_by_region.py` bins `global_route -congestion_report_file` by macro footprint.
+In each archived `congestion_by_region.txt`, `tiles` counts one violation per direction and bounding box.
+A GCell with both horizontal and vertical overflow counts twice. `tiles cap=0` counts entries with zero
+capacity in the reported direction.
 
-| Attempt | Total congestion | In macro-interior tiles | Tiles with capacity 0 (of macro-interior tiles) |
+| Attempt | Total overflow (units) | Overflow inside footprints (units and % of total) | Interior violations with zero directional capacity / all interior violations |
 |---|---|---|---|
 | a0 baseline | 1490 | 1368 (92 %) | 1357 of 1360 |
 | a1 rebalanced | 8504 | 8274 (97 %) | 7460 of 7493 |
@@ -41,8 +44,8 @@ The global-route report of the 2026-10-31 attempts was not kept; the records abo
 | a4 (+5.44 µm) | 5119 | 4982 (97 %) | 4709 of 4738 |
 | a5 GCell-aligned + keep-out | 166 | 91 (55 %) | 81 of 84 |
 
-Reading of a0 to a4: 92-97 % of the overflow is in g-cells whose centre lies inside a macro footprint and whose
-capacity is 0. The gaps between macros, which is what the arrangement changes, carry the rest. A 5.44 µm
+For a0 to a4, 92–97 % of the overflow lies inside macro footprints. Nearly all interior violations have
+zero capacity in the reported direction. The gaps between macros carry the rest of the overflow. A 5.44 µm
 shift alone moves the total from 1490 to 5119 with identical channel demand, so the total tracks where the
 macro pin tiles land against the router's g-cell grid (6.9 µm tiles in these reports), not channel width.
 Channel width is not the limiting factor at this die size. This is the evidence for klayout-tools#5313
@@ -91,10 +94,12 @@ Record `20261219T184429Z-0a34c5b`, route stage, klt 0.9.2: origins on GCell line
 20.7, 510.6, 1007.4, 1504.2 µm), `keepout` 6.9 µm, halo and PDN unchanged, die unchanged. Global route
 still fails: **166** total (met1 26, met2 23, met3 57, met4 27, met5 33).
 
-- 91 units in 84 GCells centred inside instruction SRAM banks 1 and 2. Of these cells, 81 have zero capacity.
+- Inside instruction SRAM banks 1 and 2, 84 directional violations account for 91 overflow units across
+  71 distinct GCells. Thirteen GCells overflow in both directions. The 81 entries with zero capacity in
+  the reported direction account for 85 units, and the three with positive capacity account for six.
 - All 75 outside-footprint units lie between instruction SRAM banks 1 and 2, the second gap from the
-  bottom (y = 927.14–1007.40 µm, 80.26 µm wide, 70 facing pins). Positive-capacity cells carry
-  64 horizontal and seven vertical units. Zero-capacity cells carry the other four vertical units.
+  bottom (y = 927.14–1007.40 µm, 80.26 µm wide, 70 facing pins). Entries with positive capacity in the reported direction account for
+  64 horizontal and seven vertical units. Entries with zero vertical capacity account for the other four.
   The first gap (banks 0 and 1, y = 437.24–510.60 µm, 73.36 µm wide, 144 facing pins) has zero overflow.
 - A 300-iteration budget on the same CTS database stopped at 61 iterations with 172.
 - The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.

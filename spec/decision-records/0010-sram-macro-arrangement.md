@@ -25,7 +25,7 @@ All on klt 0.9.2 and netlist `527458fb…`; records under `verification/records/
 | `keepout` | none | 6.9 µm |
 | Global-route overflow | 1490 (klt git `34a20645`, netlist `0e03ac74…`) | 166 |
 
-  Of the 166, 91 are in 84 GCells inside the two middle left-column macros (81 with capacity 0). All 75 outside units lie between instruction SRAM banks 1 and 2 (second gap, y = 927.14–1007.40 µm). Positive-capacity cells carry 64 horizontal and seven vertical units. Zero-capacity cells carry four vertical units. The first gap carries zero. A 300-iteration budget on the same CTS database stopped at 61 with 172. The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
+  Inside the two middle instruction SRAM banks, 84 directional violations account for 91 of the 166 overflow units. They span 71 distinct GCells, 13 of which overflow in both directions. The 81 violations with zero capacity in the reported direction contribute 85 units. The three with positive capacity contribute six. All 75 outside units lie between instruction SRAM banks 1 and 2 (second gap, y = 927.14–1007.40 µm). Entries with positive capacity in the reported direction contribute 64 horizontal and seven vertical units. Entries with zero vertical capacity contribute four. The first gap carries zero. A 300-iteration budget on the same CTS database stopped at 61 with 172. The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
 - **Not like for like**: a0's 1490 is on another klt build and another netlist (resynthesised in #205). The only same-netlist reference for a0 is the place-stage diagnostic above.
 
 ## Decision

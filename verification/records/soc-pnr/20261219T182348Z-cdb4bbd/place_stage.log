@@ -1,0 +1,78 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING ODB-0229] Error: library (sky130_sram_2kbyte_1rw1r_32x512_8) already exists
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 709 rows of 4195 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1950.000 1950.000 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 1939.820 1939.360 ) um
+[INFO IFP-0102] Core area:                      3721387.856 um^2
+[INFO IFP-0103] Total instances area:           2498326.976 um^2
+[INFO IFP-0104] Effective utilization:                0.671
+[INFO IFP-0105] Number of instances:                  27587
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro placed. Bounding box (10.120um, 21.760um), (693.220um, 438.300um). Orientation R180
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro placed. Bounding box (10.120um, 516.800um), (693.220um, 933.340um). Orientation MY
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro placed. Bounding box (10.120um, 1011.840um), (693.220um, 1428.380um). Orientation R180
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro placed. Bounding box (10.120um, 1506.880um), (693.220um, 1923.420um). Orientation MY
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[0\].u_macro placed. Bounding box (1256.720um, 21.760um), (1939.820um, 438.300um). Orientation MX
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[1\].u_macro placed. Bounding box (1256.720um, 516.800um), (1939.820um, 933.340um). Orientation R0
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[2\].u_macro placed. Bounding box (1256.720um, 1011.840um), (1939.820um, 1428.380um). Orientation MX
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[3\].u_macro placed. Bounding box (1256.720um, 1506.880um), (1939.820um, 1923.420um). Orientation R0
+[INFO ODB-0303] The initial 709 rows (2974255 sites) were cut with 8 shapes for a total of 709 rows (1117715 sites).
+[INFO TAP-0005] Inserted 19011 tapcells.
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[0\].u_macro - u_fabric/u_dsram/g_bank\[0\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[1\].u_macro - u_fabric/u_dsram/g_bank\[1\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[2\].u_macro - u_fabric/u_dsram/g_bank\[2\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[3\].u_macro - u_fabric/u_dsram/g_bank\[3\].u_macro
+[WARNING PDN-0110] No via inserted between met4 and met5 at (77.1700, 513.2800) - (78.7700, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (199.3000, 935.9400) - (200.9000, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (212.8700, 513.2800) - (214.4700, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (362.1400, 935.9400) - (363.7400, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (375.7100, 513.2800) - (377.3100, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (402.8500, 513.2800) - (404.4500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (429.9900, 513.2800) - (431.5900, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (484.2700, 513.2800) - (485.8700, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (511.4100, 513.2800) - (513.0100, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (524.9800, 935.9400) - (526.5800, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (538.5500, 513.2800) - (540.1500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (565.6900, 513.2800) - (567.2900, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1352.7500, 513.2800) - (1354.3500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1407.0300, 513.2800) - (1408.6300, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1447.7400, 935.9400) - (1449.3400, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1461.3100, 513.2800) - (1462.9100, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1474.8800, 935.9400) - (1476.4800, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1488.4500, 513.2800) - (1490.0500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1597.0100, 513.2800) - (1598.6100, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1610.5800, 935.9400) - (1612.1800, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1624.1500, 513.2800) - (1625.7500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1759.8500, 513.2800) - (1761.4500, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1773.4200, 935.9400) - (1775.0200, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1786.9900, 513.2800) - (1788.5900, 514.2000) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1854.8400, 935.9400) - (1856.4400, 936.4800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1909.1200, 935.9400) - (1910.7200, 936.4800) on VDD
+[INFO PDN-0500] Runtime: 0.68s

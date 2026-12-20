@@ -1,0 +1,568 @@
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 883.2000) - (690.0000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 890.1000) - (683.1000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 883.2000) - (627.9000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_leaf_9_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[30] net:u_fabric/g_isram_1rw1r.u_isram/net2827 net:u_fabric/g_isram_1rw1r.u_isram/net2934 net:u_fabric/g_isram_1rw1r.u_isram/net2931 net:u_fabric/g_isram_1rw1r.u_isram/net2930 net:u_fabric/gpio_rdata[6] net:u_fabric/isd_rdata[12] net:u_fabric/isd_rdata[13] net:u_fabric/isd_rdata[14] net:u_fabric/isd_rdata[16] net:u_fabric/isd_rdata[17] net:u_fabric/isd_rdata[19] net:u_fabric/isd_rdata[21] net:u_fabric/isd_rdata[29] net:u_fabric/isd_rdata[30] net:u_fabric/rom_addr[5] net:u_fabric/u_rom/_079_ net:u_fabric/u_rom/_084_ net:u_fabric/u_rom/_091_ net:u_fabric/u_rom/_098_ net:clknet_5_4__leaf_u_core\/clk net:u_fabric/u_uart/rxd net:u_fabric/u_xbar/_080_ net:u_fabric/net226 net:u_fabric/net279 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/net1985 net:u_fabric/net1947
+	comment: capacity:28 usage:29 congestion:1
+	bbox = (696.9000, 966.0000) - (703.8000, 972.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 1035.0000) - (655.5000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 1035.0000) - (662.4000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:core_sleep_o net:instr_err net:clknet_leaf_5_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[23]
+	comment: capacity:1 usage:4 congestion:3
+	bbox = (669.3000, 1007.4000) - (676.2000, 1014.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 903.9000) - (669.3000, 910.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2804 net:u_fabric/g_isram_1rw1r.u_isram/net2805 net:u_fabric/net2438 net:u_fabric/g_isram_1rw1r.u_isram/net2835 net:u_fabric/g_isram_1rw1r.u_isram/net2831 net:u_fabric/g_isram_1rw1r.u_isram/net2825 net:u_fabric/g_isram_1rw1r.u_isram/net2904 net:u_fabric/g_isram_1rw1r.u_isram/net2841 net:u_fabric/g_isram_1rw1r.u_isram/net2844 net:u_fabric/g_isram_1rw1r.u_isram/net1925 net:u_fabric/g_isram_1rw1r.u_isram/net2958 net:u_fabric/gpio_rdata[2] net:u_fabric/isi_rdata[29] net:u_fabric/g_isram_1rw1r.u_isram/net2820 net:u_fabric/net1931 net:u_fabric/net1937 net:u_fabric/g_isram_1rw1r.u_isram/net2655 net:u_fabric/g_isram_1rw1r.u_isram/net2727 net:u_fabric/g_isram_1rw1r.u_isram/net2794 net:u_fabric/g_isram_1rw1r.u_isram/net2800 net:u_fabric/net1944
+	comment: capacity:19 usage:21 congestion:2
+	bbox = (669.3000, 924.6000) - (676.2000, 931.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:core_sleep_o
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 1014.3000) - (690.0000, 1021.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 883.2000) - (641.7000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1021.2000) - (683.1000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 883.2000) - (676.2000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 1021.2000) - (655.5000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 1035.0000) - (690.0000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:uart_txd_o net:u_fabric/g_isram_1rw1r.u_isram/net2955 net:clknet_leaf_9_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2954 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[20] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_134_ net:u_fabric/g_isram_1rw1r.u_isram/net2826 net:u_fabric/g_isram_1rw1r.u_isram/net2916 net:u_fabric/net1926 net:u_fabric/net2403 net:u_fabric/gpio_rdata[5] net:u_fabric/isd_rdata[0] net:u_fabric/isd_rdata[11] net:u_fabric/isd_rdata[15] net:u_fabric/isd_rdata[22] net:u_fabric/isd_rdata[27] net:u_fabric/isd_rdata[2] net:u_fabric/isi_rdata[11] net:u_fabric/isi_rdata[12] net:u_fabric/rom_addr[4] net:u_fabric/g_isram_1rw1r.u_isram/_000_ net:u_fabric/u_rom/_077_ net:u_fabric/u_rom/_094_ net:u_fabric/u_rom/_111_ net:u_fabric/u_rom/_118_ net:clknet_5_4__leaf_u_core\/clk net:u_fabric/net197 net:u_fabric/g_isram_1rw1r.u_isram/net2736 net:u_fabric/g_isram_1rw1r.u_isram/net2764 net:u_fabric/g_isram_1rw1r.u_isram/net2794
+	comment: capacity:26 usage:30 congestion:4
+	bbox = (683.1000, 959.1000) - (690.0000, 966.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1041.9000) - (683.1000, 1048.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_rdata[18] net:instr_rdata[2] net:u_fabric/net2439 net:u_fabric/g_isram_1rw1r.u_isram/net2950 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[26] net:u_fabric/g_isram_1rw1r.u_isram/net2838 net:u_fabric/g_isram_1rw1r.u_isram/net2913 net:u_fabric/g_isram_1rw1r.u_isram/net2844 net:u_fabric/g_isram_1rw1r.u_isram/net2933 net:u_fabric/g_isram_1rw1r.u_isram/net2922 net:u_fabric/gpio_rdata[7] net:u_fabric/isd_rdata[25] net:u_fabric/isd_rdata[6] net:u_fabric/isi_rdata[10] net:u_fabric/isi_rdata[19] net:u_fabric/isi_rdata[21] net:u_fabric/isi_rdata[22] net:u_fabric/isi_rdata[4] net:u_fabric/net1974 net:u_fabric/net1980 net:u_fabric/net1983 net:u_fabric/net1986 net:u_fabric/net1989 net:u_fabric/net190 net:u_fabric/net215 net:u_fabric/g_isram_1rw1r.u_isram/net2724 net:u_fabric/net1971
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (696.9000, 931.5000) - (703.8000, 938.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[7] net:rst_n net:clknet_leaf_10_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2803 net:u_fabric/g_isram_1rw1r.u_isram/net2821 net:clknet_leaf_9_clk_i_regs net:clknet_3_1__leaf_clk_i_regs net:u_fabric/net2439 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] net:u_fabric/g_isram_1rw1r.u_isram/net2838 net:u_fabric/g_isram_1rw1r.u_isram/net2928 net:u_fabric/gpio_rdata[0] net:u_fabric/isd_rdata[6] net:u_fabric/isi_rdata[19] net:u_fabric/isi_rdata[21] net:u_fabric/isi_rdata[22] net:u_fabric/isi_rdata[23] net:u_fabric/isi_rdata[4] net:u_fabric/net1974 net:u_fabric/net1980 net:u_fabric/net1983 net:u_fabric/net1986 net:u_fabric/net1989 net:net2010 net:u_fabric/net190 net:net192 net:u_fabric/net215 net:u_fabric/g_isram_1rw1r.u_isram/net2736 net:net1371 net:u_fabric/net1971
+	comment: capacity:26 usage:30 congestion:4
+	bbox = (669.3000, 931.5000) - (676.2000, 938.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[8] net:u_fabric/g_isram_1rw1r.u_isram/net2955 net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2950 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[15] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[28] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/net2271 net:u_fabric/g_isram_1rw1r.u_isram/net2828 net:u_fabric/g_isram_1rw1r.u_isram/net2830 net:u_fabric/g_isram_1rw1r.u_isram/net2901 net:u_fabric/gpio_rdata[3] net:u_fabric/gpio_rdata[5] net:u_fabric/isd_rdata[10] net:u_fabric/isd_rdata[18] net:u_fabric/isd_rdata[20] net:u_fabric/isd_rdata[28] net:u_fabric/isd_rdata[29] net:u_fabric/isd_rdata[31] net:u_fabric/isd_rdata[9] net:u_fabric/rom_addr[2] net:u_fabric/u_xbar/_081_ net:u_fabric/net197 net:u_fabric/g_isram_1rw1r.u_isram/net2721 net:u_fabric/g_isram_1rw1r.u_isram/net2745 net:u_fabric/g_isram_1rw1r.u_isram/net2766 net:u_fabric/g_isram_1rw1r.u_isram/net2796 net:u_fabric/g_isram_1rw1r.u_isram/net2801 net:u_fabric/net1973
+	comment: capacity:28 usage:29 congestion:1
+	bbox = (655.5000, 952.2000) - (662.4000, 959.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 883.2000) - (683.1000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:core_sleep_o net:instr_gnt net:instr_req net:clknet_2_0_0_clk_i_regs net:net2199 net:clknet_leaf_6_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2948 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_155_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/valid_req_d net:net2313 net:u_fabric/g_isram_1rw1r.u_isram/net2847 net:u_fabric/g_isram_1rw1r.u_isram/net2937 net:u_fabric/gpio_rdata[1] net:u_fabric/gpio_rdata[6] net:u_fabric/isi_rdata[14] net:u_fabric/isi_rdata[30] net:u_fabric/isi_rdata[31] net:u_fabric/isi_rdata[3] net:u_fabric/u_gpio/_027_ net:u_fabric/net214 net:u_fabric/net270 net:u_fabric/net303 net:u_fabric/g_isram_1rw1r.u_isram/net2740 net:u_fabric/g_isram_1rw1r.u_isram/net2773 net:u_fabric/g_isram_1rw1r.u_isram/net2777 net:u_fabric/net1982
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (627.9000, 979.8000) - (634.8000, 986.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 890.1000) - (676.2000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (641.7000, 1048.8000) - (648.6000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_21_clk_i net:u_core/u_cve2_core/if_stage_i/net1879 net:net2199 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[17] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[22] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[25] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_122_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:clknet_5_4__leaf_u_core\/clk net:u_fabric/g_isram_1rw1r.u_isram/net1930 net:u_fabric/g_isram_1rw1r.u_isram/net1934 net:u_fabric/g_isram_1rw1r.u_isram/net1939 net:u_fabric/g_isram_1rw1r.u_isram/net1951 net:u_fabric/net1970 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2030 net:u_fabric/g_isram_1rw1r.u_isram/net2658 net:u_fabric/g_isram_1rw1r.u_isram/net2667 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2706 net:u_fabric/g_isram_1rw1r.u_isram/net2715 net:u_fabric/g_isram_1rw1r.u_isram/net2739 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2742 net:u_fabric/g_isram_1rw1r.u_isram/net2763 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2792 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:u_fabric/net1979
+	comment: capacity:26 usage:29 congestion:3
+	bbox = (669.3000, 1000.5000) - (676.2000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 890.1000) - (662.4000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net2010
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 910.8000) - (683.1000, 917.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 903.9000) - (676.2000, 910.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_21_clk_i net:u_fabric/g_isram_1rw1r.u_isram/net2806 net:u_fabric/g_isram_1rw1r.u_isram/net2822 net:u_fabric/g_isram_1rw1r.u_isram/net2824 net:u_fabric/g_isram_1rw1r.u_isram/net2953 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_124_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_126_ net:u_fabric/g_isram_1rw1r.u_isram/net2907 net:u_fabric/net2410 net:u_fabric/gpio_sel net:u_fabric/isd_rdata[3] net:u_fabric/isi_rdata[0] net:u_fabric/rom_addr[3] net:u_fabric/u_rom/_069_ net:u_fabric/u_xbar/_078_ net:u_fabric/net1952 net:net192 net:u_fabric/net253 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/g_isram_1rw1r.u_isram/net2737 net:u_fabric/g_isram_1rw1r.u_isram/net2761 net:u_fabric/g_isram_1rw1r.u_isram/net2771 net:u_fabric/g_isram_1rw1r.u_isram/net2774 net:u_fabric/g_isram_1rw1r.u_isram/net2788 net:u_fabric/g_isram_1rw1r.u_isram/net2793 net:u_fabric/g_isram_1rw1r.u_isram/net2795 net:net1371 net:u_fabric/net1988 net:u_fabric/net1947
+	comment: capacity:26 usage:29 congestion:3
+	bbox = (683.1000, 972.9000) - (690.0000, 979.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_err net:clknet_leaf_5_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[23] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[2] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_122_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/net2267 net:u_fabric/g_isram_1rw1r.u_isram/net1930 net:u_fabric/g_isram_1rw1r.u_isram/net1939 net:u_fabric/net1970 net:u_fabric/g_isram_1rw1r.u_isram/net2000 net:u_fabric/g_isram_1rw1r.u_isram/net2006 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2030 net:u_fabric/g_isram_1rw1r.u_isram/net2640 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2742 net:u_fabric/g_isram_1rw1r.u_isram/net2741 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2765 net:u_fabric/g_isram_1rw1r.u_isram/net2770 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:net1371 net:u_fabric/net1979
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (696.9000, 1000.5000) - (703.8000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[30] net:u_fabric/g_isram_1rw1r.u_isram/net2934 net:u_fabric/g_isram_1rw1r.u_isram/net2931 net:u_fabric/g_isram_1rw1r.u_isram/net2930 net:u_fabric/gpio_rdata[6] net:u_fabric/isd_rdata[12] net:u_fabric/isd_rdata[13] net:u_fabric/isd_rdata[14] net:u_fabric/isd_rdata[16] net:u_fabric/isd_rdata[17] net:u_fabric/isd_rdata[19] net:u_fabric/isd_rdata[21] net:u_fabric/isd_rdata[30] net:u_fabric/u_rom/_079_ net:u_fabric/u_rom/_084_ net:u_fabric/u_rom/_091_ net:u_fabric/u_rom/_098_ net:u_fabric/u_rom/_122_ net:clknet_5_4__leaf_u_core\/clk net:u_fabric/u_uart/rxd net:u_fabric/u_xbar/_080_ net:u_fabric/net226 net:u_fabric/net279 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/g_isram_1rw1r.u_isram/net2721 net:u_fabric/g_isram_1rw1r.u_isram/net2730 net:u_fabric/g_isram_1rw1r.u_isram/net2769 net:net1371 net:u_fabric/net1985 net:u_fabric/net1947
+	comment: capacity:29 usage:30 congestion:1
+	bbox = (690.0000, 966.0000) - (696.9000, 972.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (627.9000, 883.2000) - (634.8000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1035.0000) - (683.1000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 1048.8000) - (669.3000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[4] net:instr_addr[6] net:u_fabric/g_isram_1rw1r.u_isram/net2804 net:u_fabric/g_isram_1rw1r.u_isram/net2806 net:u_fabric/g_isram_1rw1r.u_isram/net2823 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[30] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_ net:u_fabric/g_isram_1rw1r.u_isram/net2826 net:u_fabric/g_isram_1rw1r.u_isram/net2916 net:u_fabric/g_isram_1rw1r.u_isram/net2847 net:u_fabric/g_isram_1rw1r.u_isram/net2934 net:u_fabric/g_isram_1rw1r.u_isram/net2930 net:u_fabric/gpio_rdata[1] net:u_fabric/isd_rdata[12] net:u_fabric/isd_rdata[13] net:u_fabric/isd_rdata[14] net:u_fabric/isd_rdata[16] net:u_fabric/isd_rdata[17] net:u_fabric/isd_rdata[19] net:u_fabric/isd_rdata[21] net:u_fabric/isd_rdata[30] net:u_fabric/u_uart/rxd net:u_fabric/u_xbar/_080_ net:net2009 net:u_fabric/net279 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/net1985
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (655.5000, 966.0000) - (662.4000, 972.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 897.0000) - (683.1000, 903.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2806 net:u_fabric/g_isram_1rw1r.u_isram/net2824 net:u_fabric/g_isram_1rw1r.u_isram/net2953 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[27] net:u_fabric/net2410 net:u_fabric/gpio_sel net:u_fabric/isd_rdata[3] net:u_fabric/isi_rdata[0] net:u_fabric/rom_addr[3] net:u_fabric/rom_addr[4] net:u_fabric/u_rom/_032_ net:u_fabric/u_rom/_033_ net:u_fabric/u_rom/_062_ net:u_fabric/u_rom/_069_ net:u_fabric/u_rom/_089_ net:u_fabric/u_rom/_122_ net:u_fabric/u_rom/_123_ net:u_fabric/u_xbar/_078_ net:u_fabric/net253 net:u_fabric/g_isram_1rw1r.u_isram/net2730 net:u_fabric/g_isram_1rw1r.u_isram/net2733 net:u_fabric/g_isram_1rw1r.u_isram/net2763 net:u_fabric/g_isram_1rw1r.u_isram/net2771 net:u_fabric/g_isram_1rw1r.u_isram/net2788 net:u_fabric/g_isram_1rw1r.u_isram/net2795 net:u_fabric/net1988
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (696.9000, 972.9000) - (703.8000, 979.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 903.9000) - (655.5000, 910.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1048.8000) - (683.1000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2956 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_120_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_134_ net:u_fabric/g_isram_1rw1r.u_isram/net2892 net:u_fabric/g_isram_1rw1r.u_isram/net2895 net:u_fabric/g_isram_1rw1r.u_isram/net2828 net:u_fabric/g_isram_1rw1r.u_isram/net2830 net:u_fabric/g_isram_1rw1r.u_isram/net2850 net:u_fabric/g_isram_1rw1r.u_isram/net2922 net:u_fabric/gpio_rdata[7] net:u_fabric/isd_rdata[24] net:u_fabric/isd_rdata[25] net:u_fabric/isd_rdata[4] net:u_fabric/isi_rdata[13] net:u_fabric/isi_rdata[18] net:u_fabric/isi_rdata[20] net:u_fabric/isi_rdata[24] net:u_fabric/isi_rdata[25] net:u_fabric/isi_rdata[26] net:u_fabric/isi_rdata[27] net:u_fabric/isi_rdata[28] net:u_fabric/isi_rdata[2] net:u_fabric/isi_rdata[5] net:u_fabric/isi_rdata[6] net:u_fabric/isi_rdata[7] net:u_fabric/isi_rdata[9]
+	comment: capacity:25 usage:26 congestion:1
+	bbox = (669.3000, 938.4000) - (676.2000, 945.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (641.7000, 890.1000) - (648.6000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:uart_txd_o net:u_fabric/g_isram_1rw1r.u_isram/net2955 net:clknet_leaf_9_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2954 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_120_ net:u_fabric/g_isram_1rw1r.u_isram/net2826 net:u_fabric/g_isram_1rw1r.u_isram/net2916 net:u_fabric/net1926 net:u_fabric/net2403 net:u_fabric/gpio_rdata[5] net:u_fabric/isd_rdata[0] net:u_fabric/isd_rdata[11] net:u_fabric/isd_rdata[15] net:u_fabric/isd_rdata[22] net:u_fabric/isd_rdata[27] net:u_fabric/isd_rdata[2] net:u_fabric/isi_rdata[11] net:u_fabric/isi_rdata[12] net:u_fabric/g_isram_1rw1r.u_isram/_000_ net:u_fabric/u_rom/_061_ net:u_fabric/u_rom/_089_ net:u_fabric/u_rom/_094_ net:u_fabric/u_rom/_118_ net:u_fabric/net197 net:u_fabric/g_isram_1rw1r.u_isram/net2736 net:u_fabric/g_isram_1rw1r.u_isram/net2764 net:u_fabric/g_isram_1rw1r.u_isram/net2772 net:u_fabric/g_isram_1rw1r.u_isram/net2791
+	comment: capacity:27 usage:28 congestion:1
+	bbox = (690.0000, 959.1000) - (696.9000, 966.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 1041.9000) - (690.0000, 1048.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 883.2000) - (669.3000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_clk_i_regs net:net2199 net:clknet_leaf_5_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[24] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[27] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[30] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_011_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_130_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_132_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_136_ net:u_fabric/g_isram_1rw1r.u_isram/net2832 net:net2314 net:u_fabric/isi_rdata[15] net:u_fabric/isi_rdata[16] net:u_fabric/isi_rdata[17] net:u_fabric/g_isram_1rw1r.u_isram/net2649 net:net2009 net:u_fabric/net283 net:u_fabric/g_isram_1rw1r.u_isram/net2740 net:u_fabric/g_isram_1rw1r.u_isram/net2741 net:u_fabric/g_isram_1rw1r.u_isram/net2756 net:u_fabric/g_isram_1rw1r.u_isram/net2765 net:u_fabric/g_isram_1rw1r.u_isram/net2770 net:u_fabric/g_isram_1rw1r.u_isram/net2797 net:u_fabric/g_isram_1rw1r.u_isram/net2796 net:u_fabric/net1991 net:u_fabric/net1976
+	comment: capacity:25 usage:28 congestion:3
+	bbox = (683.1000, 986.7000) - (690.0000, 993.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 883.2000) - (655.5000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 890.1000) - (641.7000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:core_sleep_o net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[17] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[20] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[24] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[25] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[31] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:u_fabric/g_isram_1rw1r.u_isram/net2907 net:u_fabric/g_isram_1rw1r.u_isram/net2649 net:clknet_5_4__leaf_u_core\/clk net:u_fabric/g_isram_1rw1r.u_isram/net1934 net:u_fabric/g_isram_1rw1r.u_isram/net1939 net:u_fabric/g_isram_1rw1r.u_isram/net1951 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2030 net:u_fabric/g_isram_1rw1r.u_isram/net2658 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2706 net:u_fabric/g_isram_1rw1r.u_isram/net2715 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2763 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2769 net:u_fabric/g_isram_1rw1r.u_isram/net2792 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:u_fabric/net1979
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (641.7000, 1000.5000) - (648.6000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[5] net:instr_addr[6] net:u_fabric/g_isram_1rw1r.u_isram/net2823 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[20] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[29] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_124_ net:u_fabric/g_isram_1rw1r.u_isram/net2859 net:u_fabric/g_isram_1rw1r.u_isram/net2916 net:u_fabric/g_isram_1rw1r.u_isram/net2847 net:u_fabric/g_isram_1rw1r.u_isram/net2934 net:u_fabric/g_isram_1rw1r.u_isram/net2930 net:u_fabric/isd_rdata[12] net:u_fabric/isd_rdata[13] net:u_fabric/isd_rdata[14] net:u_fabric/isd_rdata[16] net:u_fabric/isd_rdata[17] net:u_fabric/isd_rdata[19] net:u_fabric/isd_rdata[21] net:u_fabric/isd_rdata[30] net:u_fabric/rom_addr[7] net:u_fabric/u_rom/_095_ net:u_fabric/u_rom/_098_ net:u_fabric/u_uart/rxd net:u_fabric/u_xbar/_080_ net:net2009 net:u_fabric/net279 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/g_isram_1rw1r.u_isram/net2721 net:u_fabric/g_isram_1rw1r.u_isram/net2724 net:u_fabric/g_isram_1rw1r.u_isram/net2769 net:u_fabric/net1985
+	comment: capacity:28 usage:32 congestion:4
+	bbox = (669.3000, 966.0000) - (676.2000, 972.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2904
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 917.7000) - (690.0000, 924.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[13] net:instr_addr[15] net:instr_addr[20] net:instr_addr[6] net:u_fabric/g_isram_1rw1r.u_isram/net2806 net:u_fabric/g_isram_1rw1r.u_isram/net2934 net:u_fabric/g_isram_1rw1r.u_isram/net2930 net:u_fabric/isd_rdata[13] net:u_fabric/isd_rdata[14] net:u_fabric/isd_rdata[16] net:u_fabric/isd_rdata[17] net:u_fabric/isd_rdata[19] net:u_fabric/isd_rdata[21] net:u_fabric/isd_rdata[30] net:u_fabric/isi_rdata[11] net:u_fabric/u_uart/rxd net:u_fabric/u_xbar/_070_ net:u_fabric/u_xbar/_079_ net:u_fabric/net214 net:u_fabric/net279 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/g_isram_1rw1r.u_isram/net2760 net:u_fabric/g_isram_1rw1r.u_isram/net2764 net:u_fabric/g_isram_1rw1r.u_isram/net2768 net:u_fabric/g_isram_1rw1r.u_isram/net2774 net:u_fabric/net1985 net:u_fabric/net1988
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (614.1000, 966.0000) - (621.0000, 972.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2952 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[17] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[20] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[24] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[25] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[31] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:u_fabric/g_isram_1rw1r.u_isram/net2850 net:u_fabric/g_isram_1rw1r.u_isram/net2907 net:u_fabric/g_isram_1rw1r.u_isram/net2929 net:u_fabric/g_isram_1rw1r.u_isram/net2649 net:clknet_5_4__leaf_u_core\/clk net:u_fabric/g_isram_1rw1r.u_isram/net1934 net:u_fabric/g_isram_1rw1r.u_isram/net1939 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2658 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2706 net:u_fabric/g_isram_1rw1r.u_isram/net2715 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2763 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2769 net:u_fabric/g_isram_1rw1r.u_isram/net2792 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:u_fabric/net1979
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (627.9000, 1000.5000) - (634.8000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 890.1000) - (655.5000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 1048.8000) - (662.4000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 903.9000) - (662.4000, 910.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_leaf_10_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2802 net:u_fabric/g_isram_1rw1r.u_isram/net2948 net:u_fabric/g_isram_1rw1r.u_isram/net2830 net:u_fabric/g_isram_1rw1r.u_isram/net2957 net:u_fabric/g_isram_1rw1r.u_isram/net2925 net:u_fabric/g_isram_1rw1r.u_isram/net2932 net:u_fabric/g_isram_1rw1r.u_isram/net2928 net:u_fabric/gpio_err net:u_fabric/gpio_rdata[4] net:u_fabric/isd_rdata[1] net:u_fabric/isd_rdata[23] net:u_fabric/isd_rdata[26] net:u_fabric/isd_rdata[5] net:u_fabric/isd_rdata[7] net:u_fabric/isd_rdata[8] net:u_fabric/isi_rdata[1] net:u_fabric/isi_rdata[8] net:u_fabric/rom_rdata[23] net:u_fabric/rom_rdata[2] net:u_fabric/rom_req net:u_fabric/net232 net:u_fabric/g_isram_1rw1r.u_isram/net2801
+	comment: capacity:22 usage:23 congestion:1
+	bbox = (696.9000, 945.3000) - (703.8000, 952.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_busy net:u_fabric/g_isram_1rw1r.u_isram/net2952 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[17] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[25] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[31] net:clknet_leaf_7_u_core\/clk net:u_core/u_cve2_core/net2323 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_valid net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/rdata_outstanding_q[1] net:u_fabric/net2401 net:u_fabric/g_isram_1rw1r.u_isram/net2406 net:u_fabric/net2402 net:u_fabric/g_isram_1rw1r.u_isram/net2929 net:u_fabric/g_isram_1rw1r.u_isram/net2646 net:u_fabric/g_isram_1rw1r.u_isram/net1936 net:u_fabric/g_isram_1rw1r.u_isram/net1943 net:u_fabric/g_isram_1rw1r.u_isram/net1946 net:u_fabric/g_isram_1rw1r.u_isram/net2006 net:u_fabric/net214 net:u_fabric/g_isram_1rw1r.u_isram/net2652 net:u_fabric/g_isram_1rw1r.u_isram/net2706 net:u_fabric/g_isram_1rw1r.u_isram/net2718 net:u_fabric/g_isram_1rw1r.u_isram/net2739 net:u_fabric/g_isram_1rw1r.u_isram/net2745 net:u_fabric/g_isram_1rw1r.u_isram/net2759 net:u_fabric/g_isram_1rw1r.u_isram/net2767 net:u_fabric/g_isram_1rw1r.u_isram/net2790 net:u_fabric/g_isram_1rw1r.u_isram/net2799 net:u_fabric/net2007 net:u_fabric/g_isram_1rw1r.u_isram/net1994
+	comment: capacity:28 usage:31 congestion:3
+	bbox = (683.1000, 993.6000) - (690.0000, 1000.5000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 1048.8000) - (655.5000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net2010
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 910.8000) - (690.0000, 917.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 1021.2000) - (662.4000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2904
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 917.7000) - (696.9000, 924.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (641.7000, 1035.0000) - (648.6000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 1041.9000) - (669.3000, 1048.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 1021.2000) - (690.0000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_rdata[2] net:rst_n net:clknet_leaf_10_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2803 net:u_fabric/g_isram_1rw1r.u_isram/net2821 net:u_fabric/net2439 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[15] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[26] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_120_ net:u_fabric/g_isram_1rw1r.u_isram/net2895 net:u_fabric/g_isram_1rw1r.u_isram/net2850 net:u_fabric/g_isram_1rw1r.u_isram/net2928 net:u_fabric/isd_rdata[25] net:u_fabric/isd_rdata[6] net:u_fabric/isi_rdata[10] net:u_fabric/isi_rdata[19] net:u_fabric/isi_rdata[21] net:u_fabric/isi_rdata[22] net:u_fabric/isi_rdata[4] net:u_fabric/net1974 net:u_fabric/net1980 net:u_fabric/net1983 net:u_fabric/net1986 net:u_fabric/net1989 net:u_fabric/net190 net:u_fabric/net215 net:u_fabric/g_isram_1rw1r.u_isram/net2655 net:u_fabric/net1971
+	comment: capacity:26 usage:29 congestion:3
+	bbox = (683.1000, 931.5000) - (690.0000, 938.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1035.0000) - (641.7000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2823 net:u_fabric/net2439 net:u_fabric/g_isram_1rw1r.u_isram/net2859 net:u_fabric/g_isram_1rw1r.u_isram/net2904 net:u_fabric/g_isram_1rw1r.u_isram/net2928 net:clknet_leaf_376_u_core\/clk net:u_fabric/gpio_rdata[0] net:u_fabric/gpio_rdata[7] net:u_fabric/isd_rdata[25] net:u_fabric/isd_rdata[6] net:u_fabric/isi_rdata[10] net:u_fabric/isi_rdata[19] net:u_fabric/isi_rdata[21] net:u_fabric/isi_rdata[22] net:u_fabric/isi_rdata[23] net:u_fabric/isi_rdata[29] net:u_fabric/isi_rdata[4] net:u_fabric/net1974 net:u_fabric/net1980 net:u_fabric/net1983 net:u_fabric/net1986 net:u_fabric/net1989 net:u_fabric/net215 net:u_fabric/g_isram_1rw1r.u_isram/net2736 net:u_fabric/g_isram_1rw1r.u_isram/net2761 net:u_fabric/net1971
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (614.1000, 931.5000) - (621.0000, 938.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (641.7000, 883.2000) - (648.6000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 890.1000) - (690.0000, 897.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:core_sleep_o
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1014.3000) - (683.1000, 1021.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_err net:u_fabric/g_isram_1rw1r.u_isram/net2822 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_122_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/net2267 net:u_fabric/g_isram_1rw1r.u_isram/net1930 net:u_fabric/g_isram_1rw1r.u_isram/net1939 net:u_fabric/net1970 net:u_fabric/g_isram_1rw1r.u_isram/net2000 net:u_fabric/g_isram_1rw1r.u_isram/net2006 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2030 net:net192 net:u_fabric/g_isram_1rw1r.u_isram/net2640 net:u_fabric/g_isram_1rw1r.u_isram/net2658 net:u_fabric/g_isram_1rw1r.u_isram/net2667 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2703 net:u_fabric/g_isram_1rw1r.u_isram/net2712 net:u_fabric/g_isram_1rw1r.u_isram/net2715 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2742 net:u_fabric/g_isram_1rw1r.u_isram/net2741 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2790 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:u_fabric/net1979
+	comment: capacity:27 usage:28 congestion:1
+	bbox = (690.0000, 1000.5000) - (696.9000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 1048.8000) - (690.0000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:rst_n net:u_fabric/g_isram_1rw1r.u_isram/net2803 net:u_fabric/g_isram_1rw1r.u_isram/net2809 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[20] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[28] net:u_fabric/g_isram_1rw1r.u_isram/net2892 net:u_fabric/g_isram_1rw1r.u_isram/net2901 net:u_fabric/g_isram_1rw1r.u_isram/net2859 net:u_fabric/g_isram_1rw1r.u_isram/net2925 net:u_fabric/g_isram_1rw1r.u_isram/net2919 net:u_fabric/g_isram_1rw1r.u_isram/net1925 net:u_fabric/g_isram_1rw1r.u_isram/net2937 net:u_fabric/g_isram_1rw1r.u_isram/net2959 net:u_fabric/gpio_rdata[3] net:u_fabric/isd_rdata[10] net:u_fabric/isd_rdata[18] net:u_fabric/isd_rdata[20] net:u_fabric/isd_rdata[28] net:u_fabric/isd_rdata[29] net:u_fabric/isd_rdata[31] net:u_fabric/isd_rdata[9] net:u_fabric/rom_addr[2] net:u_fabric/rom_addr[5] net:u_fabric/u_rom/_060_ net:u_fabric/u_rom/_072_ net:u_fabric/u_rom/_090_ net:u_fabric/u_rom/_108_ net:u_fabric/u_rom/_115_ net:u_fabric/g_isram_1rw1r.u_isram/net2655
+	comment: capacity:29 usage:30 congestion:1
+	bbox = (690.0000, 952.2000) - (696.9000, 959.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:rst_n net:u_fabric/g_isram_1rw1r.u_isram/net2956 net:delaynet_22_clk_i net:u_fabric/g_isram_1rw1r.u_isram/net2805 net:u_fabric/g_isram_1rw1r.u_isram/net2953 net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_163_ net:u_fabric/g_isram_1rw1r.u_isram/net2892 net:u_fabric/g_isram_1rw1r.u_isram/net2832 net:clknet_leaf_377_u_core\/clk net:u_fabric/isi_rdata[13] net:u_fabric/isi_rdata[18] net:u_fabric/isi_rdata[20] net:u_fabric/isi_rdata[24] net:u_fabric/isi_rdata[25] net:u_fabric/isi_rdata[26] net:u_fabric/isi_rdata[27] net:u_fabric/isi_rdata[28] net:u_fabric/isi_rdata[2] net:u_fabric/isi_rdata[5] net:u_fabric/isi_rdata[6] net:u_fabric/isi_rdata[7] net:u_fabric/isi_rdata[9] net:u_fabric/g_isram_1rw1r.u_isram/_000_ net:net9 net:u_fabric/net1931 net:u_fabric/net1992
+	comment: capacity:25 usage:26 congestion:1
+	bbox = (614.1000, 938.4000) - (621.0000, 945.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[4] net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2822 net:u_fabric/g_isram_1rw1r.u_isram/net2824 net:u_fabric/g_isram_1rw1r.u_isram/net2953 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[15] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[27] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_126_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_127_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/stored_addr_q[6] net:net2314 net:u_fabric/net2410 net:u_fabric/g_isram_1rw1r.u_isram/net2409 net:u_fabric/gpio_sel net:u_fabric/isd_rdata[3] net:u_fabric/isi_rdata[0] net:u_fabric/u_xbar/net2346 net:u_fabric/u_xbar/_078_ net:u_fabric/g_isram_1rw1r.u_isram/net2733 net:u_fabric/g_isram_1rw1r.u_isram/net2737 net:u_fabric/g_isram_1rw1r.u_isram/net2745 net:u_fabric/g_isram_1rw1r.u_isram/net2766 net:u_fabric/g_isram_1rw1r.u_isram/net2771 net:u_fabric/g_isram_1rw1r.u_isram/net2774 net:u_fabric/g_isram_1rw1r.u_isram/net2788 net:u_fabric/g_isram_1rw1r.u_isram/net2793 net:u_fabric/g_isram_1rw1r.u_isram/net2795 net:u_fabric/net1988 net:u_fabric/net1947
+	comment: capacity:26 usage:29 congestion:3
+	bbox = (669.3000, 972.9000) - (676.2000, 979.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 1048.8000) - (676.2000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_addr[8] net:u_fabric/g_isram_1rw1r.u_isram/net2955 net:clknet_0_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[26] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_075_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_078_ net:u_fabric/g_isram_1rw1r.u_isram/net2830 net:net2313 net:u_fabric/g_isram_1rw1r.u_isram/net2901 net:u_fabric/g_isram_1rw1r.u_isram/net2847 net:u_fabric/g_isram_1rw1r.u_isram/net2919 net:clknet_leaf_374_u_core\/clk net:u_fabric/gpio_rdata[3] net:u_fabric/gpio_rdata[5] net:u_fabric/isd_rdata[10] net:u_fabric/isd_rdata[18] net:u_fabric/isd_rdata[20] net:u_fabric/isd_rdata[28] net:u_fabric/isd_rdata[31] net:u_fabric/isd_rdata[9] net:net2010 net:net192 net:u_fabric/g_isram_1rw1r.u_isram/net2643 net:u_fabric/g_isram_1rw1r.u_isram/net2721 net:u_fabric/g_isram_1rw1r.u_isram/net2745 net:u_fabric/net1973
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (634.8000, 952.2000) - (641.7000, 959.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2802 net:u_fabric/g_isram_1rw1r.u_isram/net2948 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[26] net:u_fabric/g_isram_1rw1r.u_isram/net2957 net:u_fabric/g_isram_1rw1r.u_isram/net2913 net:u_fabric/g_isram_1rw1r.u_isram/net2919 net:u_fabric/g_isram_1rw1r.u_isram/net2932 net:u_fabric/gpio_err net:u_fabric/gpio_rdata[4] net:u_fabric/isd_rdata[1] net:u_fabric/isd_rdata[23] net:u_fabric/isd_rdata[26] net:u_fabric/isd_rdata[5] net:u_fabric/isd_rdata[7] net:u_fabric/isd_rdata[8] net:u_fabric/isi_rdata[1] net:u_fabric/isi_rdata[8] net:u_fabric/rom_req net:u_fabric/g_isram_1rw1r.u_isram/_000_ net:u_fabric/g_isram_1rw1r.u_isram/net1958 net:u_fabric/net1992 net:u_fabric/net232 net:u_fabric/g_isram_1rw1r.u_isram/net2801
+	comment: capacity:22 usage:23 congestion:1
+	bbox = (669.3000, 945.3000) - (676.2000, 952.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (655.5000, 883.2000) - (662.4000, 890.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_3_1__leaf_clk_i_regs net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (690.0000, 1014.3000) - (696.9000, 1021.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_21_clk_i net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2823 net:clknet_3_0__leaf_clk_i_regs net:clknet_leaf_5_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[17] net:clknet_leaf_7_u_core\/clk net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_069_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_128_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_140_ net:u_fabric/u_xbar/net2347 net:u_fabric/g_isram_1rw1r.u_isram/net2847 net:u_fabric/g_isram_1rw1r.u_isram/net2409 net:u_fabric/isi_rdata[14] net:u_fabric/isi_rdata[30] net:u_fabric/isi_rdata[31] net:u_fabric/isi_rdata[3] net:u_fabric/u_gpio/_027_ net:u_fabric/u_xbar/_097_ net:u_fabric/u_xbar/i_sel_q[3] net:u_fabric/net1952 net:u_fabric/net270 net:u_fabric/net303 net:u_fabric/net304 net:u_fabric/g_isram_1rw1r.u_isram/net2733 net:u_fabric/g_isram_1rw1r.u_isram/net2740 net:u_fabric/g_isram_1rw1r.u_isram/net2761 net:u_fabric/g_isram_1rw1r.u_isram/net2760 net:u_fabric/g_isram_1rw1r.u_isram/net2777 net:u_fabric/g_isram_1rw1r.u_isram/net2793 net:u_fabric/net1982
+	comment: capacity:29 usage:31 congestion:2
+	bbox = (690.0000, 979.8000) - (696.9000, 986.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 1035.0000) - (627.9000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (627.9000, 1035.0000) - (634.8000, 1041.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[24] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[25] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[29] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[31] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_130_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_132_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_136_ net:u_fabric/g_isram_1rw1r.u_isram/net2832 net:net2314 net:u_fabric/g_isram_1rw1r.u_isram/net2907 net:u_fabric/isi_rdata[15] net:u_fabric/isi_rdata[16] net:u_fabric/isi_rdata[17] net:u_fabric/g_isram_1rw1r.u_isram/net2649 net:net2009 net:u_fabric/net283 net:u_fabric/g_isram_1rw1r.u_isram/net2652 net:u_fabric/g_isram_1rw1r.u_isram/net2739 net:u_fabric/g_isram_1rw1r.u_isram/net2756 net:u_fabric/g_isram_1rw1r.u_isram/net2765 net:u_fabric/g_isram_1rw1r.u_isram/net2770 net:u_fabric/g_isram_1rw1r.u_isram/net2796 net:u_fabric/net2007 net:u_fabric/net1991 net:u_fabric/net1976 net:u_fabric/net1973
+	comment: capacity:25 usage:26 congestion:1
+	bbox = (690.0000, 986.7000) - (696.9000, 993.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 1021.2000) - (669.3000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1048.8000) - (641.7000, 1055.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_
+	comment: capacity:0 usage:2 congestion:2
+	bbox = (669.3000, 1021.2000) - (676.2000, 1028.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 1041.9000) - (676.2000, 1048.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2802 net:u_fabric/g_isram_1rw1r.u_isram/net2948 net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[22] net:u_fabric/g_isram_1rw1r.u_isram/net2957 net:u_fabric/g_isram_1rw1r.u_isram/net2913 net:u_fabric/g_isram_1rw1r.u_isram/net2844 net:u_fabric/g_isram_1rw1r.u_isram/net2933 net:u_fabric/g_isram_1rw1r.u_isram/net2932 net:u_fabric/gpio_err net:u_fabric/gpio_rdata[4] net:u_fabric/isd_rdata[1] net:u_fabric/isd_rdata[23] net:u_fabric/isd_rdata[26] net:u_fabric/isd_rdata[5] net:u_fabric/isd_rdata[7] net:u_fabric/isd_rdata[8] net:u_fabric/isi_rdata[1] net:u_fabric/isi_rdata[8] net:u_fabric/rom_rdata[23] net:u_fabric/rom_rdata[2] net:u_fabric/u_rom/_005_ net:u_fabric/g_isram_1rw1r.u_isram/net1958 net:u_fabric/net1992 net:u_fabric/net232 net:u_fabric/g_isram_1rw1r.u_isram/net2768 net:u_fabric/g_isram_1rw1r.u_isram/net2801
+	comment: capacity:25 usage:26 congestion:1
+	bbox = (683.1000, 945.3000) - (690.0000, 952.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 897.0000) - (690.0000, 903.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_0_clk_i_regs net:u_fabric/g_isram_1rw1r.u_isram/net2805 net:clknet_2_0_0_clk_i_regs net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_163_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/stored_addr_q[10] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/stored_addr_q[2] net:u_fabric/g_isram_1rw1r.u_isram/net2895 net:u_fabric/gpio_rdata[0] net:u_fabric/isi_rdata[13] net:u_fabric/isi_rdata[18] net:u_fabric/isi_rdata[20] net:u_fabric/isi_rdata[24] net:u_fabric/isi_rdata[25] net:u_fabric/isi_rdata[26] net:u_fabric/isi_rdata[27] net:u_fabric/isi_rdata[28] net:u_fabric/isi_rdata[2] net:u_fabric/isi_rdata[5] net:u_fabric/isi_rdata[6] net:u_fabric/isi_rdata[7] net:u_fabric/isi_rdata[9] net:u_fabric/g_isram_1rw1r.u_isram/_000_ net:net9 net:u_fabric/net1931 net:u_fabric/g_isram_1rw1r.u_isram/net1958 net:u_fabric/net1992 net:u_fabric/g_isram_1rw1r.u_isram/net2791 net:u_fabric/g_isram_1rw1r.u_isram/net2797
+	comment: capacity:27 usage:28 congestion:1
+	bbox = (641.7000, 938.4000) - (648.6000, 945.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2766 net:u_fabric/g_isram_1rw1r.u_isram/net2773
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (690.0000, 1007.4000) - (696.9000, 1014.3000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:instr_err net:u_core/u_cve2_core/if_stage_i/net1879 net:clknet_3_1__leaf_clk_i_regs net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[23] net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[29] net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_122_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_128_ net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_ net:u_fabric/g_isram_1rw1r.u_isram/net1930 net:u_fabric/g_isram_1rw1r.u_isram/net1934 net:u_fabric/g_isram_1rw1r.u_isram/net1951 net:u_fabric/net1970 net:u_fabric/g_isram_1rw1r.u_isram/net2000 net:u_fabric/g_isram_1rw1r.u_isram/net2023 net:u_fabric/g_isram_1rw1r.u_isram/net2030 net:u_fabric/g_isram_1rw1r.u_isram/net2640 net:u_fabric/g_isram_1rw1r.u_isram/net2658 net:u_fabric/g_isram_1rw1r.u_isram/net2667 net:u_fabric/g_isram_1rw1r.u_isram/net2700 net:u_fabric/g_isram_1rw1r.u_isram/net2703 net:u_fabric/g_isram_1rw1r.u_isram/net2712 net:u_fabric/g_isram_1rw1r.u_isram/net2715 net:u_fabric/g_isram_1rw1r.u_isram/net2738 net:u_fabric/g_isram_1rw1r.u_isram/net2742 net:u_fabric/g_isram_1rw1r.u_isram/net2762 net:u_fabric/g_isram_1rw1r.u_isram/net2766 net:u_fabric/g_isram_1rw1r.u_isram/net2792 net:u_fabric/g_isram_1rw1r.u_isram/net2798 net:u_fabric/net1979
+	comment: capacity:26 usage:30 congestion:4
+	bbox = (683.1000, 1000.5000) - (690.0000, 1007.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 890.1000) - (669.3000, 897.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:core_sleep_o
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 1014.3000) - (696.9000, 1021.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 897.0000) - (627.9000, 903.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 890.1000) - (627.9000, 897.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][13]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (386.4000, 924.6000) - (393.3000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][10]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (427.8000, 924.6000) - (434.7000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (262.2000, 924.6000) - (269.1000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 883.2000) - (627.9000, 890.1000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1021.2000) - (641.7000, 1028.1000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1021.2000) - (683.1000, 1028.1000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 1014.3000) - (676.2000, 1021.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 1007.4000) - (627.9000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 903.9000) - (641.7000, 910.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][15] net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][8]
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (372.6000, 924.6000) - (379.5000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1007.4000) - (641.7000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 897.0000) - (641.7000, 903.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 1007.4000) - (676.2000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 910.8000) - (655.5000, 917.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1035.0000) - (641.7000, 1041.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1014.3000) - (641.7000, 1021.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 1014.3000) - (655.5000, 1021.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2791
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (524.4000, 924.6000) - (531.3000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 1021.2000) - (627.9000, 1028.1000) on Layer -
+violation type: Vertical congestion
+	srcs: net:core_sleep_o
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1007.4000) - (683.1000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net2010
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 910.8000) - (683.1000, 917.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net2010
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 917.7000) - (683.1000, 924.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 903.9000) - (627.9000, 910.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][6]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (414.0000, 924.6000) - (420.9000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 917.7000) - (627.9000, 924.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][16] net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][9]
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (358.8000, 924.6000) - (365.7000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2904
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 917.7000) - (690.0000, 924.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1028.1000) - (641.7000, 1035.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 910.8000) - (641.7000, 917.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 1028.1000) - (627.9000, 1035.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (662.4000, 1035.0000) - (669.3000, 1041.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 903.9000) - (655.5000, 910.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 910.8000) - (627.9000, 917.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 1007.4000) - (655.5000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[16]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (621.0000, 1014.3000) - (627.9000, 1021.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:delaynet_27_clk_i
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 1041.9000) - (641.7000, 1048.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (648.6000, 917.7000) - (655.5000, 924.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_2_0_0_clk_i_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 897.0000) - (683.1000, 903.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][17] net:u_fabric/g_isram_1rw1r.u_isram/net2797
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (345.0000, 924.6000) - (351.9000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][4] net:u_fabric/g_isram_1rw1r.u_isram/bank_dout1\[1\][5]
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (496.8000, 924.6000) - (503.7000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 1028.1000) - (683.1000, 1035.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_3_1__leaf_clk_i_regs net:u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_
+	comment: capacity:0 usage:2 congestion:2
+	bbox = (690.0000, 1007.4000) - (696.9000, 1014.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_fabric/g_isram_1rw1r.u_isram/net2759
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (552.0000, 924.6000) - (558.9000, 931.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 917.7000) - (641.7000, 924.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:irq_gpio
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (634.8000, 890.1000) - (641.7000, 897.0000) on Layer -

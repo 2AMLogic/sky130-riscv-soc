@@ -1,0 +1,57 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 8
+[INFO GRT-0004] Blockages: 47457
+[INFO GRT-0019] Found 2 clock nets.
+[WARNING GRT-0281] Net u_core/clk has a large fanout of 2422 terminals.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 2422
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal     510376        510376          0.00%
+met2       Vertical       400523        400523          0.00%
+met3       Horizontal     303038        303142          -0.03%
+met4       Vertical       198846        199702          -0.43%
+met5       Horizontal      44110         44110          0.00%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove congestion.
+[INFO GRT-0102] Start extra iteration 1/1
+[INFO GRT-0197] Via related to pin nodes: 142077
+[INFO GRT-0198] Via related Steiner nodes: 3795
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 186722
+[INFO GRT-0112] Final usage 3D: 770297
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1            510376         79032           15.49%             0 /  1 / 11
+met2            400523        102757           25.66%             0 /  5 / 20124
+met3            303142         12731            4.20%             1 /  1 /  4
+met4            199702         15063            7.54%             0 /  2 / 3115
+met5             44110           548            1.24%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          1457853        210131           14.41%             1 /  9 / 23254
+
+[INFO GRT-0018] Total wirelength: 1900184 um
+[INFO GRT-0014] Routed nets: 21190
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+Error: diag3.tcl, 9 GRT-0116

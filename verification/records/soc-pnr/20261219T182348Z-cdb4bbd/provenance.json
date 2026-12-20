@@ -1,0 +1,28 @@
+{
+  "commit": "cdb4bbd07b9e6b1a99c5c1b927626615e67bcdf6",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.9.2 (PyPI release, uvx --from klayout-tools==0.9.2: the PIN_KLT in scripts/setup-env.sh)",
+    "openroad": "26Q3-1510-g6cb3f2b704 (openroad/orfs image sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f764ccb733218b8a5e55824b)",
+    "pdk": "sky130A from ciel 3.1.0 at /home/ubuntu/.ciel (PIN_CIEL); the pdk_revision above is the open_pdks revision pinned in scripts/setup-env.sh",
+    "host": "loom-crew-1 (AWS dispatch worker), one job at a time"
+  },
+  "command": "uvx --from klayout-tools==0.9.2 klt place-and-route pnr_request_place.json --format json (target_stage place, a0 arrangement), then openroad -no_init -exit gr_place_iter1.tcl | gr_place_iter50.tcl | gr_place_iter300.tcl | gr_place_blockage_test.tcl on its soc_top_place.odb",
+  "note": "Router diagnostics, not a place-and-route attempt and not a klt route-stage run: scratch OpenROAD sessions on the place-stage database of the a0 arrangement, made before the authorised attempt (20261219T184429Z-0a34c5b) to see what the remaining overflow is. The commit is main when the diagnostics ran; flow/soc/pnr_request.json was unmodified (the a0 arrangement) and pnr_request_place.json is that request with target_stage place and a scratch outputs directory. The request paths are relative to that scratch directory. No CTS ran, so the numbers are not comparable with route-stage totals. Layout state: floorplan and placement only; no routed DEF, GDS or SPEF; no timing or Fmax figure is claimed (klt_place_result.json is kept as the raw stage document).",
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "pinned_inputs": {
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_liberty_sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba",
+    "sram_macro_lef_sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e"
+  },
+  "outcome": {
+    "global_route_total_overflow_after_1_iteration": 23254,
+    "global_route_total_overflow_after_50_iterations": 1188,
+    "global_route_total_overflow_with_300_iterations_budget": 1072,
+    "iterations_run_with_300_budget": 70
+  }
+}

@@ -1,11 +1,15 @@
 # soc_top global-route congestion: analysis (issue #37)
 
-State: **not routed.** Four runs at the 3.8 mm² die
+State: **not routed.** Five runs at the 3.8 mm² die
 ([record 0004](../spec/decision-records/0004-sram-macro-organization.md), unchanged) fail global route
 (`GRT-0116`). No routed GDS, no timing, no Fmax figure exists. Evidence is under
-`verification/records/soc-pnr/20261111T19280{0..3}Z-11a90b0/` (a0 baseline, a1, a3, a4).
-Tools: klt git `34a20645`, OpenROAD `26Q3-1510-g6cb3f2b704`. a0 is a re-run of the earlier
+`verification/records/soc-pnr/20261111T19280{0..3}Z-11a90b0/` (a0 baseline, a1, a3, a4) and
+`verification/records/soc-pnr/20261219T184429Z-0a34c5b/` (a5).
+Tools: klt git `34a20645`, OpenROAD `26Q3-1510-g6cb3f2b704` for a0 to a4; klt 0.9.2 for a5. a0 is a re-run of the earlier
 arrangement, not one of the four new arrangements (a1, a3, a4 are three of them; a fourth was not run, see § 3).
+a5 is the one attempt of the operator ruling of 2026-12-19: origins on the router's GCell grid and a one-GCell keep-out
+([record 0010](../spec/decision-records/0010-sram-macro-arrangement.md)). Its total overflow is 166 against a0's 1490,
+on a later klt build and a resynthesised netlist (§ 5).
 
 ## 1. Channel capacity against facing pins (done first)
 
@@ -19,6 +23,7 @@ macro below met5. `scripts/pnr_channel_capacity.py` counts pins facing each vert
 | a1 rebalanced | 144 / 70 / 144 | 94.82 / 51.30 / 94.82 | 1.52 / 1.36 / 1.52 |
 | a3 all N+S facing | 107 / 107 / 107 | 78.5 each | 1.36 each |
 | a4 baseline +5.44 µm | 144 / 70 / 144 | 78.5 each | 1.83 / 0.89 / 1.83 |
+| a5 GCell-aligned + keep-out | 144 / 70 / 144 | 73.36 / 80.26 / 80.26 | 1.96 / 0.87 / 1.79 |
 
 The free vertical space is 1930 - 4 x 416.54 = about 264 µm to share between three gaps. The standard
 cells are 0.222 mm² (pre-route) in a 564 µm centre corridor, so cell area is not the constraint.
@@ -27,27 +32,79 @@ The global-route report of the 2026-10-31 attempts was not kept; the records abo
 ## 2. What the router reports
 
 `scripts/pnr_congestion_by_region.py` bins `global_route -congestion_report_file` by macro footprint.
+In each archived `congestion_by_region.txt`, `tiles` counts one violation per direction and bounding box.
+A GCell with both horizontal and vertical overflow counts twice. `tiles cap=0` counts entries with zero
+capacity in the reported direction.
 
-| Attempt | Total congestion | In macro-interior tiles | Tiles with capacity 0 (of macro-interior tiles) |
+| Attempt | Total overflow (units) | Overflow inside footprints (units and % of total) | Interior violations with zero directional capacity / all interior violations |
 |---|---|---|---|
 | a0 baseline | 1490 | 1368 (92 %) | 1357 of 1360 |
 | a1 rebalanced | 8504 | 8274 (97 %) | 7460 of 7493 |
 | a3 | 4098 | 3755 (92 %) | 3598 of 3605 |
 | a4 (+5.44 µm) | 5119 | 4982 (97 %) | 4709 of 4738 |
+| a5 GCell-aligned + keep-out | 166 | 91 (55 %) | 81 of 84 |
 
-Reading: 92-97 % of the overflow is in g-cells whose centre lies inside a macro footprint and whose
-capacity is 0. The gaps between macros, which is what the arrangement changes, carry the rest. A 5.44 µm
+For a0 to a4, 92–97 % of the overflow lies inside macro footprints. Nearly all interior violations have
+zero capacity in the reported direction. The gaps between macros carry the rest of the overflow. A 5.44 µm
 shift alone moves the total from 1490 to 5119 with identical channel demand, so the total tracks where the
 macro pin tiles land against the router's g-cell grid (6.9 µm tiles in these reports), not channel width.
 Channel width is not the limiting factor at this die size. This is the evidence for klayout-tools#5313
-(an edge keep-out and a per-region overflow report).
+(an edge keep-out and a per-region overflow report). Section 4 traces individual nets across interior tiles.
 
 ## 3. Not established
 
 - The mechanism inside OpenROAD's capacity model for pin tiles inside an obstructed macro. Read from the
-  reports only; the OpenROAD source was not read.
-- Whether an arrangement with every macro edge on the g-cell grid routes. The 2.72 µm row pitch and the
-  6.9 µm tile coincide only at multiples of 938.4 µm, so this cannot be tried by moving macros.
-- A fourth arrangement was not run: after a4 the data show arrangement changes move the total by an
+  reports only; the OpenROAD source was not read. Section 4 says what the tiles are, not why the router
+  keeps them.
+- Whether an arrangement with every macro edge on the g-cell grid routes. a5 (§ 5) puts all eight origins and
+  both vertical edges of every macro on the grid; the top edges cannot be, the height being 60.368 GCells. It
+  does not route.
+- A fourth arrangement was not run in the 2026-11-11 pass: after a4 the data show arrangement changes move the total by an
   alignment effect, not a capacity trend, so another guess would not follow from the analysis.
   The operator bound is "at most four".
+- Which of the four things that changed between a0 and a5 carries the 1490 to 166 difference (§ 5).
+
+## 4. What the inside-footprint overflow is (2026-12-19)
+
+Record `20261219T182348Z-cdb4bbd`: scratch `global_route` sessions on the place-stage database of the a0
+arrangement, klt 0.9.2, the current netlist, no CTS. Not a place-and-route attempt.
+
+- **Grid.** `GRT-0023 Grid origin: (0, 0)`; the GCell is 6.9 µm. The macro is exactly 99 GCells wide.
+- **Iteration budget.** Total overflow 23 254 after 1 iteration, 1 188 after 50. With 300 allowed the router
+  stopped at 70 with 1 072.
+- **Net counts.** After 50 iterations, 1 076 of 1 188 overflow units lie inside two instruction SRAM
+  footprints. The report names 19 nets in bank 1 and 22 in bank 2. Their overlap is one net,
+  `u_fabric/g_isram_1rw1r.u_isram/net1989`, giving 40 distinct nets across 41 net–footprint pairs.
+  Three pairs occur in a single violation each.
+- **Observed paths.** In bank 2, `rst_n` follows an L-shaped run of 22 vertical GCells from the south
+  edge and 22 horizontal GCells toward the east edge. `u_fabric/g_isram_1rw1r.u_isram/net2821` spans
+  the height of the bank in 60 consecutive vertical GCells.
+- **Placement blockage.** One more `create_blockage` in open corridor changes neither the blockage count nor
+  any routing resource. `macros[].keepout` widens only a placement blockage.
+
+The long runs show that some nets cross zero-capacity GCells in a macro interior. For the L-shaped run,
+a detour around the corner would be about as long as the observed path. The report gives no routing cost
+for that alternative.
+With a 300-iteration budget, the a0 diagnostic still has 956 units of inside-footprint overflow.
+The placement blockage test above also leaves routing capacity unchanged.
+
+## 5. Attempt a5 (2026-12-19)
+
+Record `20261219T184429Z-0a34c5b`, route stage, klt 0.9.2: origins on GCell lines (x 20.7 and 1255.8 µm; y
+20.7, 510.6, 1007.4, 1504.2 µm), `keepout` 6.9 µm, halo and PDN unchanged, die unchanged. Global route
+still fails: **166** total (met1 26, met2 23, met3 57, met4 27, met5 33).
+
+- Inside instruction SRAM banks 1 and 2, 84 directional violations account for 91 overflow units across
+  71 distinct GCells. Thirteen GCells overflow in both directions. The 81 entries with zero capacity in
+  the reported direction account for 85 units, and the three with positive capacity account for six.
+- All 75 outside-footprint units lie between instruction SRAM banks 1 and 2, the second gap from the
+  bottom (y = 927.14–1007.40 µm, 80.26 µm wide, 70 facing pins). Entries with positive capacity in the reported direction account for
+  64 horizontal and seven vertical units. Entries with zero vertical capacity account for the other four.
+  The first gap (banks 0 and 1, y = 437.24–510.60 µm, 73.36 µm wide, 144 facing pins) has zero overflow.
+- A 300-iteration budget on the same CTS database stopped at 61 iterations with 172.
+- The floorplan log has 79 `PDN-0110` warnings; the a0 arrangement on the same klt and netlist has 26.
+
+**Not like for like.** a0's 1490 is on klt git `34a20645` and netlist `0e03ac74…`; a5 is on klt 0.9.2 and
+netlist `527458fb…` (resynthesised in #205). The only same-netlist number for a0 is the place-stage 1 188 of
+§ 4, which has no CTS. The difference is consistent with the arrangement helping, and the operator's bound of
+one attempt does not separate arrangement, keep-out, klt build and netlist.

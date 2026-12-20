@@ -9,6 +9,18 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-20
+
+- **PR #310**: feat: align soc_top macros to the GCell grid and record the attempt
+
+### 2026-12-17
+
+- **PR #308**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #307**: chore(loom): resync installed Loom to v0.20.144
+
 ### 2026-12-13
 
 - **PR #304**: chore(loom): resync installed Loom to v0.20.125
@@ -271,9 +283,4 @@ Maintained by the Loom Guide role.
 ### 2026-10-21
 
 - **PR #15**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-18
-
-- **PR #10**: fix(env): bump klt pin and record the smoke P&R leg
-- **Issue #9** (closed): Reconcile klt pin in setup-env.sh with the klt on the fleet workers, and re-run the smoke P&R leg on a docker-capable host
 

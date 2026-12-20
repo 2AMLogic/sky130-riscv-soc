@@ -2,6 +2,11 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-18
+
+- **PR #10**: fix(env): bump klt pin and record the smoke P&R leg
+- **Issue #9** (closed): Reconcile klt pin in setup-env.sh with the klt on the fleet workers, and re-run the smoke P&R leg on a docker-capable host
+
 ### 2026-10-17
 
 - **PR #8**: feat: pin sky130A PDK and toolchain with setup-env.sh and smoke synthesis record

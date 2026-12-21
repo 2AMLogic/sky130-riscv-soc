@@ -93,11 +93,14 @@
         "passed": true,
         "local_only": true
       }
-    ]
+    ],
+    "description": "Repo hygiene: README, LICENSE, both workflows, and the commands CI runs. RTL lint and xbar tests need Verilator/Icarus/cocotb, which the signoff runner lacks, so they are local_only there (ci.yml runs them)."
   },
   "provenance": {
-    "klt_version": "0.9.2",
-    "klayout_version": null,
+    "klt_version": "0.10.8",
+    "klt_git_commit": "205088af99a38965ab88a173db25aa76df4f1d8d",
+    "klt_reinstall_spec": "klayout-tools==0.10.8",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {

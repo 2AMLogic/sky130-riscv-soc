@@ -1,0 +1,66 @@
+{
+  "commit": "cab9dbf4c6cdfb1a2fd3ea41a23c2262663ac7c1",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.10.8 (PyPI release klayout-tools==0.10.8, wheel sha256 1c4f1171a6f51bed053dc37511ebf3b3c1ca40c76b37da35e38db02f310a8290 per the PyPI JSON API; run through `uvx --from klayout-tools==0.10.8`, the PIN_KLT in scripts/setup-env.sh; `klt --version` printed `klt 0.10.8`)",
+    "openroad": "26Q3-1510-g6cb3f2b704 (openroad/orfs image sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b, pulled for this run; the host wrapper runs it by that digest)",
+    "pdk": "sky130A from ciel 3.1.0 at /home/ubuntu/.ciel (PIN_CIEL); the pdk_revision above is the open_pdks revision pinned in scripts/setup-env.sh",
+    "host": "loom-crew-4 (AWS dispatch worker), single run, OpenROAD invoked with -threads 1"
+  },
+  "command": "OMP_NUM_THREADS=2 scripts/pnr-soc.sh",
+  "note": "The one retry of the committed a5 arrangement authorised by the operator ruling of 2026-12-19 (round 20261219-r44, r44-q02) after 2AMLogic/klayout-tools#10002: same request, same macro arrangement, same die, klt 0.9.2 -> 0.10.8. scripts/pnr-soc.sh runs `klt place-and-route flow/soc/pnr_request.json --format json` with target_stage route. The run started at 2026-12-21T11:08:12Z and ended at 2026-12-21T11:14:39Z (387 s; a5 took 260 s). klt exited 1 at the route stage; its stderr document is klt_error.json. The netlist, request, CVE2 commit and SRAM macro digests are identical to record 20261219T184429Z-0a34c5b, so klt is the only input that differs from a5.",
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "request": {
+    "file": "flow/soc/pnr_request.json",
+    "sha256": "e2c4d740a5ca72ff6ca504ed03400cbcda7da0dc437894baef19996c0dc31b43"
+  },
+  "pinned_inputs": {
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_liberty_sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba",
+    "sram_macro_lef_sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+    "sram_macro_gds_sha256": "c91d35525d6aa4f42053773eef80ecfc9e3e6eba20c6c6f3ca792a2a1422bb2c"
+  },
+  "stage_scripts_sha256": {
+    "pnr_soc_top_route.tcl": "17fff04e7b341f221aecce35d8acb77768d959d84ccf9d7a215dbbfbf07d7686",
+    "pnr_soc_top_route_detour.tcl": "92d847f41d82afa4a8bd28551d39123f53fed434bdcf6805fd5281dcb4563fad"
+  },
+  "openroad_invocations": {
+    "floorplan": "f5bc0507f20a4654a2d97878097ed0dc (returncode 0)",
+    "place": "56f8efd901ab40479c664d5ee0735b42 (returncode 0)",
+    "cts": "4d99e57d10c64be1b8ef6765bf5f47ba (returncode 0)",
+    "route": "a86a79c89e664c57819013aafd2bc483 (returncode 1, GRT-0116 then KLT_RETRY_BLOCKED_GCELL)",
+    "route_detour": "f9759615a03246e182a38b49d206ef57 (returncode 1, KLT_REJECTED_GCELL_DETOUR)"
+  },
+  "comparison_with_a5": {
+    "a5_record": "verification/records/soc-pnr/20261219T184429Z-0a34c5b",
+    "global_route_congestion_report_sha256_this_run": "6de335e2a9ec0491293b9c13180eec6f1a0cd73df1a6f3bc1152b6edc408a105",
+    "global_route_congestion_report_sha256_a5": "6de335e2a9ec0491293b9c13180eec6f1a0cd73df1a6f3bc1152b6edc408a105",
+    "primary_global_route_log_identical_modulo": "one added `[INFO ORD-0030] Using 1 thread(s)` line and the KLT_RETRY_BLOCKED_GCELL marker with its line number",
+    "pdn_0110_lines_identical": true,
+    "pdn_0110_count": 79
+  },
+  "outcome": {
+    "stage_reached": "route (global route, primary pass and klt 0.10.8 GCell detour)",
+    "result": "route_blocked_gcell_overflow (klt) / GRT-0116 (OpenROAD)",
+    "global_route_total_overflow": 166,
+    "global_route_overflow_per_layer": {"met1": 26, "met2": 23, "met3": 57, "met4": 27, "met5": 33},
+    "blocked_gcell_segments": {"edge_count": 85, "overflow_sum": 89, "net_count": 14},
+    "gcell_detour": {
+      "engine": "global_route -use_cugr",
+      "congestion_iterations": 50,
+      "result": "KLT_REJECTED_GCELL_DETOUR: CUGR did not report zero fractional overflow",
+      "cugr_total_congestion": 1719.1,
+      "cugr_bottleneck_gcell": [1, 97, 147],
+      "cugr_est_0026_messages": 1001,
+      "cugr_intermediate_missing_route_warnings_logged": 1000,
+      "cugr_final_unrouted_pin_count": null
+    },
+    "detailed_route_reached": false,
+    "routed_outputs": false,
+    "power_pdn_response": false
+  }
+}

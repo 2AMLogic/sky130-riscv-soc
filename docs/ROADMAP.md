@@ -45,11 +45,13 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   fails with `GRT-0116` in all six recorded runs at the 3.8 mm² die of
   [record 0004](../spec/decision-records/0004-sram-macro-organization.md)
   (`verification/records/soc-pnr/`, [`layout/pnr-congestion-analysis.md`](../layout/pnr-congestion-analysis.md), PR #95).
-  92 to 97 % of the overflow is in routing tiles inside macro footprints that have zero
-  capacity; a 5.44 µm shift of the same arrangement moves the total from 1490 to 5119. Channel
-  width is not what limits the route. The GCell-aligned arrangement of record 0010 lowers the
-  total to 166, and klt 0.10.8 reproduces that report byte for byte, names the 14 nets that
-  cross 85 blocked GCell edges, and rejects its own CUGR detour.
+  In the first four runs, 92–97% of the overflow was inside macro footprints. The a0 baseline
+  recorded 1490 units, and the a4 run with a 5.44 µm shift recorded 5119. The GCell-aligned a5
+  run (record 0010) recorded 166 with a different netlist and klt build from a0. The a5 retry
+  held the design inputs fixed and reproduced the congestion report byte for byte on klt
+  0.10.8. In both a5 runs, 91 of 166 units (55%) were inside footprints, including 85 on tiles
+  with zero capacity in the reported direction (51% of the total). The retry named 14 nets
+  crossing 85 blocked GCell edges and rejected the CUGR detour.
 - **Timing.** One pre-route, netlist-level estimate exists
   (`verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/`, `klt sta` on the
   synthesized netlist at `tt_025C_1v80`, 20 ns): every data path closes with at least

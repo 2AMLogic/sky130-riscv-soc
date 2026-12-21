@@ -130,18 +130,24 @@ Request, arrangement, die, netlist (`527458fb…`), macro digests and OpenROAD b
   zero-capacity tiles and the 75 outside are a5's numbers exactly.
 - **The diagnostic now names the nets.** klt 0.10.8 fails the pass with `route_blocked_gcell_overflow`: 85
   blocked GCell edges carrying 89 overflow units on 14 nets, on edges it reports as having zero capacity on
-  every signal routing layer. Seven nets with 60 edges are inside instruction SRAM bank 2
-  (`u_core/u_cve2_core/if_stage_i/fetch_addr_n[18]` 17, `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_`
-  16, `core_sleep_o` 9, `u_fabric/g_isram_1rw1r.u_isram/net2756` 7, `rst_n` 6, `delaynet_27_clk_i` 4,
-  `u_fabric/g_isram_1rw1r.u_isram/net2724` 1); three with 25 edges are inside bank 1
-  (`clknet_0_clk_i_regs` 13, `net192` 7, `u_core/u_cve2_core/if_stage_i/fetch_addr_n[22]` 5); four with one
-  edge each sit in bank 1's keep-out band (`u_fabric/g_isram_1rw1r.u_isram/bank_dout1[1][13]`, `[15]`, `[17]`
+  every signal routing layer. Counting each zero-capacity directional marker in
+  `global_route_congestion.rpt` once and assigning it by GCell centre gives 56 distinct edges / 60 overflow
+  units inside instruction SRAM bank 2, 25 / 25 inside bank 1 and 4 / 4 in bank 1's keep-out band.
+  The seven bank 2 nets account for 60 net-edge incidences and 68 summed per-net overflow units because
+  four edges are shared by two nets. The per-net edge counts are
+  `u_core/u_cve2_core/if_stage_i/fetch_addr_n[18]` 17, `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_`
+  16, `core_sleep_o` 9, `u_fabric/g_isram_1rw1r.u_isram/net2756` 7, `rst_n` 6, `delaynet_27_clk_i` 4 and
+  `u_fabric/g_isram_1rw1r.u_isram/net2724` 1. Bank 1 has three interior nets
+  (`clknet_0_clk_i_regs` 13, `net192` 7, `u_core/u_cve2_core/if_stage_i/fetch_addr_n[22]` 5) and four
+  keep-out-band nets with one edge each (`u_fabric/g_isram_1rw1r.u_isram/bank_dout1[1][13]`, `[15]`, `[17]`
   and `u_fabric/g_isram_1rw1r.u_isram/net2759`). No data SRAM bank is named. This confirms § 4's
   reading of the inside-footprint overflow with the tool's own attribution.
 - **The retry does not converge.** klt then runs CUGR (`global_route -use_cugr`, 50 iterations) from the CTS
   checkpoint and accepts it only at zero overflow. CUGR finishes with congestion remaining (1719.10 on its own
   fractional scale, not comparable to FastRoute's 166), bottleneck on met1 one GCell inside bank 2's south
-  edge, and 1 001 pins without a route. klt rejects it (`KLT_REJECTED_GCELL_DETOUR`); no detailed route runs.
+  edge. The detour log records 1 000 intermediate `EST-0026 Missing route to pin` warnings, followed by
+  the message-limit notice before stages 4 and 5. The final unrouted-pin count is unknown. klt rejects the
+  detour for nonzero fractional overflow (`KLT_REJECTED_GCELL_DETOUR`); no detailed route runs.
 - **PDN unchanged**: the same 79 `PDN-0110` lines as a5, byte for byte.
 
 What this settles: the 166 and the blocked interior edges are not a klt 0.9.2 artefact. The same FastRoute

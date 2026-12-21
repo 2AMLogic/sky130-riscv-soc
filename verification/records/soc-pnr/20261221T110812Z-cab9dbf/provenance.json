@@ -49,7 +49,16 @@
     "global_route_total_overflow": 166,
     "global_route_overflow_per_layer": {"met1": 26, "met2": 23, "met3": 57, "met4": 27, "met5": 33},
     "blocked_gcell_segments": {"edge_count": 85, "overflow_sum": 89, "net_count": 14},
-    "gcell_detour": {"engine": "global_route -use_cugr", "congestion_iterations": 50, "result": "KLT_REJECTED_GCELL_DETOUR: CUGR did not report zero fractional overflow", "cugr_total_congestion": 1719.1, "cugr_bottleneck_gcell": [1, 97, 147], "cugr_unrouted_pin_warnings_est_0026": 1001},
+    "gcell_detour": {
+      "engine": "global_route -use_cugr",
+      "congestion_iterations": 50,
+      "result": "KLT_REJECTED_GCELL_DETOUR: CUGR did not report zero fractional overflow",
+      "cugr_total_congestion": 1719.1,
+      "cugr_bottleneck_gcell": [1, 97, 147],
+      "cugr_est_0026_messages": 1001,
+      "cugr_intermediate_missing_route_warnings_logged": 1000,
+      "cugr_final_unrouted_pin_count": null
+    },
     "detailed_route_reached": false,
     "routed_outputs": false,
     "power_pdn_response": false

@@ -1,0 +1,1038 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "openroad 'route' stage failed: [ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer. -- global-route congestion: total overflow 166 (max H 10 / max V 2); worst layer met3 with overflow 57 -- route_blocked_gcell_overflow: 85 blocked edge(s), 14 named net(s). These edges have zero capacity on every signal routing layer: u_core/u_cve2_core/if_stage_i/fetch_addr_n[18] (17 edge(s), edge overflow 17, inside u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro); u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_ (16 edge(s), edge overflow 17, inside u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro); clknet_0_clk_i_regs (13 edge(s), edge overflow 13, inside u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro); core_sleep_o (9 edge(s), edge overflow 10, inside u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro); rst_n (6 edge(s), edge overflow 9, inside u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro); 9 more in congestion.global_route.blocked_gcell_segments. `route_allow_congestion` cannot waive it. -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"build/pnr/soc_top_route_metrics.json\", \"build/pnr/pnr_soc_top_route.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"build/pnr/openroad-logs/a86a79c89e664c57819013aafd2bc483\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"build/pnr/openroad-logs/a86a79c89e664c57819013aafd2bc483/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"a86a79c89e664c57819013aafd2bc483\"}, \"invocation_id\": \"a86a79c89e664c57819013aafd2bc483\", \"metadata_path\": {\"path\": \"build/pnr/openroad-logs/a86a79c89e664c57819013aafd2bc483/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"build/pnr/soc_top_route_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 1, \"script_name\": \"pnr_soc_top_route.tcl\", \"script_path\": {\"path\": \"build/pnr/pnr_soc_top_route.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"17fff04e7b341f221aecce35d8acb77768d959d84ccf9d7a215dbbfbf07d7686\", \"stderr_path\": {\"path\": \"build/pnr/openroad-logs/a86a79c89e664c57819013aafd2bc483/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"build/pnr/openroad-logs/a86a79c89e664c57819013aafd2bc483/stdout.log\", \"scope\": \"repo\"}}",
+    "code": "route_blocked_gcell_overflow",
+    "congestion": {
+      "global_route": {
+        "total_overflow": 166,
+        "max_horizontal_overflow": 10,
+        "max_vertical_overflow": 2,
+        "usage_pct": 16.43,
+        "max_layer_usage_pct": 25.75,
+        "overflow_per_layer": {
+          "li1": {
+            "resource": 0,
+            "demand": 0,
+            "usage_pct": 0.0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "total_overflow": 0
+          },
+          "met1": {
+            "resource": 521443,
+            "demand": 95045,
+            "usage_pct": 18.23,
+            "max_horizontal_overflow": 4,
+            "max_vertical_overflow": 0,
+            "total_overflow": 26
+          },
+          "met2": {
+            "resource": 404335,
+            "demand": 104132,
+            "usage_pct": 25.75,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 1,
+            "total_overflow": 23
+          },
+          "met3": {
+            "resource": 305456,
+            "demand": 21614,
+            "usage_pct": 7.08,
+            "max_horizontal_overflow": 4,
+            "max_vertical_overflow": 0,
+            "total_overflow": 57
+          },
+          "met4": {
+            "resource": 201701,
+            "demand": 20779,
+            "usage_pct": 10.3,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 1,
+            "total_overflow": 27
+          },
+          "met5": {
+            "resource": 44575,
+            "demand": 1209,
+            "usage_pct": 2.71,
+            "max_horizontal_overflow": 2,
+            "max_vertical_overflow": 0,
+            "total_overflow": 33
+          }
+        },
+        "routed_net_count": 21738,
+        "overflow_regions": [
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              952.2,
+              676.2,
+              959.1
+            ],
+            "capacity": 28,
+            "usage": 32,
+            "overflow": 4,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "instr_err",
+              "u_fabric/g_isram_1rw1r.u_isram/net2956",
+              "clknet_leaf_10_clk_i_regs",
+              "u_fabric/g_isram_1rw1r.u_isram/net2950",
+              "u_fabric/g_isram_1rw1r.u_isram/net2829",
+              "u_fabric/g_isram_1rw1r.u_isram/net2838",
+              "u_fabric/g_isram_1rw1r.u_isram/net2828",
+              "net2314",
+              "u_fabric/g_isram_1rw1r.u_isram/net2901",
+              "u_fabric/g_isram_1rw1r.u_isram/net2913",
+              "u_fabric/g_isram_1rw1r.u_isram/net2933",
+              "u_fabric/g_isram_1rw1r.u_isram/net2919",
+              "u_fabric/g_isram_1rw1r.u_isram/net2937",
+              "u_fabric/gpio_rdata[3]",
+              "u_fabric/isd_rdata[10]",
+              "u_fabric/isd_rdata[18]",
+              "u_fabric/isd_rdata[20]",
+              "u_fabric/isd_rdata[28]",
+              "u_fabric/isd_rdata[29]",
+              "u_fabric/isd_rdata[31]",
+              "u_fabric/isd_rdata[9]",
+              "u_fabric/rom_addr[2]",
+              "u_fabric/rom_addr[3]",
+              "u_fabric/u_rom/_027_",
+              "u_fabric/u_rom/_031_",
+              "u_fabric/u_rom/_067_",
+              "u_fabric/u_rom/_076_",
+              "u_fabric/u_rom/_077_",
+              "u_fabric/u_xbar/_081_",
+              "u_fabric/net232",
+              "u_fabric/g_isram_1rw1r.u_isram/net2772",
+              "u_fabric/g_isram_1rw1r.u_isram/net2791"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              979.8,
+              690.0,
+              986.7
+            ],
+            "capacity": 28,
+            "usage": 32,
+            "overflow": 4,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2822",
+              "u_fabric/g_isram_1rw1r.u_isram/net2823",
+              "clknet_3_1__leaf_clk_i_regs",
+              "clknet_leaf_5_clk_i_regs",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[19]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[24]",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_120_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_128_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/rdata_outstanding_q[0]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2847",
+              "u_fabric/g_isram_1rw1r.u_isram/net2925",
+              "u_fabric/gpio_rdata[6]",
+              "u_fabric/isi_rdata[14]",
+              "u_fabric/isi_rdata[30]",
+              "u_fabric/isi_rdata[31]",
+              "u_fabric/isi_rdata[3]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2649",
+              "u_fabric/u_gpio/_027_",
+              "u_fabric/u_xbar/_077_",
+              "u_fabric/u_xbar/_097_",
+              "u_fabric/u_xbar/i_sel_q[3]",
+              "net2010",
+              "u_fabric/net270",
+              "u_fabric/net303",
+              "u_fabric/net304",
+              "u_fabric/g_isram_1rw1r.u_isram/net2703",
+              "u_fabric/g_isram_1rw1r.u_isram/net2740",
+              "u_fabric/g_isram_1rw1r.u_isram/net2741",
+              "u_fabric/g_isram_1rw1r.u_isram/net2773",
+              "u_fabric/g_isram_1rw1r.u_isram/net2777",
+              "u_fabric/net1982",
+              "u_fabric/net1947"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              938.4,
+              676.2,
+              945.3
+            ],
+            "capacity": 25,
+            "usage": 29,
+            "overflow": 4,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2805",
+              "clknet_leaf_9_clk_i_regs",
+              "clknet_2_0_0_clk_i_regs",
+              "net2199",
+              "u_fabric/g_isram_1rw1r.u_isram/net2892",
+              "u_fabric/g_isram_1rw1r.u_isram/net2895",
+              "u_fabric/g_isram_1rw1r.u_isram/net2831",
+              "u_fabric/g_isram_1rw1r.u_isram/net2830",
+              "u_fabric/g_isram_1rw1r.u_isram/net2844",
+              "u_fabric/g_isram_1rw1r.u_isram/net2922",
+              "u_fabric/gpio_rdata[0]",
+              "u_fabric/isd_rdata[24]",
+              "u_fabric/isi_rdata[13]",
+              "u_fabric/isi_rdata[18]",
+              "u_fabric/isi_rdata[20]",
+              "u_fabric/isi_rdata[24]",
+              "u_fabric/isi_rdata[25]",
+              "u_fabric/isi_rdata[26]",
+              "u_fabric/isi_rdata[27]",
+              "u_fabric/isi_rdata[28]",
+              "u_fabric/isi_rdata[2]",
+              "u_fabric/isi_rdata[5]",
+              "u_fabric/isi_rdata[6]",
+              "u_fabric/isi_rdata[7]",
+              "u_fabric/isi_rdata[9]",
+              "u_fabric/rom_req",
+              "u_fabric/g_isram_1rw1r.u_isram/_000_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2640",
+              "u_fabric/net1973"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              1000.5,
+              676.2,
+              1007.4
+            ],
+            "capacity": 26,
+            "usage": 29,
+            "overflow": 3,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "keepout_band",
+            "nets": [
+              "instr_addr[4]",
+              "u_core/u_cve2_core/if_busy",
+              "clknet_3_1__leaf_clk_i_regs",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[17]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[23]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[25]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[31]",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_117_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_122_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_143_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2907",
+              "u_fabric/g_isram_1rw1r.u_isram/net1939",
+              "u_fabric/g_isram_1rw1r.u_isram/net1951",
+              "u_fabric/net1970",
+              "u_fabric/g_isram_1rw1r.u_isram/net2023",
+              "u_fabric/g_isram_1rw1r.u_isram/net2030",
+              "u_fabric/g_isram_1rw1r.u_isram/net2658",
+              "u_fabric/g_isram_1rw1r.u_isram/net2667",
+              "u_fabric/g_isram_1rw1r.u_isram/net2700",
+              "u_fabric/g_isram_1rw1r.u_isram/net2715",
+              "u_fabric/g_isram_1rw1r.u_isram/net2724",
+              "u_fabric/g_isram_1rw1r.u_isram/net2738",
+              "u_fabric/g_isram_1rw1r.u_isram/net2742",
+              "u_fabric/g_isram_1rw1r.u_isram/net2762",
+              "u_fabric/g_isram_1rw1r.u_isram/net2765",
+              "u_fabric/g_isram_1rw1r.u_isram/net2769",
+              "u_fabric/g_isram_1rw1r.u_isram/net2792",
+              "u_fabric/g_isram_1rw1r.u_isram/net2798",
+              "u_fabric/net1979"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              986.7,
+              676.2,
+              993.6
+            ],
+            "capacity": 24,
+            "usage": 27,
+            "overflow": 3,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "instr_addr[6]",
+              "delaynet_27_clk_i",
+              "u_core/u_cve2_core/if_stage_i/net1879",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_071_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_112_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_130_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_131_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2827",
+              "u_fabric/g_isram_1rw1r.u_isram/net2925",
+              "u_fabric/isi_rdata[15]",
+              "u_fabric/isi_rdata[16]",
+              "u_fabric/isi_rdata[17]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2649",
+              "clknet_5_4__leaf_u_core\\/clk",
+              "u_fabric/g_isram_1rw1r.u_isram/net1930",
+              "u_fabric/g_isram_1rw1r.u_isram/net1934",
+              "u_fabric/g_isram_1rw1r.u_isram/net2006",
+              "u_fabric/net283",
+              "u_fabric/g_isram_1rw1r.u_isram/net2712",
+              "u_fabric/g_isram_1rw1r.u_isram/net2737",
+              "u_fabric/g_isram_1rw1r.u_isram/net2739",
+              "u_fabric/g_isram_1rw1r.u_isram/net2759",
+              "u_fabric/g_isram_1rw1r.u_isram/net2770",
+              "u_fabric/g_isram_1rw1r.u_isram/net2774",
+              "u_fabric/g_isram_1rw1r.u_isram/net2796",
+              "u_fabric/net1991",
+              "u_fabric/net1976"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              1007.4,
+              690.0,
+              1014.3
+            ],
+            "capacity": 1,
+            "usage": 4,
+            "overflow": 3,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_core/u_cve2_core/if_busy",
+              "delaynet_21_clk_i",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[31]",
+              "net1371"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              931.5,
+              690.0,
+              938.4
+            ],
+            "capacity": 26,
+            "usage": 29,
+            "overflow": 3,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2821",
+              "clknet_leaf_9_clk_i_regs",
+              "clknet_2_0_0_clk_i_regs",
+              "u_fabric/net2439",
+              "u_fabric/g_isram_1rw1r.u_isram/net2892",
+              "u_fabric/g_isram_1rw1r.u_isram/net2832",
+              "u_fabric/g_isram_1rw1r.u_isram/net2831",
+              "u_fabric/g_isram_1rw1r.u_isram/net2830",
+              "net2314",
+              "u_fabric/g_isram_1rw1r.u_isram/net2904",
+              "u_fabric/g_isram_1rw1r.u_isram/net2844",
+              "u_fabric/g_isram_1rw1r.u_isram/net2928",
+              "u_fabric/gpio_rdata[5]",
+              "u_fabric/gpio_rdata[7]",
+              "u_fabric/isd_rdata[25]",
+              "u_fabric/isd_rdata[6]",
+              "u_fabric/isi_rdata[10]",
+              "u_fabric/isi_rdata[19]",
+              "u_fabric/isi_rdata[21]",
+              "u_fabric/isi_rdata[22]",
+              "u_fabric/isi_rdata[4]",
+              "u_fabric/net1974",
+              "u_fabric/net1980",
+              "u_fabric/net1983",
+              "u_fabric/net1986",
+              "u_fabric/net1989",
+              "u_fabric/net190",
+              "u_fabric/net215",
+              "u_fabric/net1971"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              993.6,
+              690.0,
+              1000.5
+            ],
+            "capacity": 28,
+            "usage": 31,
+            "overflow": 3,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2952",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[17]",
+              "clknet_leaf_7_u_core\\/clk",
+              "u_core/u_cve2_core/net2323",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_valid",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/rdata_outstanding_q[1]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2827",
+              "u_fabric/net2401",
+              "u_fabric/g_isram_1rw1r.u_isram/net2406",
+              "u_fabric/net2402",
+              "u_fabric/gpio_rdata[1]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2646",
+              "clknet_5_4__leaf_u_core\\/clk",
+              "u_fabric/g_isram_1rw1r.u_isram/net1930",
+              "u_fabric/g_isram_1rw1r.u_isram/net1936",
+              "u_fabric/g_isram_1rw1r.u_isram/net1943",
+              "u_fabric/g_isram_1rw1r.u_isram/net1946",
+              "u_fabric/g_isram_1rw1r.u_isram/net2000",
+              "net2009",
+              "u_fabric/net214",
+              "u_fabric/g_isram_1rw1r.u_isram/net2706",
+              "u_fabric/g_isram_1rw1r.u_isram/net2718",
+              "u_fabric/g_isram_1rw1r.u_isram/net2724",
+              "u_fabric/g_isram_1rw1r.u_isram/net2737",
+              "u_fabric/g_isram_1rw1r.u_isram/net2745",
+              "u_fabric/g_isram_1rw1r.u_isram/net2759",
+              "u_fabric/g_isram_1rw1r.u_isram/net2763",
+              "u_fabric/g_isram_1rw1r.u_isram/net2767",
+              "u_fabric/g_isram_1rw1r.u_isram/net2799",
+              "u_fabric/net2007",
+              "u_fabric/g_isram_1rw1r.u_isram/net1994"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              945.3,
+              690.0,
+              952.2
+            ],
+            "capacity": 25,
+            "usage": 28,
+            "overflow": 3,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2956",
+              "clknet_leaf_10_clk_i_regs",
+              "u_fabric/g_isram_1rw1r.u_isram/net2802",
+              "net2199",
+              "u_fabric/g_isram_1rw1r.u_isram/net2948",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[15]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2838",
+              "u_fabric/g_isram_1rw1r.u_isram/net2957",
+              "u_fabric/g_isram_1rw1r.u_isram/net2932",
+              "u_fabric/g_isram_1rw1r.u_isram/net1925",
+              "u_fabric/gpio_err",
+              "u_fabric/gpio_rdata[4]",
+              "u_fabric/isd_rdata[1]",
+              "u_fabric/isd_rdata[23]",
+              "u_fabric/isd_rdata[26]",
+              "u_fabric/isd_rdata[5]",
+              "u_fabric/isd_rdata[7]",
+              "u_fabric/isd_rdata[8]",
+              "u_fabric/isi_rdata[1]",
+              "u_fabric/isi_rdata[8]",
+              "u_fabric/rom_rdata[23]",
+              "u_fabric/rom_rdata[2]",
+              "u_fabric/u_rom/_114_",
+              "u_fabric/net232",
+              "u_fabric/g_isram_1rw1r.u_isram/net2640",
+              "u_fabric/g_isram_1rw1r.u_isram/net2764",
+              "u_fabric/g_isram_1rw1r.u_isram/net2791",
+              "u_fabric/g_isram_1rw1r.u_isram/net2801"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              959.1,
+              690.0,
+              966.0
+            ],
+            "capacity": 26,
+            "usage": 29,
+            "overflow": 3,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "instr_err",
+              "irq_gpio",
+              "uart_txd_o",
+              "u_fabric/g_isram_1rw1r.u_isram/net2954",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_134_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2826",
+              "u_fabric/g_isram_1rw1r.u_isram/net2910",
+              "u_fabric/g_isram_1rw1r.u_isram/net2916",
+              "u_fabric/g_isram_1rw1r.u_isram/net2919",
+              "u_fabric/net1926",
+              "u_fabric/net2403",
+              "u_fabric/g_isram_1rw1r.u_isram/net2929",
+              "u_fabric/g_isram_1rw1r.u_isram/net2959",
+              "u_fabric/isd_rdata[0]",
+              "u_fabric/isd_rdata[11]",
+              "u_fabric/isd_rdata[15]",
+              "u_fabric/isd_rdata[22]",
+              "u_fabric/isd_rdata[27]",
+              "u_fabric/isd_rdata[2]",
+              "u_fabric/isi_rdata[11]",
+              "u_fabric/isi_rdata[12]",
+              "u_fabric/u_rom/_094_",
+              "u_fabric/u_rom/_111_",
+              "u_fabric/u_rom/_118_",
+              "u_fabric/net197",
+              "u_fabric/g_isram_1rw1r.u_isram/net2721",
+              "u_fabric/g_isram_1rw1r.u_isram/net2730",
+              "u_fabric/g_isram_1rw1r.u_isram/net2761",
+              "u_fabric/g_isram_1rw1r.u_isram/net2794"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              690.0,
+              952.2,
+              696.9,
+              959.1
+            ],
+            "capacity": 29,
+            "usage": 31,
+            "overflow": 2,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_fabric/g_isram_1rw1r.u_isram/net2956",
+              "u_fabric/g_isram_1rw1r.u_isram/net2803",
+              "u_fabric/g_isram_1rw1r.u_isram/net2809",
+              "clknet_2_0_0_clk_i_regs",
+              "u_fabric/g_isram_1rw1r.u_isram/net2950",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[27]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2895",
+              "net2314",
+              "u_fabric/g_isram_1rw1r.u_isram/net2901",
+              "u_fabric/g_isram_1rw1r.u_isram/net2913",
+              "u_fabric/g_isram_1rw1r.u_isram/net2910",
+              "u_fabric/g_isram_1rw1r.u_isram/net2847",
+              "u_fabric/g_isram_1rw1r.u_isram/net1925",
+              "u_fabric/g_isram_1rw1r.u_isram/net2937",
+              "u_fabric/gpio_rdata[3]",
+              "u_fabric/isd_rdata[10]",
+              "u_fabric/isd_rdata[18]",
+              "u_fabric/isd_rdata[20]",
+              "u_fabric/isd_rdata[28]",
+              "u_fabric/isd_rdata[29]",
+              "u_fabric/isd_rdata[31]",
+              "u_fabric/isd_rdata[9]",
+              "u_fabric/rom_addr[5]",
+              "u_fabric/u_rom/_060_",
+              "u_fabric/u_rom/_061_",
+              "u_fabric/u_rom/_072_",
+              "u_fabric/u_rom/_090_",
+              "u_fabric/u_rom/_108_",
+              "u_fabric/u_rom/_115_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2640"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              676.2,
+              1021.2,
+              683.1,
+              1028.1
+            ],
+            "capacity": 0,
+            "usage": 2,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "rst_n",
+              "delaynet_27_clk_i"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              959.1,
+              676.2,
+              966.0
+            ],
+            "capacity": 26,
+            "usage": 28,
+            "overflow": 2,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "instr_addr[7]",
+              "uart_txd_o",
+              "u_fabric/g_isram_1rw1r.u_isram/net2803",
+              "u_fabric/g_isram_1rw1r.u_isram/net2823",
+              "u_fabric/g_isram_1rw1r.u_isram/net2954",
+              "clknet_leaf_5_clk_i_regs",
+              "u_fabric/g_isram_1rw1r.u_isram/net2826",
+              "u_fabric/g_isram_1rw1r.u_isram/net2859",
+              "u_fabric/net1926",
+              "u_fabric/net2403",
+              "u_fabric/g_isram_1rw1r.u_isram/net2931",
+              "u_fabric/g_isram_1rw1r.u_isram/net2929",
+              "u_fabric/g_isram_1rw1r.u_isram/net2959",
+              "u_fabric/isd_rdata[0]",
+              "u_fabric/isd_rdata[11]",
+              "u_fabric/isd_rdata[15]",
+              "u_fabric/isd_rdata[22]",
+              "u_fabric/isd_rdata[27]",
+              "u_fabric/isd_rdata[2]",
+              "u_fabric/isi_rdata[12]",
+              "u_fabric/u_rom/_091_",
+              "u_fabric/u_rom/_094_",
+              "u_fabric/u_rom/_097_",
+              "u_fabric/net197",
+              "u_fabric/g_isram_1rw1r.u_isram/net2721",
+              "u_fabric/g_isram_1rw1r.u_isram/net2730",
+              "u_fabric/g_isram_1rw1r.u_isram/net2761",
+              "u_fabric/g_isram_1rw1r.u_isram/net2801"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              1007.4,
+              676.2,
+              1014.3
+            ],
+            "capacity": 1,
+            "usage": 3,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "instr_addr[5]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2741",
+              "net1371"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              993.6,
+              676.2,
+              1000.5
+            ],
+            "capacity": 27,
+            "usage": 29,
+            "overflow": 2,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "delaynet_21_clk_i",
+              "u_fabric/g_isram_1rw1r.u_isram/net2952",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[20]",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[30]",
+              "u_core/u_cve2_core/net2323",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_114_",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_valid",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/rdata_outstanding_q[1]",
+              "u_fabric/net2401",
+              "u_fabric/g_isram_1rw1r.u_isram/net2406",
+              "u_fabric/net2402",
+              "u_fabric/gpio_rdata[1]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2646",
+              "u_fabric/g_isram_1rw1r.u_isram/net1936",
+              "u_fabric/g_isram_1rw1r.u_isram/net1943",
+              "u_fabric/g_isram_1rw1r.u_isram/net1946",
+              "u_fabric/net1952",
+              "u_fabric/g_isram_1rw1r.u_isram/net2000",
+              "u_fabric/net214",
+              "u_fabric/g_isram_1rw1r.u_isram/net2652",
+              "u_fabric/g_isram_1rw1r.u_isram/net2706",
+              "u_fabric/g_isram_1rw1r.u_isram/net2718",
+              "u_fabric/g_isram_1rw1r.u_isram/net2763",
+              "u_fabric/g_isram_1rw1r.u_isram/net2767",
+              "u_fabric/g_isram_1rw1r.u_isram/net2790",
+              "u_fabric/g_isram_1rw1r.u_isram/net2799",
+              "u_fabric/net2007",
+              "u_fabric/g_isram_1rw1r.u_isram/net1994",
+              "u_fabric/net1947"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              1021.2,
+              690.0,
+              1028.1
+            ],
+            "capacity": 0,
+            "usage": 2,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "rst_n",
+              "delaynet_27_clk_i"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              696.9,
+              952.2,
+              703.8,
+              959.1
+            ],
+            "capacity": 28,
+            "usage": 30,
+            "overflow": 2,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "instr_rdata[18]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2956",
+              "u_fabric/g_isram_1rw1r.u_isram/net2803",
+              "u_fabric/g_isram_1rw1r.u_isram/net2809",
+              "clknet_2_0_0_clk_i_regs",
+              "clknet_3_1__leaf_clk_i_regs",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[21]",
+              "clknet_leaf_7_u_core\\/clk",
+              "u_fabric/g_isram_1rw1r.u_isram/net2895",
+              "u_fabric/g_isram_1rw1r.u_isram/net2832",
+              "u_fabric/g_isram_1rw1r.u_isram/net2901",
+              "u_fabric/g_isram_1rw1r.u_isram/net2910",
+              "u_fabric/g_isram_1rw1r.u_isram/net2847",
+              "u_fabric/g_isram_1rw1r.u_isram/net2922",
+              "u_fabric/g_isram_1rw1r.u_isram/net1925",
+              "u_fabric/g_isram_1rw1r.u_isram/net2937",
+              "u_fabric/gpio_rdata[3]",
+              "u_fabric/isd_rdata[10]",
+              "u_fabric/isd_rdata[18]",
+              "u_fabric/isd_rdata[20]",
+              "u_fabric/isd_rdata[28]",
+              "u_fabric/isd_rdata[29]",
+              "u_fabric/isd_rdata[31]",
+              "u_fabric/isd_rdata[9]",
+              "u_fabric/u_rom/_046_",
+              "u_fabric/u_rom/_058_",
+              "u_fabric/u_rom/_090_",
+              "u_fabric/u_rom/_108_",
+              "u_fabric/u_rom/_115_",
+              "u_fabric/g_isram_1rw1r.u_isram/net2640"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              1021.2,
+              676.2,
+              1028.1
+            ],
+            "capacity": 0,
+            "usage": 2,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "rst_n",
+              "u_fabric/g_isram_1rw1r.u_isram/net2756"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              924.6,
+              690.0,
+              931.5
+            ],
+            "capacity": 19,
+            "usage": 21,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro",
+            "where": "keepout_band",
+            "nets": [
+              "instr_rdata[2]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2804",
+              "u_fabric/g_isram_1rw1r.u_isram/net2805",
+              "u_fabric/net2438",
+              "u_core/u_cve2_core/if_stage_i/fetch_addr_n[28]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2829",
+              "u_fabric/g_isram_1rw1r.u_isram/net2835",
+              "u_fabric/g_isram_1rw1r.u_isram/net2828",
+              "u_fabric/g_isram_1rw1r.u_isram/net2825",
+              "u_fabric/g_isram_1rw1r.u_isram/net2841",
+              "u_fabric/g_isram_1rw1r.u_isram/net2850",
+              "u_fabric/g_isram_1rw1r.u_isram/net2958",
+              "u_fabric/gpio_rdata[2]",
+              "u_fabric/isi_rdata[29]",
+              "u_fabric/g_isram_1rw1r.u_isram/net2820",
+              "u_fabric/net1931",
+              "u_fabric/net1937",
+              "u_fabric/g_isram_1rw1r.u_isram/net2655",
+              "u_fabric/g_isram_1rw1r.u_isram/net2727",
+              "u_fabric/g_isram_1rw1r.u_isram/net2800",
+              "u_fabric/net1944"
+            ]
+          },
+          {
+            "direction": "vertical",
+            "layer": null,
+            "bbox_um": [
+              648.6,
+              1021.2,
+              655.5,
+              1028.1
+            ],
+            "capacity": 0,
+            "usage": 2,
+            "overflow": 2,
+            "macro": "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "core_sleep_o",
+              "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_"
+            ]
+          }
+        ],
+        "overflow_by_region": {
+          "horizontal": {
+            "inside_footprint": {
+              "overflow_sum": 52,
+              "violation_tile_count": 46,
+              "zero_capacity_tile_count": 43,
+              "zero_capacity_overflow_sum": 46
+            },
+            "keepout_band": {
+              "overflow_sum": 10,
+              "violation_tile_count": 7,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            },
+            "elsewhere": {
+              "overflow_sum": 54,
+              "violation_tile_count": 31,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            }
+          },
+          "vertical": {
+            "inside_footprint": {
+              "overflow_sum": 39,
+              "violation_tile_count": 38,
+              "zero_capacity_tile_count": 38,
+              "zero_capacity_overflow_sum": 39
+            },
+            "keepout_band": {
+              "overflow_sum": 11,
+              "violation_tile_count": 11,
+              "zero_capacity_tile_count": 4,
+              "zero_capacity_overflow_sum": 4
+            },
+            "elsewhere": {
+              "overflow_sum": 0,
+              "violation_tile_count": 0,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            }
+          }
+        },
+        "blocked_gcell_segments": {
+          "edge_count": 85,
+          "overflow_sum": 89,
+          "net_count": 14,
+          "nets": [
+            {
+              "net": "u_core/u_cve2_core/if_stage_i/fetch_addr_n[18]",
+              "edge_count": 17,
+              "edge_overflow_sum": 17,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_",
+              "edge_count": 16,
+              "edge_overflow_sum": 17,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "clknet_0_clk_i_regs",
+              "edge_count": 13,
+              "edge_overflow_sum": 13,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "core_sleep_o",
+              "edge_count": 9,
+              "edge_overflow_sum": 10,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "rst_n",
+              "edge_count": 6,
+              "edge_overflow_sum": 9,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/net2756",
+              "edge_count": 7,
+              "edge_overflow_sum": 8,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "net192",
+              "edge_count": 7,
+              "edge_overflow_sum": 7,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "delaynet_27_clk_i",
+              "edge_count": 4,
+              "edge_overflow_sum": 6,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_core/u_cve2_core/if_stage_i/fetch_addr_n[22]",
+              "edge_count": 5,
+              "edge_overflow_sum": 5,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/bank_dout1\\[1\\][13]",
+              "edge_count": 1,
+              "edge_overflow_sum": 1,
+              "macros": {
+                "inside_footprint": [],
+                "keepout_band": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ]
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/bank_dout1\\[1\\][15]",
+              "edge_count": 1,
+              "edge_overflow_sum": 1,
+              "macros": {
+                "inside_footprint": [],
+                "keepout_band": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ]
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/bank_dout1\\[1\\][17]",
+              "edge_count": 1,
+              "edge_overflow_sum": 1,
+              "macros": {
+                "inside_footprint": [],
+                "keepout_band": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ]
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/net2724",
+              "edge_count": 1,
+              "edge_overflow_sum": 1,
+              "macros": {
+                "inside_footprint": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[2\\].u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_fabric/g_isram_1rw1r.u_isram/net2759",
+              "edge_count": 1,
+              "edge_overflow_sum": 1,
+              "macros": {
+                "inside_footprint": [],
+                "keepout_band": [
+                  "u_fabric/g_isram_1rw1r.u_isram/g_bank\\[1\\].u_macro"
+                ]
+              }
+            }
+          ]
+        },
+        "max_gcell_usage_pct": null,
+        "congestion_report_path": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/pnr/soc_top_route_congestion.rpt"
+      },
+      "null_reasons": {
+        "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+      }
+    }
+  }
+}

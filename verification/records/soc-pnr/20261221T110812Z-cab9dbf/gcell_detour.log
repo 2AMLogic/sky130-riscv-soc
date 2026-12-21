@@ -1,0 +1,1129 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 8
+[INFO GRT-0004] Blockages: 47447
+[INFO GRT-0019] Found 555 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 194
+Design statistics
+Nets:                21738
+Special nets:        2
+Routing layers:      6
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal     486137        486137          0.00%
+met2       Vertical       448187        448187          0.00%
+met3       Horizontal     304334        304334          0.00%
+met4       Vertical       194990        194990          0.00%
+met5       Horizontal      81841         81841          0.00%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Stage 3: Pattern routing with detours.
+[WARNING EST-0026] Missing route to pin _264_/LO in net _024_.
+[WARNING EST-0026] Missing route to pin _298_/LO in net _058_.
+[WARNING EST-0026] Missing route to pin _318_/LO in net _078_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06963_/B in net _079_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06302_/C2 in net _079_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_548_/A in net _169_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07017_/B in net _175_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07006_/B in net _182_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06133_/A1 in net _204_.
+[WARNING EST-0026] Missing route to pin place2009/A in net data_addr[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2123_/X in net data_addr[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2681_/A in net data_addr[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y in net data_addr[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_804_/A0 in net data_addr[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5582_/A1 in net data_addr[31].
+[WARNING EST-0026] Missing route to pin max_cap292/A in net data_addr[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_1983_/Y in net data_addr[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_1979_/Y in net data_addr[4].
+[WARNING EST-0026] Missing route to pin wire221/A in net data_addr[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2684_/A in net data_addr[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_461_/Y in net data_be[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_766_/A1 in net data_gnt.
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_357_/Y in net data_gnt.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_758_/A1 in net data_rdata[10].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_229_/Y in net data_rdata[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_631_/B2 in net data_rdata[17].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_208_/Y in net data_rdata[19].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_271_/Y in net data_rdata[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_543_/A1 in net data_rdata[22].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_337_/Y in net data_rdata[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_675_/A1 in net data_rdata[28].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_265_/Y in net data_rdata[3].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_256_/Y in net data_rdata[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_743_/Y in net data_req.
+[WARNING EST-0026] Missing route to pin u_fabric/place2001/A in net data_wdata[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_419_/Y in net data_wdata[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_414_/Y in net data_wdata[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_560_/Y in net data_wdata[15].
+[WARNING EST-0026] Missing route to pin u_fabric/place1961/A in net data_wdata[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_473_/Y in net data_wdata[17].
+[WARNING EST-0026] Missing route to pin u_fabric/place2024/A in net data_wdata[18].
+[WARNING EST-0026] Missing route to pin u_fabric/place1928/A in net data_wdata[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_720_/Y in net data_wdata[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_709_/Y in net data_wdata[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_640_/Y in net data_wdata[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_580_/Y in net data_wdata[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_506_/Y in net data_wdata[28].
+[WARNING EST-0026] Missing route to pin u_fabric/load_slew2412/A in net data_wdata[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_746_/Y in net data_wdata[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_443_/Y in net data_wdata[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_433_/Y in net data_wdata[6].
+[WARNING EST-0026] Missing route to pin u_fabric/place1997/A in net data_wdata[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_396_/Y in net data_we.
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_251_/D in net gpio_i[1].
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_252_/D in net gpio_i[2].
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_227_/Q in net gpio_o[2].
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_135_/B2 in net gpio_o[2].
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_228_/Q in net gpio_o[3].
+[WARNING EST-0026] Missing route to pin gpio_o[6] in net gpio_o[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_352_/A1 in net instr_addr[11].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_289_/D in net instr_addr[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_350_/A1 in net instr_addr[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_235_/Y in net instr_addr[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_331_/A1 in net instr_addr[23].
+[WARNING EST-0026] Missing route to pin load_slew9/A in net instr_addr[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_279_/Y in net instr_addr[5].
+[WARNING EST-0026] Missing route to pin u_fabric/g_isram_1rw1r.u_isram/wire30/A in net instr_addr[6].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_302_/A0 in net instr_addr[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_273_/Y in net instr_addr[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_270_/Y in net instr_addr[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_267_/Y in net instr_addr[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_184_/A in net instr_gnt.
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_323_/X in net instr_rdata[13].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_311_/X in net instr_rdata[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0698_/A0 in net instr_rdata[24].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_334_/X in net instr_rdata[28].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_332_/X in net instr_rdata[30].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_419_/X in net instr_rdata[31].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_367_/X in net instr_rdata[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0720_/A0 in net instr_rdata[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0717_/A0 in net instr_rdata[7].
+[WARNING EST-0026] Missing route to pin u_fabric/u_xbar/_428_/Q in net instr_rvalid.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_194_/B1 in net instr_rvalid.
+[WARNING EST-0026] Missing route to pin u_fabric/u_gpio/_178_/Y in net irq_gpio.
+[WARNING EST-0026] Missing route to pin u_fabric/u_timer/_1378_/Y in net irq_timer.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_738_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_891_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_903_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_906_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0993_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1002_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1009_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1012_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1013_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1017_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1018_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1019_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1034_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1041_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1045_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1050_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1096_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1097_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1107_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_929_/RESET_B in net rst_n.
+[WARNING EST-0026] Missing route to pin u_rst_sync/_1_/RESET_B in net rst_ni.
+[WARNING EST-0026] Missing route to pin u_fabric/u_uart/_859_/Q in net uart_txd_o.
+[WARNING EST-0026] Missing route to pin u_fabric/u_uart/_757_/B1 in net uart_txd_o.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0818_/C2 in net u_core/crash_dump_o[100].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_723_/Q in net u_core/crash_dump_o[101].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_597_/A0 in net u_core/crash_dump_o[106].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_594_/A0 in net u_core/crash_dump_o[108].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_351_/A in net u_core/crash_dump_o[109].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mepc_csr/_059_/A0 in net u_core/crash_dump_o[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_352_/A in net u_core/crash_dump_o[112].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_672_/A0 in net u_core/crash_dump_o[119].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0720_/C2 in net u_core/crash_dump_o[121].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0714_/C2 in net u_core/crash_dump_o[123].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_695_/A1 in net u_core/crash_dump_o[125].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_361_/A1 in net u_core/crash_dump_o[125].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_695_/A2 in net u_core/crash_dump_o[126].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_361_/B1 in net u_core/crash_dump_o[126].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_695_/B1 in net u_core/crash_dump_o[127].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07024_/A0 in net u_core/crash_dump_o[127].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mepc_csr/_051_/A0 in net u_core/crash_dump_o[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05903_/B2 in net u_core/crash_dump_o[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mepc_csr/_041_/A0 in net u_core/crash_dump_o[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06302_/B2 in net u_core/crash_dump_o[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mepc_csr/_102_/Q in net u_core/crash_dump_o[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_882_/Q in net u_core/crash_dump_o[38].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_786_/A1 in net u_core/crash_dump_o[51].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0779_/C2 in net u_core/crash_dump_o[51].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_897_/Q in net u_core/crash_dump_o[53].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1121_/LO in net u_core/crash_dump_o[64].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0953_/A in net u_core/crash_dump_o[66].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1057_/Q in net u_core/crash_dump_o[67].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_603_/A1 in net u_core/crash_dump_o[68].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1064_/Q in net u_core/crash_dump_o[74].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06694_/A1 in net u_core/crash_dump_o[81].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1072_/Q in net u_core/crash_dump_o[82].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_588_/A1 in net u_core/crash_dump_o[82].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07061_/B in net u_core/crash_dump_o[82].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_678_/A1 in net u_core/crash_dump_o[85].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06678_/A1 in net u_core/crash_dump_o[85].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1077_/Q in net u_core/crash_dump_o[87].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_672_/A1 in net u_core/crash_dump_o[87].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0855_/A1 in net u_core/crash_dump_o[89].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_668_/A1 in net u_core/crash_dump_o[91].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0841_/B2 in net u_core/crash_dump_o[94].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_536_/A1 in net u_core/crash_dump_o[97].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_705_/Q in net u_core/debug_halted_o.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mscratch_csr/_084_/CLK in net clknet_leaf_36_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_36_u_core\/clk/X in net clknet_leaf_36_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_854_/B1 in net u_core/u_cve2_core/_01_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2292_/A0 in net u_core/u_cve2_core/alu_operand_a_ex[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0825_/Y in net u_core/u_cve2_core/alu_operand_a_ex[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0816_/Y in net u_core/u_cve2_core/alu_operand_a_ex[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2241_/B_N in net u_core/u_cve2_core/alu_operand_a_ex[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2499_/A2 in net u_core/u_cve2_core/alu_operand_a_ex[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05823_/A_N in net u_core/u_cve2_core/alu_operand_a_ex[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05693_/A1 in net u_core/u_cve2_core/alu_operand_a_ex[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0721_/Y in net u_core/u_cve2_core/alu_operand_a_ex[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2447_/A2 in net u_core/u_cve2_core/alu_operand_a_ex[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2252_/A in net u_core/u_cve2_core/alu_operand_a_ex[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06478_/A1 in net u_core/u_cve2_core/alu_operand_a_ex[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0810_/Y in net u_core/u_cve2_core/alu_operand_a_ex[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_19_/A in net u_core/u_cve2_core/alu_operand_b_ex[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0952_/Y in net u_core/u_cve2_core/alu_operand_b_ex[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0941_/Y in net u_core/u_cve2_core/alu_operand_b_ex[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0935_/Y in net u_core/u_cve2_core/alu_operand_b_ex[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0914_/Y in net u_core/u_cve2_core/alu_operand_b_ex[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0888_/Y in net u_core/u_cve2_core/alu_operand_b_ex[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/place2117/A in net u_core/u_cve2_core/alu_operand_b_ex[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_21_/B in net u_core/u_cve2_core/alu_operand_b_ex[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_311_/Y in net u_core/u_cve2_core/alu_operator_ex[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y in net u_core/u_cve2_core/alu_operator_ex[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1021_/A in net u_core/u_cve2_core/branch_decision.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X in net u_core/u_cve2_core/branch_decision.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_19_/B in net u_core/u_cve2_core/csr_access.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_21_/A in net u_core/u_cve2_core/csr_access.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_19_/X in net u_core/u_cve2_core/csr_addr[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05447_/B in net u_core/u_cve2_core/csr_addr[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05469_/A_N in net u_core/u_cve2_core/csr_addr[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05399_/B in net u_core/u_cve2_core/csr_addr[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_26_/X in net u_core/u_cve2_core/csr_addr[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05394_/B_N in net u_core/u_cve2_core/csr_addr[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_23_/X in net u_core/u_cve2_core/csr_addr[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_059_/A0 in net u_core/u_cve2_core/csr_depc[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_495_/C2 in net u_core/u_cve2_core/csr_depc[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06057_/A1 in net u_core/u_cve2_core/csr_depc[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_443_/C2 in net u_core/u_cve2_core/csr_depc[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_427_/A1 in net u_core/u_cve2_core/csr_depc[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_092_/Q in net u_core/u_cve2_core/csr_depc[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_043_/A0 in net u_core/u_cve2_core/csr_depc[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_382_/C2 in net u_core/u_cve2_core/csr_depc[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_335_/C2 in net u_core/u_cve2_core/csr_depc[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_062_/A0 in net u_core/u_cve2_core/csr_depc[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_474_/Y in net u_core/u_cve2_core/csr_mtval[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_461_/Y in net u_core/u_cve2_core/csr_mtval[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_433_/Y in net u_core/u_cve2_core/csr_mtval[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_401_/Y in net u_core/u_cve2_core/csr_mtval[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtvec_csr/_071_/Q in net u_core/u_cve2_core/csr_mtvec[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtvec_csr/_082_/Q in net u_core/u_cve2_core/csr_mtvec[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtvec_csr/_056_/A0 in net u_core/u_cve2_core/csr_mtvec[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtvec_csr/_090_/Q in net u_core/u_cve2_core/csr_mtvec[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05676_/B2 in net u_core/u_cve2_core/csr_mtvec[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06277_/A1 in net u_core/u_cve2_core/csr_mtvec[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_268_/Y in net u_core/u_cve2_core/csr_op[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06548_/B1 in net u_core/u_cve2_core/csr_op_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06223_/X in net u_core/u_cve2_core/csr_rdata[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0746_/A1 in net u_core/u_cve2_core/csr_rdata[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05693_/B1 in net u_core/u_cve2_core/csr_rdata[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05937_/Y in net u_core/u_cve2_core/csr_rdata[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06023_/Y in net u_core/u_cve2_core/csr_rdata[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0765_/A1 in net u_core/u_cve2_core/csr_rdata[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0735_/A1 in net u_core/u_cve2_core/csr_rdata[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05854_/Y in net u_core/u_cve2_core/csr_rdata[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06137_/Y in net u_core/u_cve2_core/csr_rdata[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0758_/A1 in net u_core/u_cve2_core/csr_rdata[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2201/A in net u_core/u_cve2_core/csr_restore_mret_id.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06696_/A1 in net u_core/u_cve2_core/csr_restore_mret_id.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06622_/A1 in net u_core/u_cve2_core/csr_save_cause.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_086_/Q in net u_core/u_cve2_core/debug_ebreakm.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_581_/B in net u_core/u_cve2_core/id_in_ready.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_653_/A0 in net u_core/u_cve2_core/illegal_c_insn_id.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_073_/X in net u_core/u_cve2_core/imd_val_d_ex[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_069_/X in net u_core/u_cve2_core/imd_val_d_ex[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_058_/X in net u_core/u_cve2_core/imd_val_d_ex[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1102_/A1 in net u_core/u_cve2_core/imd_val_d_ex[35].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1167_/A1 in net u_core/u_cve2_core/imd_val_d_ex[44].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_082_/X in net u_core/u_cve2_core/imd_val_d_ex[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_129_/X in net u_core/u_cve2_core/imd_val_d_ex[67].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_081_/X in net u_core/u_cve2_core/imd_val_d_ex[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1134_/A1 in net u_core/u_cve2_core/imd_val_d_ex[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3412_/A1 in net u_core/u_cve2_core/imd_val_q_ex[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1130_/A0 in net u_core/u_cve2_core/imd_val_q_ex[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3149_/B in net u_core/u_cve2_core/imd_val_q_ex[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1236_/Q in net u_core/u_cve2_core/imd_val_q_ex[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3348_/B2 in net u_core/u_cve2_core/imd_val_q_ex[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1102_/A0 in net u_core/u_cve2_core/imd_val_q_ex[35].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1177_/Q in net u_core/u_cve2_core/imd_val_q_ex[38].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1180_/Q in net u_core/u_cve2_core/imd_val_q_ex[41].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1095_/A0 in net u_core/u_cve2_core/imd_val_q_ex[42].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3410_/A1 in net u_core/u_cve2_core/imd_val_q_ex[45].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3396_/A1 in net u_core/u_cve2_core/imd_val_q_ex[49].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1190_/Q in net u_core/u_cve2_core/imd_val_q_ex[51].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5406_/A1 in net u_core/u_cve2_core/imd_val_q_ex[53].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1198_/Q in net u_core/u_cve2_core/imd_val_q_ex[59].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1202_/Q in net u_core/u_cve2_core/imd_val_q_ex[63].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1145_/A0 in net u_core/u_cve2_core/imd_val_q_ex[64].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6171_/B_N in net u_core/u_cve2_core/imd_val_q_ex[65].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1206_/Q in net u_core/u_cve2_core/imd_val_q_ex[67].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6204_/A1 in net u_core/u_cve2_core/imd_val_q_ex[67].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1163_/S in net u_core/u_cve2_core/imd_val_we_ex[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1100_/S in net u_core/u_cve2_core/imd_val_we_ex[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1102_/S in net u_core/u_cve2_core/imd_val_we_ex[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_051_/X in net u_core/u_cve2_core/imd_val_we_ex[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1138_/S in net u_core/u_cve2_core/imd_val_we_ex[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1112_/S in net u_core/u_cve2_core/imd_val_we_ex[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_522_/A2 in net u_core/u_cve2_core/instr_fetch_err_plus2.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_631_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_696_/Q in net u_core/u_cve2_core/instr_rdata_alu_id[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_236_/B in net u_core/u_cve2_core/instr_rdata_alu_id[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_347_/B in net u_core/u_cve2_core/instr_rdata_alu_id[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_701_/Q in net u_core/u_cve2_core/instr_rdata_alu_id[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_640_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_708_/Q in net u_core/u_cve2_core/instr_rdata_alu_id[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_616_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_272_/A in net u_core/u_cve2_core/instr_rdata_alu_id[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_714_/Q in net u_core/u_cve2_core/instr_rdata_alu_id[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/decoder_i/_252_/C in net u_core/u_cve2_core/instr_rdata_alu_id[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_636_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_692_/Q in net u_core/u_cve2_core/instr_rdata_alu_id[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_632_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_486_/A0 in net u_core/u_cve2_core/instr_rdata_alu_id[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1004_/B2 in net u_core/u_cve2_core/instr_rdata_alu_id[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_477_/A1 in net u_core/u_cve2_core/instr_rdata_c_id[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/_759_/Q in net u_core/u_cve2_core/instr_rdata_c_id[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_559_/A1 in net u_core/u_cve2_core/instr_valid_id.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06963_/X in net u_core/u_cve2_core/irqs[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06960_/X in net u_core/u_cve2_core/irqs[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06961_/X in net u_core/u_cve2_core/irqs[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06973_/X in net u_core/u_cve2_core/irqs[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06968_/X in net u_core/u_cve2_core/irqs[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/_34_/A in net u_core/u_cve2_core/lsu_busy.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_854_/A1 in net u_core/u_cve2_core/lsu_req.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1022_/A1 in net u_core/u_cve2_core/lsu_resp_valid.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_719_/A1 in net u_core/u_cve2_core/lsu_wdata[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0919_/A in net u_core/u_cve2_core/lsu_wdata[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_435_/A1 in net u_core/u_cve2_core/lsu_wdata[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4445_/Y in net u_core/u_cve2_core/lsu_wdata[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4417_/X in net u_core/u_cve2_core/lsu_wdata[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4228_/Y in net u_core/u_cve2_core/lsu_wdata[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4173_/Y in net u_core/u_cve2_core/lsu_wdata[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/place2160/A in net u_core/u_cve2_core/lsu_wdata[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4933_/X in net u_core/u_cve2_core/lsu_wdata[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3240_/A1 in net u_core/u_cve2_core/lsu_wdata[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5688_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0776_/B2 in net u_core/u_cve2_core/multdiv_operand_a_ex[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5663_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6305_/A in net u_core/u_cve2_core/multdiv_operand_a_ex[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5491_/X in net u_core/u_cve2_core/multdiv_operand_a_ex[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6275_/A in net u_core/u_cve2_core/multdiv_operand_a_ex[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3947_/A in net u_core/u_cve2_core/multdiv_operand_a_ex[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5318_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5226_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6000_/X in net u_core/u_cve2_core/multdiv_operand_a_ex[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5822_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_5746_/Y in net u_core/u_cve2_core/multdiv_operand_a_ex[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_704_/Q in net u_core/u_cve2_core/nmi_mode.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1020_/X in net u_core/u_cve2_core/perf_branch.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1067_/Y in net u_core/u_cve2_core/perf_dside_wait.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_558_/B in net u_core/u_cve2_core/perf_wfi_wait.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06976_/A0 in net u_core/u_cve2_core/priv_mode_id[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/controller_i/_341_/B in net u_core/u_cve2_core/priv_mode_id[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07205_/Q in net u_core/u_cve2_core/priv_mode_id[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0754_/A0 in net u_core/u_cve2_core/result_ex[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_034_/X in net u_core/u_cve2_core/result_ex[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0750_/A0 in net u_core/u_cve2_core/result_ex[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_033_/X in net u_core/u_cve2_core/result_ex[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0748_/A0 in net u_core/u_cve2_core/result_ex[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0766_/A0 in net u_core/u_cve2_core/result_ex[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_049_/X in net u_core/u_cve2_core/result_ex[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0742_/A0 in net u_core/u_cve2_core/result_ex[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_025_/X in net u_core/u_cve2_core/result_ex[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_024_/X in net u_core/u_cve2_core/result_ex[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0740_/A0 in net u_core/u_cve2_core/result_ex[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0737_/A0 in net u_core/u_cve2_core/result_ex[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_018_/X in net u_core/u_cve2_core/result_ex[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0765_/A0 in net u_core/u_cve2_core/result_ex[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1092_/A0 in net u_core/u_cve2_core/result_ex[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_126_/X in net u_core/u_cve2_core/result_ex[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/_046_/X in net u_core/u_cve2_core/result_ex[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0760_/A0 in net u_core/u_cve2_core/result_ex[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0758_/A0 in net u_core/u_cve2_core/result_ex[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0766_/X in net u_core/u_cve2_core/rf_wdata_id[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_29_/B1 in net u_core/u_cve2_core/rf_wdata_lsu[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_25_/B1 in net u_core/u_cve2_core/rf_wdata_lsu[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_41_/B1 in net u_core/u_cve2_core/rf_wdata_lsu[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_34_/B1 in net u_core/u_cve2_core/rf_wdata_lsu[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3399_/A1 in net u_core/u_cve2_core/rf_wdata_wb[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6177_/A0 in net u_core/u_cve2_core/rf_wdata_wb[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6310_/A0 in net u_core/u_cve2_core/rf_wdata_wb[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3470_/A0 in net u_core/u_cve2_core/rf_wdata_wb[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4047_/A0 in net u_core/u_cve2_core/rf_wdata_wb[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3276_/A0 in net u_core/u_cve2_core/rf_wdata_wb[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3311_/A0 in net u_core/u_cve2_core/rf_wdata_wb[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6338_/A0 in net u_core/u_cve2_core/rf_wdata_wb[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3964_/A0 in net u_core/u_cve2_core/rf_wdata_wb[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3309_/A0 in net u_core/u_cve2_core/rf_wdata_wb[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6201_/A0 in net u_core/u_cve2_core/rf_wdata_wb[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3963_/A0 in net u_core/u_cve2_core/rf_wdata_wb[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6163_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3527_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3677_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3783_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3924_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3961_/A0 in net u_core/u_cve2_core/rf_wdata_wb[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6295_/A0 in net u_core/u_cve2_core/rf_wdata_wb[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_27_/X in net u_core/u_cve2_core/rf_wdata_wb[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3305_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6161_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6294_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6332_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3604_/A1 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3454_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3922_/A0 in net u_core/u_cve2_core/rf_wdata_wb[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3489_/A1 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3710_/A1 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3269_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6108_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6160_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6293_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3674_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3957_/A0 in net u_core/u_cve2_core/rf_wdata_wb[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3563_/A1 in net u_core/u_cve2_core/rf_wdata_wb[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3850_/A1 in net u_core/u_cve2_core/rf_wdata_wb[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6106_/A0 in net u_core/u_cve2_core/rf_wdata_wb[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6365_/A0 in net u_core/u_cve2_core/rf_wdata_wb[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3523_/A0 in net u_core/u_cve2_core/rf_wdata_wb[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3487_/A1 in net u_core/u_cve2_core/rf_wdata_wb[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6291_/A0 in net u_core/u_cve2_core/rf_wdata_wb[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3266_/A0 in net u_core/u_cve2_core/rf_wdata_wb[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3883_/A0 in net u_core/u_cve2_core/rf_wdata_wb[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4027_/A0 in net u_core/u_cve2_core/rf_wdata_wb[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3619_/A1 in net u_core/u_cve2_core/rf_wdata_wb[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3214_/A0 in net u_core/u_cve2_core/rf_wdata_wb[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3902_/A0 in net u_core/u_cve2_core/rf_wdata_wb[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3449_/A0 in net u_core/u_cve2_core/rf_wdata_wb[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3520_/A0 in net u_core/u_cve2_core/rf_wdata_wb[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_21_/X in net u_core/u_cve2_core/rf_wdata_wb[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6097_/A0 in net u_core/u_cve2_core/rf_wdata_wb[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6325_/A0 in net u_core/u_cve2_core/rf_wdata_wb[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3633_/A0 in net u_core/u_cve2_core/rf_wdata_wb[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_18_/X in net u_core/u_cve2_core/rf_wdata_wb[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3596_/A1 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3297_/A0 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6324_/A0 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3632_/A0 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3773_/A0 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3879_/A0 in net u_core/u_cve2_core/rf_wdata_wb[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6093_/A0 in net u_core/u_cve2_core/rf_wdata_wb[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6284_/A0 in net u_core/u_cve2_core/rf_wdata_wb[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3480_/A1 in net u_core/u_cve2_core/rf_wdata_wb[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3701_/A1 in net u_core/u_cve2_core/rf_wdata_wb[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_16_/X in net u_core/u_cve2_core/rf_wdata_wb[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3479_/A1 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3736_/A1 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6283_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6357_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3444_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3877_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3912_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3948_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4021_/A0 in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_15_/X in net u_core/u_cve2_core/rf_wdata_wb[24].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3478_/A1 in net u_core/u_cve2_core/rf_wdata_wb[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6321_/A0 in net u_core/u_cve2_core/rf_wdata_wb[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3770_/A0 in net u_core/u_cve2_core/rf_wdata_wb[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3257_/A0 in net u_core/u_cve2_core/rf_wdata_wb[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3663_/A0 in net u_core/u_cve2_core/rf_wdata_wb[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3769_/A0 in net u_core/u_cve2_core/rf_wdata_wb[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3945_/A0 in net u_core/u_cve2_core/rf_wdata_wb[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3370_/A1 in net u_core/u_cve2_core/rf_wdata_wb[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3476_/A1 in net u_core/u_cve2_core/rf_wdata_wb[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3328_/A0 in net u_core/u_cve2_core/rf_wdata_wb[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3326_/A0 in net u_core/u_cve2_core/rf_wdata_wb[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3440_/A0 in net u_core/u_cve2_core/rf_wdata_wb[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3801_/A1 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3254_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6146_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6317_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3660_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3942_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4016_/A0 in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_10_/X in net u_core/u_cve2_core/rf_wdata_wb[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3831_/A1 in net u_core/u_cve2_core/rf_wdata_wb[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6269_/A1 in net u_core/u_cve2_core/rf_wdata_wb[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3468_/A0 in net u_core/u_cve2_core/rf_wdata_wb[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3539_/A0 in net u_core/u_cve2_core/rf_wdata_wb[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3654_/A0 in net u_core/u_cve2_core/rf_wdata_wb[2].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3473_/A1 in net u_core/u_cve2_core/rf_wdata_wb[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6316_/A0 in net u_core/u_cve2_core/rf_wdata_wb[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3997_/A0 in net u_core/u_cve2_core/rf_wdata_wb[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4011_/A0 in net u_core/u_cve2_core/rf_wdata_wb[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3977_/A1 in net u_core/u_cve2_core/rf_wdata_wb[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3987_/A0 in net u_core/u_cve2_core/rf_wdata_wb[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3989_/A0 in net u_core/u_cve2_core/rf_wdata_wb[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6135_/A0 in net u_core/u_cve2_core/rf_wdata_wb[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3794_/A0 in net u_core/u_cve2_core/rf_wdata_wb[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3579_/A1 in net u_core/u_cve2_core/rf_wdata_wb[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6173_/A0 in net u_core/u_cve2_core/rf_wdata_wb[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6306_/A0 in net u_core/u_cve2_core/rf_wdata_wb[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3687_/A0 in net u_core/u_cve2_core/rf_wdata_wb[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3793_/A0 in net u_core/u_cve2_core/rf_wdata_wb[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3578_/A1 in net u_core/u_cve2_core/rf_wdata_wb[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3536_/A0 in net u_core/u_cve2_core/rf_wdata_wb[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3933_/A0 in net u_core/u_cve2_core/rf_wdata_wb[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/wb_i/_38_/X in net u_core/u_cve2_core/rf_wdata_wb[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3280_/A0 in net u_core/u_cve2_core/rf_wdata_wb[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6171_/A0 in net u_core/u_cve2_core/rf_wdata_wb[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3535_/A0 in net u_core/u_cve2_core/rf_wdata_wb[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3932_/A0 in net u_core/u_cve2_core/rf_wdata_wb[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4074_/A1 in net u_core/u_cve2_core/rf_wdata_wb[6].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3755_/A1 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3355_/A0 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6341_/A0 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3534_/A0 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3931_/A0 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4073_/A1 in net u_core/u_cve2_core/rf_wdata_wb[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3242_/A0 in net u_core/u_cve2_core/rf_wdata_wb[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3533_/A0 in net u_core/u_cve2_core/rf_wdata_wb[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3789_/A0 in net u_core/u_cve2_core/rf_wdata_wb[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3930_/A0 in net u_core/u_cve2_core/rf_wdata_wb[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4072_/A1 in net u_core/u_cve2_core/rf_wdata_wb[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3206_/A0 in net u_core/u_cve2_core/rf_wdata_wb[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6123_/A0 in net u_core/u_cve2_core/rf_wdata_wb[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3647_/A0 in net u_core/u_cve2_core/rf_wdata_wb[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_3929_/A0 in net u_core/u_cve2_core/rf_wdata_wb[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_4038_/A0 in net u_core/u_cve2_core/rf_wdata_wb[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_500_/A2 in net u_core/u_cve2_core/cs_registers_i/_00003_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07136_/Y in net u_core/u_cve2_core/cs_registers_i/_00005_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07133_/Y in net u_core/u_cve2_core/cs_registers_i/_00008_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07132_/Y in net u_core/u_cve2_core/cs_registers_i/_00009_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06524_/C in net u_core/u_cve2_core/cs_registers_i/_00025_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7275_/CLK in net clknet_leaf_179_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7271_/CLK in net clknet_leaf_181_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05389_/Y in net u_core/u_cve2_core/cs_registers_i/_00035_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6790_/CLK in net clknet_leaf_245_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[5\].gen_imp.mcounters_variable_i/_623_/CLK in net clknet_leaf_143_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[9\].gen_imp.mcounters_variable_i/_620_/CLK in net clknet_leaf_143_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06523_/A in net u_core/u_cve2_core/cs_registers_i/_00044_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05399_/X in net u_core/u_cve2_core/cs_registers_i/_00045_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6759_/CLK in net clknet_leaf_183_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05406_/Y in net u_core/u_cve2_core/cs_registers_i/_00052_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05408_/X in net u_core/u_cve2_core/cs_registers_i/_00054_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05409_/Y in net u_core/u_cve2_core/cs_registers_i/_00055_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05411_/Y in net u_core/u_cve2_core/cs_registers_i/_00057_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05417_/C in net u_core/u_cve2_core/cs_registers_i/_00058_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/place2137/X in net u_core/u_cve2_core/net2137.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05416_/Y in net u_core/u_cve2_core/cs_registers_i/_00062_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05417_/Y in net u_core/u_cve2_core/cs_registers_i/_00063_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6556_/CLK in net clknet_leaf_194_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05428_/X in net u_core/u_cve2_core/cs_registers_i/_00074_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05431_/Y in net u_core/u_cve2_core/cs_registers_i/_00077_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_087_/CLK in net clknet_leaf_208_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_089_/CLK in net clknet_leaf_208_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05437_/Y in net u_core/u_cve2_core/cs_registers_i/_00083_.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_258_u_core\/clk/X in net clknet_leaf_258_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6906_/CLK in net clknet_leaf_262_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_899_/CLK in net clknet_leaf_212_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2087/X in net u_core/u_cve2_core/cs_registers_i/net2087.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/place2107/X in net u_core/u_cve2_core/net2107.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_267_u_core\/clk/X in net clknet_leaf_267_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06363_/C1 in net u_core/u_cve2_core/cs_registers_i/net2060.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06103_/B1 in net u_core/u_cve2_core/cs_registers_i/net2060.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05820_/B1 in net u_core/u_cve2_core/cs_registers_i/net2060.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7170_/CLK in net clknet_leaf_221_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05955_/A2 in net u_core/u_cve2_core/cs_registers_i/net2085.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05926_/A2 in net u_core/u_cve2_core/cs_registers_i/net2085.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05468_/Y in net u_core/u_cve2_core/cs_registers_i/_00114_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07030_/A in net u_core/u_cve2_core/cs_registers_i/net2059.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06323_/A2 in net u_core/u_cve2_core/cs_registers_i/net2059.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06302_/B1 in net u_core/u_cve2_core/cs_registers_i/net2059.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05583_/B1 in net u_core/u_cve2_core/cs_registers_i/net2059.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6696_/CLK in net clknet_leaf_195_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6455_/CLK in net clknet_leaf_276_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7127_/CLK in net clknet_leaf_276_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6890_/CLK in net clknet_leaf_230_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6676_/CLK in net clknet_leaf_229_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05779_/A in net u_core/u_cve2_core/cs_registers_i/_00134_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7043_/CLK in net clknet_leaf_250_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_287_u_core\/clk/X in net clknet_leaf_287_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05777_/A in net u_core/u_cve2_core/cs_registers_i/_00148_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06331_/A in net u_core/u_cve2_core/cs_registers_i/_00148_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05504_/Y in net u_core/u_cve2_core/cs_registers_i/_00150_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05725_/B1 in net u_core/u_cve2_core/cs_registers_i/_00152_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06468_/B1 in net u_core/u_cve2_core/cs_registers_i/net2081.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06287_/B1 in net u_core/u_cve2_core/cs_registers_i/net2081.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06176_/B1 in net u_core/u_cve2_core/cs_registers_i/net2081.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05753_/B1 in net u_core/u_cve2_core/cs_registers_i/net2081.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2081/X in net u_core/u_cve2_core/cs_registers_i/net2081.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06415_/B1 in net u_core/u_cve2_core/cs_registers_i/net2080.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06246_/B1 in net u_core/u_cve2_core/cs_registers_i/net2080.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06211_/B1 in net u_core/u_cve2_core/cs_registers_i/net2080.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2080/X in net u_core/u_cve2_core/cs_registers_i/net2080.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06057_/A2 in net u_core/u_cve2_core/cs_registers_i/net2086.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2086/X in net u_core/u_cve2_core/cs_registers_i/net2086.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7040_/CLK in net clknet_leaf_282_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7025_/CLK in net clknet_leaf_289_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6519_/CLK in net clknet_leaf_274_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6516_/CLK in net clknet_leaf_234_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_196_u_core\/clk/X in net clknet_leaf_196_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06597_/B in net u_core/u_cve2_core/cs_registers_i/_00178_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05755_/B1 in net u_core/u_cve2_core/cs_registers_i/_00179_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06291_/B1 in net u_core/u_cve2_core/cs_registers_i/_00179_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05533_/X in net u_core/u_cve2_core/cs_registers_i/_00179_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6769_/CLK in net clknet_leaf_292_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6993_/CLK in net clknet_leaf_292_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05514_/B1 in net u_core/u_cve2_core/cs_registers_i/net2049.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2049/X in net u_core/u_cve2_core/cs_registers_i/net2049.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05693_/A2 in net u_core/u_cve2_core/cs_registers_i/_00186_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06478_/A2 in net u_core/u_cve2_core/cs_registers_i/_00186_.
+[WARNING EST-0026] Missing route to pin clkload206/A in net clknet_leaf_284_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6380_/CLK in net clknet_leaf_284_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05558_/Y in net u_core/u_cve2_core/cs_registers_i/_00202_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05559_/Y in net u_core/u_cve2_core/cs_registers_i/_00203_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05603_/A2 in net u_core/u_cve2_core/cs_registers_i/_00204_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05561_/Y in net u_core/u_cve2_core/cs_registers_i/_00205_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06011_/B1 in net u_core/u_cve2_core/cs_registers_i/net2053.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05926_/B1 in net u_core/u_cve2_core/cs_registers_i/net2053.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06376_/B1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06287_/C1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06186_/B1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06087_/B1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05946_/B1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05748_/B1 in net u_core/u_cve2_core/cs_registers_i/net2082.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7031_/CLK in net clknet_leaf_277_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6858_/CLK in net clknet_leaf_227_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05581_/Y in net u_core/u_cve2_core/cs_registers_i/_00225_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06302_/A2 in net u_core/u_cve2_core/cs_registers_i/net2061.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05795_/B1 in net u_core/u_cve2_core/cs_registers_i/net2061.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05583_/Y in net u_core/u_cve2_core/cs_registers_i/_00227_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7135_/CLK in net clknet_leaf_260_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05602_/A in net u_core/u_cve2_core/cs_registers_i/_00233_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06521_/A1 in net u_core/u_cve2_core/cs_registers_i/_00237_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05597_/A2 in net u_core/u_cve2_core/cs_registers_i/_00237_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05820_/A2 in net u_core/u_cve2_core/cs_registers_i/net2066.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05676_/A2 in net u_core/u_cve2_core/cs_registers_i/net2066.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_247_u_core\/clk/X in net clknet_leaf_247_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5542_/A1 in net u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/net2070.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/place2070/X in net u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/net2070.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05602_/C in net u_core/u_cve2_core/cs_registers_i/_00245_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05603_/C1 in net u_core/u_cve2_core/cs_registers_i/_00246_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06376_/A2 in net u_core/u_cve2_core/cs_registers_i/net2058.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6374_/CLK in net clknet_leaf_219_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_218_u_core\/clk/X in net clknet_leaf_218_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7298_/CLK in net clknet_leaf_214_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7202_/CLK in net clknet_leaf_214_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05624_/Y in net u_core/u_cve2_core/cs_registers_i/_00266_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05626_/Y in net u_core/u_cve2_core/cs_registers_i/_00268_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05628_/Y in net u_core/u_cve2_core/cs_registers_i/_00270_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mepc_csr/_099_/CLK in net clknet_leaf_209_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_099_/CLK in net clknet_leaf_209_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05633_/Y in net u_core/u_cve2_core/cs_registers_i/_00275_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05635_/Y in net u_core/u_cve2_core/cs_registers_i/_00277_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05640_/Y in net u_core/u_cve2_core/cs_registers_i/_00282_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05649_/Y in net u_core/u_cve2_core/cs_registers_i/_00289_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05920_/B1 in net u_core/u_cve2_core/cs_registers_i/net2055.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6705_/CLK in net clknet_leaf_288_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6508_/CLK in net clknet_leaf_288_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05920_/A2 in net u_core/u_cve2_core/cs_registers_i/net2078.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtval_csr/_091_/CLK in net clknet_leaf_204_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05661_/Y in net u_core/u_cve2_core/cs_registers_i/_00301_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06188_/B1 in net u_core/u_cve2_core/cs_registers_i/net2077.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05959_/B1 in net u_core/u_cve2_core/cs_registers_i/net2077.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05936_/A1 in net u_core/u_cve2_core/cs_registers_i/net2077.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05665_/Y in net u_core/u_cve2_core/cs_registers_i/_00305_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05669_/Y in net u_core/u_cve2_core/cs_registers_i/_00309_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_7002_/CLK in net clknet_leaf_263_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6377_/CLK in net clknet_leaf_248_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06020_/B1 in net u_core/u_cve2_core/cs_registers_i/net2069.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05583_/A2 in net u_core/u_cve2_core/cs_registers_i/net2069.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06364_/B1 in net u_core/u_cve2_core/cs_registers_i/net2088.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06020_/A2 in net u_core/u_cve2_core/cs_registers_i/net2088.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2088/X in net u_core/u_cve2_core/cs_registers_i/net2088.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05727_/A2 in net u_core/u_cve2_core/cs_registers_i/net2063.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06376_/C2 in net u_core/u_cve2_core/cs_registers_i/net2065.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06212_/A2 in net u_core/u_cve2_core/cs_registers_i/net2065.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05682_/Y in net u_core/u_cve2_core/cs_registers_i/_00322_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/register_file_i/_6813_/CLK in net clknet_leaf_238_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05688_/Y in net u_core/u_cve2_core/cs_registers_i/_00328_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06524_/B in net u_core/u_cve2_core/cs_registers_i/_00335_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05697_/Y in net u_core/u_cve2_core/cs_registers_i/_00335_.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_141_u_core\/clk/X in net clknet_leaf_141_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05705_/Y in net u_core/u_cve2_core/cs_registers_i/_00343_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05710_/X in net u_core/u_cve2_core/cs_registers_i/_00348_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05725_/A1 in net u_core/u_cve2_core/cs_registers_i/_00354_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05721_/X in net u_core/u_cve2_core/cs_registers_i/_00359_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05725_/A3 in net u_core/u_cve2_core/cs_registers_i/_00362_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05734_/B in net u_core/u_cve2_core/cs_registers_i/_00363_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05725_/Y in net u_core/u_cve2_core/cs_registers_i/_00363_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05726_/Y in net u_core/u_cve2_core/cs_registers_i/_00364_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05736_/Y in net u_core/u_cve2_core/cs_registers_i/_00373_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05743_/Y in net u_core/u_cve2_core/cs_registers_i/_00379_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06443_/B2 in net u_core/u_cve2_core/cs_registers_i/_00380_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05755_/A1 in net u_core/u_cve2_core/cs_registers_i/_00384_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05748_/Y in net u_core/u_cve2_core/cs_registers_i/_00384_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05755_/Y in net u_core/u_cve2_core/cs_registers_i/_00391_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05771_/Y in net u_core/u_cve2_core/cs_registers_i/_00405_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05777_/X in net u_core/u_cve2_core/cs_registers_i/_00411_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05779_/Y in net u_core/u_cve2_core/cs_registers_i/_00413_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05792_/Y in net u_core/u_cve2_core/cs_registers_i/_00426_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05796_/C1 in net u_core/u_cve2_core/cs_registers_i/_00427_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05793_/Y in net u_core/u_cve2_core/cs_registers_i/_00427_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05803_/Y in net u_core/u_cve2_core/cs_registers_i/_00436_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05806_/Y in net u_core/u_cve2_core/cs_registers_i/_00439_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05808_/Y in net u_core/u_cve2_core/cs_registers_i/_00441_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05816_/A in net u_core/u_cve2_core/cs_registers_i/_00447_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05816_/Y in net u_core/u_cve2_core/cs_registers_i/_00449_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05823_/X in net u_core/u_cve2_core/cs_registers_i/_00455_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07000_/A2 in net u_core/u_cve2_core/cs_registers_i/_00456_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05824_/Y in net u_core/u_cve2_core/cs_registers_i/_00456_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06458_/B1 in net u_core/u_cve2_core/cs_registers_i/net2057.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06259_/A2 in net u_core/u_cve2_core/cs_registers_i/net2057.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06068_/A2 in net u_core/u_cve2_core/cs_registers_i/net2057.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06004_/A2 in net u_core/u_cve2_core/cs_registers_i/net2057.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05829_/Y in net u_core/u_cve2_core/cs_registers_i/_00460_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05830_/Y in net u_core/u_cve2_core/cs_registers_i/_00461_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05832_/Y in net u_core/u_cve2_core/cs_registers_i/_00463_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05838_/Y in net u_core/u_cve2_core/cs_registers_i/_00469_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05841_/Y in net u_core/u_cve2_core/cs_registers_i/_00472_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05845_/Y in net u_core/u_cve2_core/cs_registers_i/_00476_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06535_/A2 in net u_core/u_cve2_core/cs_registers_i/_00479_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05864_/A1 in net u_core/u_cve2_core/cs_registers_i/_00487_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05864_/Y in net u_core/u_cve2_core/cs_registers_i/_00493_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05871_/Y in net u_core/u_cve2_core/cs_registers_i/_00500_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05876_/C in net u_core/u_cve2_core/cs_registers_i/_00503_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05879_/Y in net u_core/u_cve2_core/cs_registers_i/_00508_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05886_/Y in net u_core/u_cve2_core/cs_registers_i/_00513_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05889_/Y in net u_core/u_cve2_core/cs_registers_i/_00516_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05893_/Y in net u_core/u_cve2_core/cs_registers_i/_00520_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05897_/A in net u_core/u_cve2_core/cs_registers_i/_00521_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05906_/Y in net u_core/u_cve2_core/cs_registers_i/_00533_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05916_/A in net u_core/u_cve2_core/cs_registers_i/_00539_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05916_/B in net u_core/u_cve2_core/cs_registers_i/_00540_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05917_/Y in net u_core/u_cve2_core/cs_registers_i/_00542_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05924_/Y in net u_core/u_cve2_core/cs_registers_i/_00549_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05930_/Y in net u_core/u_cve2_core/cs_registers_i/_00555_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05931_/Y in net u_core/u_cve2_core/cs_registers_i/_00556_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05935_/C in net u_core/u_cve2_core/cs_registers_i/_00558_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05934_/Y in net u_core/u_cve2_core/cs_registers_i/_00559_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05943_/Y in net u_core/u_cve2_core/cs_registers_i/_00566_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/place2113/X in net u_core/u_cve2_core/cs_registers_i/net2113.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05945_/Y in net u_core/u_cve2_core/cs_registers_i/_00568_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05947_/Y in net u_core/u_cve2_core/cs_registers_i/_00570_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05959_/Y in net u_core/u_cve2_core/cs_registers_i/_00582_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_1092_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0766_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0758_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0754_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0750_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/id_stage_i/_0748_/S in net u_core/u_cve2_core/id_stage_i/net2236.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05972_/Y in net u_core/u_cve2_core/cs_registers_i/_00594_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05981_/Y in net u_core/u_cve2_core/cs_registers_i/_00602_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05987_/Y in net u_core/u_cve2_core/cs_registers_i/_00608_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05996_/Y in net u_core/u_cve2_core/cs_registers_i/_00616_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06000_/B in net u_core/u_cve2_core/cs_registers_i/_00618_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06000_/Y in net u_core/u_cve2_core/cs_registers_i/_00619_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06020_/Y in net u_core/u_cve2_core/cs_registers_i/_00639_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06900_/A1 in net u_core/u_cve2_core/cs_registers_i/_00643_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06025_/Y in net u_core/u_cve2_core/cs_registers_i/_00643_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06030_/Y in net u_core/u_cve2_core/cs_registers_i/_00647_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06031_/Y in net u_core/u_cve2_core/cs_registers_i/_00648_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06034_/A2 in net u_core/u_cve2_core/cs_registers_i/_00650_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06034_/Y in net u_core/u_cve2_core/cs_registers_i/_00651_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06049_/C1 in net u_core/u_cve2_core/cs_registers_i/_00662_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06047_/Y in net u_core/u_cve2_core/cs_registers_i/_00664_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06059_/Y in net u_core/u_cve2_core/cs_registers_i/_00674_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06060_/X in net u_core/u_cve2_core/cs_registers_i/_00675_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06065_/Y in net u_core/u_cve2_core/cs_registers_i/_00680_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06071_/Y in net u_core/u_cve2_core/cs_registers_i/_00686_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06078_/Y in net u_core/u_cve2_core/cs_registers_i/_00693_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06920_/A1 in net u_core/u_cve2_core/cs_registers_i/_00695_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06081_/Y in net u_core/u_cve2_core/cs_registers_i/_00695_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06084_/Y in net u_core/u_cve2_core/cs_registers_i/_00697_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06087_/Y in net u_core/u_cve2_core/cs_registers_i/_00700_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06094_/Y in net u_core/u_cve2_core/cs_registers_i/_00707_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06102_/Y in net u_core/u_cve2_core/cs_registers_i/_00715_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06109_/A1 in net u_core/u_cve2_core/cs_registers_i/_00718_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06109_/A2 in net u_core/u_cve2_core/cs_registers_i/_00719_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06118_/A1 in net u_core/u_cve2_core/cs_registers_i/_00723_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06112_/Y in net u_core/u_cve2_core/cs_registers_i/_00723_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06115_/Y in net u_core/u_cve2_core/cs_registers_i/_00726_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06118_/A2 in net u_core/u_cve2_core/cs_registers_i/_00728_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06118_/Y in net u_core/u_cve2_core/cs_registers_i/_00729_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06136_/Y in net u_core/u_cve2_core/cs_registers_i/_00747_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06141_/Y in net u_core/u_cve2_core/cs_registers_i/_00750_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06154_/X in net u_core/u_cve2_core/cs_registers_i/_00763_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06162_/A2 in net u_core/u_cve2_core/cs_registers_i/_00766_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06161_/Y in net u_core/u_cve2_core/cs_registers_i/_00770_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06162_/Y in net u_core/u_cve2_core/cs_registers_i/_00771_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06169_/Y in net u_core/u_cve2_core/cs_registers_i/_00777_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06173_/Y in net u_core/u_cve2_core/cs_registers_i/_00780_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06176_/Y in net u_core/u_cve2_core/cs_registers_i/_00783_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06188_/Y in net u_core/u_cve2_core/cs_registers_i/_00795_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06200_/Y in net u_core/u_cve2_core/cs_registers_i/_00805_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06206_/B in net u_core/u_cve2_core/cs_registers_i/_00808_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06207_/Y in net u_core/u_cve2_core/cs_registers_i/_00812_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06214_/A2 in net u_core/u_cve2_core/cs_registers_i/_00814_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06211_/Y in net u_core/u_cve2_core/cs_registers_i/_00816_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06214_/Y in net u_core/u_cve2_core/cs_registers_i/_00819_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06218_/Y in net u_core/u_cve2_core/cs_registers_i/_00823_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06915_/A1 in net u_core/u_cve2_core/cs_registers_i/_00829_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06225_/Y in net u_core/u_cve2_core/cs_registers_i/_00829_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06234_/Y in net u_core/u_cve2_core/cs_registers_i/_00837_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06244_/Y in net u_core/u_cve2_core/cs_registers_i/_00847_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06247_/Y in net u_core/u_cve2_core/cs_registers_i/_00850_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06248_/Y in net u_core/u_cve2_core/cs_registers_i/_00851_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06256_/Y in net u_core/u_cve2_core/cs_registers_i/_00857_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06266_/A2 in net u_core/u_cve2_core/cs_registers_i/_00860_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06266_/Y in net u_core/u_cve2_core/cs_registers_i/_00866_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06268_/Y in net u_core/u_cve2_core/cs_registers_i/_00868_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06273_/Y in net u_core/u_cve2_core/cs_registers_i/_00873_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06278_/Y in net u_core/u_cve2_core/cs_registers_i/_00878_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06287_/Y in net u_core/u_cve2_core/cs_registers_i/_00885_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06291_/Y in net u_core/u_cve2_core/cs_registers_i/_00889_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06293_/Y in net u_core/u_cve2_core/cs_registers_i/_00891_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06294_/Y in net u_core/u_cve2_core/cs_registers_i/_00892_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06308_/Y in net u_core/u_cve2_core/cs_registers_i/_00905_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06325_/Y in net u_core/u_cve2_core/cs_registers_i/_00921_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06342_/B in net u_core/u_cve2_core/cs_registers_i/_00922_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06331_/X in net u_core/u_cve2_core/cs_registers_i/_00927_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06348_/Y in net u_core/u_cve2_core/cs_registers_i/_00942_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06354_/A in net u_core/u_cve2_core/cs_registers_i/_00944_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06354_/X in net u_core/u_cve2_core/cs_registers_i/_00948_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06361_/A in net u_core/u_cve2_core/cs_registers_i/_00952_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06361_/X in net u_core/u_cve2_core/cs_registers_i/_00955_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06385_/Y in net u_core/u_cve2_core/cs_registers_i/_00978_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06394_/Y in net u_core/u_cve2_core/cs_registers_i/_00987_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06397_/Y in net u_core/u_cve2_core/cs_registers_i/_00989_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06407_/C in net u_core/u_cve2_core/cs_registers_i/_00996_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06405_/Y in net u_core/u_cve2_core/cs_registers_i/_00996_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06406_/Y in net u_core/u_cve2_core/cs_registers_i/_00997_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06408_/Y in net u_core/u_cve2_core/cs_registers_i/_00999_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06413_/X in net u_core/u_cve2_core/cs_registers_i/_01004_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06415_/Y in net u_core/u_cve2_core/cs_registers_i/_01006_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06418_/Y in net u_core/u_cve2_core/cs_registers_i/_01009_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06427_/Y in net u_core/u_cve2_core/cs_registers_i/_01016_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06438_/Y in net u_core/u_cve2_core/cs_registers_i/_01027_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06442_/Y in net u_core/u_cve2_core/cs_registers_i/_01031_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06457_/Y in net u_core/u_cve2_core/cs_registers_i/_01044_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06465_/X in net u_core/u_cve2_core/cs_registers_i/_01052_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06475_/B1 in net u_core/u_cve2_core/cs_registers_i/_01060_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06485_/Y in net u_core/u_cve2_core/cs_registers_i/_01070_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06493_/B in net u_core/u_cve2_core/cs_registers_i/_01075_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06490_/Y in net u_core/u_cve2_core/cs_registers_i/_01075_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06491_/Y in net u_core/u_cve2_core/cs_registers_i/_01076_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06494_/Y in net u_core/u_cve2_core/cs_registers_i/_01079_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06508_/A in net u_core/u_cve2_core/cs_registers_i/_01091_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06520_/Y in net u_core/u_cve2_core/cs_registers_i/_01102_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06521_/Y in net u_core/u_cve2_core/cs_registers_i/_01103_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06523_/Y in net u_core/u_cve2_core/cs_registers_i/_01105_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06535_/Y in net u_core/u_cve2_core/cs_registers_i/_01117_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06541_/Y in net u_core/u_cve2_core/cs_registers_i/_01123_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06548_/Y in net u_core/u_cve2_core/cs_registers_i/_01129_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06552_/A in net u_core/u_cve2_core/cs_registers_i/_01131_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06891_/A2 in net u_core/u_cve2_core/cs_registers_i/_01136_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/place2112/X in net u_core/u_cve2_core/net2112.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06597_/X in net u_core/u_cve2_core/cs_registers_i/_01140_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06610_/Y in net u_core/u_cve2_core/cs_registers_i/_01142_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_1064_/CLK in net clknet_leaf_35_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07055_/A1 in net u_core/u_cve2_core/cs_registers_i/_01148_.
+[WARNING EST-0026] Missing route to pin u_fabric/u_timer/place1878/X in net u_fabric/u_timer/net1878.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06736_/B1 in net u_core/u_cve2_core/cs_registers_i/_01154_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06750_/B in net u_core/u_cve2_core/cs_registers_i/_01157_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06788_/B in net u_core/u_cve2_core/cs_registers_i/_01157_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06792_/B in net u_core/u_cve2_core/cs_registers_i/_01157_.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_228_u_core\/clk/A in net clknet_5_12__leaf_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_222_u_core\/clk/A in net clknet_5_12__leaf_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_279_u_core\/clk/A in net clknet_5_11__leaf_u_core\/clk.
+[WARNING EST-0026] Missing route to pin clkbuf_leaf_299_u_core\/clk/A in net clknet_5_10__leaf_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[4\].gen_imp.mcounters_variable_i/_597_/CLK in net clknet_leaf_68_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06647_/A2 in net u_core/u_cve2_core/cs_registers_i/_01172_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06644_/Y in net u_core/u_cve2_core/cs_registers_i/_01173_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg\[0\].u_tmatch_value_csr/_077_/CLK in net clknet_leaf_32_u_core\/clk.
+[WARNING EST-0026] Missing route to pin u_fabric/u_timer/_1087_/B1 in net u_fabric/u_timer/net1882.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06655_/A2 in net u_core/u_cve2_core/cs_registers_i/_01178_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06690_/Y in net u_core/u_cve2_core/cs_registers_i/_01209_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06915_/A0 in net u_core/u_cve2_core/cs_registers_i/_01212_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06694_/Y in net u_core/u_cve2_core/cs_registers_i/_01212_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06701_/A2 in net u_core/u_cve2_core/cs_registers_i/_01215_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06703_/Y in net u_core/u_cve2_core/cs_registers_i/_01219_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06709_/A2 in net u_core/u_cve2_core/cs_registers_i/_01221_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06922_/A1 in net u_core/u_cve2_core/cs_registers_i/_01224_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06718_/Y in net u_core/u_cve2_core/cs_registers_i/_01230_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06723_/Y in net u_core/u_cve2_core/cs_registers_i/_01234_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06734_/Y in net u_core/u_cve2_core/cs_registers_i/_01242_.
+[WARNING EST-0026] Missing route to pin u_fabric/u_dsram/delaybuf_16_clk_i/X in net u_fabric/u_dsram/delaynet_16_clk_i.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06748_/Y in net u_core/u_cve2_core/cs_registers_i/_01254_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06750_/Y in net u_core/u_cve2_core/cs_registers_i/_01256_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06783_/Y in net u_core/u_cve2_core/cs_registers_i/_01284_.
+[WARNING EST-0026] Missing route to pin delaybuf_22_clk_i/X in net delaynet_22_clk_i.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06814_/B1 in net u_core/u_cve2_core/cs_registers_i/_01306_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06817_/Y in net u_core/u_cve2_core/cs_registers_i/_01308_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06819_/Y in net u_core/u_cve2_core/cs_registers_i/_01309_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06821_/Y in net u_core/u_cve2_core/cs_registers_i/_01310_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06832_/B1 in net u_core/u_cve2_core/cs_registers_i/_01316_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06835_/Y in net u_core/u_cve2_core/cs_registers_i/_01319_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06852_/Y in net u_core/u_cve2_core/cs_registers_i/_01329_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06859_/Y in net u_core/u_cve2_core/cs_registers_i/_01333_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06873_/Y in net u_core/u_cve2_core/cs_registers_i/_01342_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06881_/Y in net u_core/u_cve2_core/cs_registers_i/_01347_.
+[WARNING EST-0026] Missing route to pin delaybuf_26_clk_i/X in net delaynet_26_clk_i.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06918_/Y in net u_core/u_cve2_core/cs_registers_i/_01362_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/load_store_unit_i/_783_/A0 in net net1873.
+[WARNING EST-0026] Missing route to pin u_fabric/u_dsram/delaybuf_1_clk_i/X in net u_fabric/u_dsram/delaynet_1_clk_i.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0955_/B1 in net u_core/u_cve2_core/if_stage_i/net1879.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0933_/A in net u_core/u_cve2_core/if_stage_i/net1879.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0932_/A1 in net u_core/u_cve2_core/if_stage_i/net1879.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0841_/A1 in net u_core/u_cve2_core/if_stage_i/net1879.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_0808_/A in net u_core/u_cve2_core/if_stage_i/net1879.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07004_/Y in net u_core/u_cve2_core/cs_registers_i/_01398_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07028_/Y in net u_core/u_cve2_core/cs_registers_i/_01410_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07155_/B in net u_core/u_cve2_core/cs_registers_i/_01415_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07037_/B in net u_core/u_cve2_core/cs_registers_i/_01415_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07036_/Y in net u_core/u_cve2_core/cs_registers_i/_01415_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07053_/Y in net u_core/u_cve2_core/cs_registers_i/_01424_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07055_/Y in net u_core/u_cve2_core/cs_registers_i/_01426_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07070_/Y in net u_core/u_cve2_core/cs_registers_i/_01439_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07095_/B2 in net u_core/u_cve2_core/cs_registers_i/_01442_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07076_/A2 in net u_core/u_cve2_core/cs_registers_i/_01443_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07075_/Y in net u_core/u_cve2_core/cs_registers_i/_01444_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07085_/Y in net u_core/u_cve2_core/cs_registers_i/_01454_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07090_/Y in net u_core/u_cve2_core/cs_registers_i/_01459_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07099_/B2 in net u_core/u_cve2_core/cs_registers_i/_01467_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07099_/Y in net u_core/u_cve2_core/cs_registers_i/_01468_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07102_/Y in net u_core/u_cve2_core/cs_registers_i/_01471_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07107_/Y in net u_core/u_cve2_core/cs_registers_i/_01476_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07111_/Y in net u_core/u_cve2_core/cs_registers_i/_01480_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07113_/Y in net u_core/u_cve2_core/cs_registers_i/_01482_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07121_/Y in net u_core/u_cve2_core/cs_registers_i/_01490_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07125_/Y in net u_core/u_cve2_core/cs_registers_i/_01494_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07145_/Y in net u_core/u_cve2_core/cs_registers_i/_01499_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07147_/D in net u_core/u_cve2_core/cs_registers_i/_01500_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07187_/S in net u_core/u_cve2_core/cs_registers_i/_01509_.
+[WARNING EST-0026] Missing route to pin u_fabric/u_timer/_1182_/B1 in net u_fabric/u_timer/net1857.
+[WARNING EST-0026] Missing route to pin u_fabric/u_timer/place1857/X in net u_fabric/u_timer/net1857.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07183_/Y in net u_core/u_cve2_core/cs_registers_i/_01518_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mtvec_csr/_066_/A1 in net u_core/u_cve2_core/cs_registers_i/_01560_.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/mcycle_counter_i/_476_/A in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[5\].gen_imp.mcounters_variable_i/_445_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[9\].gen_imp.mcounters_variable_i/_441_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06719_/B1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_056_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[8\].gen_imp.mcounters_variable_i/_430_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06082_/Y in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[14].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[9\].gen_imp.mcounters_variable_i/_410_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_050_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_407_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_404_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[7\].gen_imp.mcounters_variable_i/_401_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[8\].gen_imp.mcounters_variable_i/_404_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_390_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_593_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05694_/Y in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_589_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05940_/Y in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_mie_csr/_31_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_041_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_041_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[5\].gen_imp.mcounters_variable_i/_564_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05973_/Y in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[9\].gen_imp.mcounters_variable_i/_560_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mcounters_variable_i/_560_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_560_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[27].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_039_/A1 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[6\].gen_imp.mcounters_variable_i/_556_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_556_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_556_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_552_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[29].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[9\].gen_imp.mcounters_variable_i/_547_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[7\].gen_imp.mcounters_variable_i/_497_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[6\].gen_imp.mcounters_variable_i/_585_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_585_/A2 in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05857_/Y in net u_core/u_cve2_core/cs_registers_i/csr_wdata_int[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_066_/A1 in net u_core/u_cve2_core/cs_registers_i/dcsr_d[3].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_064_/A1 in net u_core/u_cve2_core/cs_registers_i/dcsr_d[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06578_/Y in net u_core/u_cve2_core/cs_registers_i/dcsr_d[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_091_/Q in net u_core/u_cve2_core/cs_registers_i/dcsr_q[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_048_/A0 in net u_core/u_cve2_core/cs_registers_i/dcsr_q[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_094_/Q in net u_core/u_cve2_core/cs_registers_i/dcsr_q[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_097_/Q in net u_core/u_cve2_core/cs_registers_i/dcsr_q[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05960_/B2 in net u_core/u_cve2_core/cs_registers_i/dcsr_q[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dcsr_csr/_101_/Q in net u_core/u_cve2_core/cs_registers_i/dcsr_q[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_057_/A1 in net u_core/u_cve2_core/cs_registers_i/depc_d[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06940_/Y in net u_core/u_cve2_core/cs_registers_i/depc_d[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_062_/A1 in net u_core/u_cve2_core/cs_registers_i/depc_d[7].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_059_/S in net u_core/u_cve2_core/cs_registers_i/depc_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_056_/S in net u_core/u_cve2_core/cs_registers_i/depc_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_057_/S in net u_core/u_cve2_core/cs_registers_i/depc_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_depc_csr/_042_/S in net u_core/u_cve2_core/cs_registers_i/depc_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_060_/S in net u_core/u_cve2_core/cs_registers_i/dscratch0_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_07155_/X in net u_core/u_cve2_core/cs_registers_i/dscratch0_en.
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_081_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_082_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[11].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_084_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06364_/A1 in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_089_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06049_/A1 in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_093_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch0_csr/_099_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch0_q[28].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_081_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_053_/A0 in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_046_/A0 in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05676_/A1 in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[22].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_094_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05960_/A1 in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_075_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[4].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_080_/Q in net u_core/u_cve2_core/cs_registers_i/dscratch1_q[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_415_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_382_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06211_/B2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[17].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_370_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[18].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05786_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_618_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_621_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[26].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_625_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[30].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_626_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[31].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05753_/B2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[37].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_765_/LO in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[58].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05943_/B2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[58].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_600_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[5].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06468_/B2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[62].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mcounters_variable_i/_450_/A1 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[0\].gen_imp.mhpmcounter_raw[9].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_481_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[0].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_432_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_415_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_614_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_05777_/B in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_596_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[1].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_508_/B in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_566_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[25].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_627_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[32].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_572_/A1 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[37].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_634_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[39].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_747_/LO in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[40].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mcounters_variable_i/_452_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[1\].gen_imp.mhpmcounter_raw[8].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06428_/C2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[10].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_607_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[12].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_415_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[13].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_610_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_611_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[16].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_614_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[19].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_391_/A1 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[21].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mcounters_variable_i/_763_/LO in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[2\].gen_imp.mhpmcounter_raw[56].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mcounters_variable_i/_417_/A in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mhpmcounter_raw[15].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mcounters_variable_i/_381_/A1 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mhpmcounter_raw[20].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mcounters_variable_i/_618_/Q in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mhpmcounter_raw[23].
+[WARNING EST-0026] Missing route to pin u_core/u_cve2_core/cs_registers_i/_06268_/B2 in net u_core/u_cve2_core/cs_registers_i/gen_cntrs\[3\].gen_imp.mhpmcounter_raw[23].
+[WARNING EST-0026] message limit (1000) reached. This message will no longer print.
+Stage 4: Maze routing on sparsified graph.
+Stage 5: Iterative rip-up and re-route.
+[INFO GRT-0117] Start extra iteration 1/50
+[WARNING GRT-0305] Demoted 8 NDR net(s) to default rule to reduce congestion (use debug 'softNDR' for net list).
+[INFO GRT-0117] Start extra iteration 2/50
+[WARNING GRT-0305] Demoted 5 NDR net(s) to default rule to reduce congestion (use debug 'softNDR' for net list).
+[INFO GRT-0117] Start extra iteration 3/50
+[WARNING GRT-0305] Demoted 2 NDR net(s) to default rule to reduce congestion (use debug 'softNDR' for net list).
+[INFO GRT-0117] Start extra iteration 4/50
+[WARNING GRT-0305] Demoted 1 NDR net(s) to default rule to reduce congestion (use debug 'softNDR' for net list).
+[INFO GRT-0117] Start extra iteration 5/50
+[WARNING GRT-0305] Demoted 1 NDR net(s) to default rule to reduce congestion (use debug 'softNDR' for net list).
+[INFO GRT-0117] Start extra iteration 6/50
+[INFO GRT-0117] Start extra iteration 7/50
+[INFO GRT-0117] Start extra iteration 8/50
+[INFO GRT-0117] Start extra iteration 9/50
+[INFO GRT-0117] Start extra iteration 10/50
+[INFO GRT-0117] Start extra iteration 11/50
+[INFO GRT-0117] Start extra iteration 12/50
+[INFO GRT-0117] Start extra iteration 13/50
+[INFO GRT-0117] Start extra iteration 14/50
+[INFO GRT-0117] Start extra iteration 15/50
+[INFO GRT-0117] Start extra iteration 16/50
+[INFO GRT-0117] Start extra iteration 17/50
+[INFO GRT-0117] Start extra iteration 18/50
+[INFO GRT-0117] Start extra iteration 19/50
+[INFO GRT-0117] Start extra iteration 20/50
+[INFO GRT-0117] Start extra iteration 21/50
+[INFO GRT-0117] Start extra iteration 22/50
+[INFO GRT-0117] Start extra iteration 23/50
+[INFO GRT-0117] Start extra iteration 24/50
+[INFO GRT-0117] Start extra iteration 25/50
+[INFO GRT-0117] Start extra iteration 26/50
+[INFO GRT-0117] Start extra iteration 27/50
+[INFO GRT-0117] Start extra iteration 28/50
+[INFO GRT-0117] Start extra iteration 29/50
+[INFO GRT-0117] Start extra iteration 30/50
+[INFO GRT-0117] Start extra iteration 31/50
+[INFO GRT-0117] Start extra iteration 32/50
+[INFO GRT-0117] Start extra iteration 33/50
+[INFO GRT-0117] Start extra iteration 34/50
+[INFO GRT-0117] Start extra iteration 35/50
+[INFO GRT-0117] Start extra iteration 36/50
+[INFO GRT-0117] Start extra iteration 37/50
+[INFO GRT-0117] Start extra iteration 38/50
+[INFO GRT-0117] Start extra iteration 39/50
+[INFO GRT-0117] Start extra iteration 40/50
+[INFO GRT-0117] Start extra iteration 41/50
+[INFO GRT-0117] Start extra iteration 42/50
+[INFO GRT-0117] Start extra iteration 43/50
+[INFO GRT-0117] Start extra iteration 44/50
+[INFO GRT-0117] Start extra iteration 45/50
+[INFO GRT-0117] Start extra iteration 46/50
+[INFO GRT-0117] Start extra iteration 47/50
+[INFO GRT-0117] Start extra iteration 48/50
+[INFO GRT-0117] Start extra iteration 49/50
+[INFO GRT-0117] Start extra iteration 50/50
+[INFO GRT-0306] Iterative RRR soft-demoted 17 NDR net(s) total.
+[WARNING GRT-0118] Iterative RRR finished with congestion remaining (1719).
+Routing statistics
+Wire length:           5106112
+Total via count:       129811
+Total congestion:      1719.10
+Min resource:          -8.37
+Bottleneck:            (1, 97, 147)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)   Wire Ovf    Via Ovf  Max Edge Ovf
+--------------------------------------------------------------------------------------------------------------
+li1       V         0.00         0.00         0.00         0.00       0.00       0.00       0.00          0.00
+met1      H    486136.98     97457.88     10677.69    108135.57      22.24    1049.56      43.39          8.37
+met2      V    448186.84     97273.61      6007.04    103280.65      23.04     340.91      16.78          8.37
+met3      H    304334.44     26620.12       884.10     27504.22       9.04     204.15      10.95          4.05
+met4      V    194989.80     26898.91       361.46     27260.37      13.98      17.77      20.57          1.05
+met5      H     81841.30      3507.00        50.93      3557.93       4.35      12.95       2.07          0.41
+--------------------------------------------------------------------------------------------------------------
+Total         1515489.36    251757.52     17981.22    269738.74      17.80    1625.34      93.76          8.37
+[INFO GRT-0018] Total wirelength: 2178537 um
+[INFO GRT-0014] Routed nets: 21738
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+[INFO GRT-0303] Global routing runtime = 00:02:18
+KLT_REJECTED_GCELL_DETOUR
+Error: pnr_soc_top_route_detour.tcl, 202 CUGR did not report zero fractional overflow

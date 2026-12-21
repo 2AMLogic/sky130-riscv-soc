@@ -18,12 +18,12 @@ firmware tests in simulation**: the spec is ratified, `soc_top` is synthesized a
 rung with no timing claim, and place-and-route stops at global routing.
 
 Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md` by `klt signoff`
-0.9.2: **2 of 11 met, 1 not applicable, 8 unmet.**
+0.10.8: **2 of 11 met, 1 not applicable, 8 unmet.**
 
 | Item | Verdict | Evidence or owning issue |
 |---|---|---|
 | 1 Design sources | met | `rtl/`, `netlist/soc_top_synth.v`, `evidence/item1.json` (PR #84) |
-| 2 Layout | unmet | #37: four global-route failures recorded, no routed GDS |
+| 2 Layout | unmet | #37: six global-route failures recorded, the last on klt 0.10.8; no routed GDS |
 | 3 DRC clean | unmet | #38, waits on #37 |
 | 4 LVS clean | unmet | #39, waits on #37 |
 | 5 Corner verification | unmet | #40, split into #49 (riscv-arch-test) and #50 (`klt sta`) |
@@ -42,12 +42,14 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   221 982 µm² of standard cells, the eight macros as black boxes, banner test passing on the
   netlist. It makes no timing claim: the only figure is ABC's estimate, and `sta` is `null`.
 - **Place-and-route.** Floorplan, PDN, placement and clock-tree synthesis pass; global route
-  fails with `GRT-0116` in all four recorded runs at the 3.8 mm² die of
+  fails with `GRT-0116` in all six recorded runs at the 3.8 mm² die of
   [record 0004](../spec/decision-records/0004-sram-macro-organization.md)
   (`verification/records/soc-pnr/`, [`layout/pnr-congestion-analysis.md`](../layout/pnr-congestion-analysis.md), PR #95).
   92 to 97 % of the overflow is in routing tiles inside macro footprints that have zero
   capacity; a 5.44 µm shift of the same arrangement moves the total from 1490 to 5119. Channel
-  width is not what limits the route.
+  width is not what limits the route. The GCell-aligned arrangement of record 0010 lowers the
+  total to 166, and klt 0.10.8 reproduces that report byte for byte, names the 14 nets that
+  cross 85 blocked GCell edges, and rejects its own CUGR detour.
 - **Timing.** One pre-route, netlist-level estimate exists
   (`verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/`, `klt sta` on the
   synthesized netlist at `tt_025C_1v80`, 20 ns): every data path closes with at least
@@ -68,13 +70,13 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Next
 
-- **Retry `soc_top` routing with a macro keep-out (#37).** klayout-tools#5314 added
-  `macros[].keepout`, independent of the PDN halo, and klayout-tools#5363 added a per-region
-  overflow report; both merged on 2026-11-12, after the four recorded runs, and the pinned `klt`
-  0.9.2 (`PIN_KLT` in `scripts/setup-env.sh`) contains both. *Done when:* one more append-only
-  record under `verification/records/soc-pnr/` states the overflow by layer for the baseline
-  arrangement with a keep-out set. A run that still fails is a result, posted on
-  klayout-tools#5313. *Blocked by:* the #37 decision.
+- **Decide the next step for `soc_top` routing (#37).** The arrangement search is closed (ruling of
+  2026-11-11) and the one retry the ruling of 2026-12-19 allowed has been spent: on klt 0.10.8
+  (`PIN_KLT` in `scripts/setup-env.sh`) the committed arrangement of record 0010 still ends at
+  `GRT-0116` with 166, and klt's CUGR detour does not converge
+  (`verification/records/soc-pnr/20261221T110812Z-cab9dbf/`). *Done when:* the operator rules on
+  the next step; any further routing attempt or a die or spec change needs that ruling.
+  *Blocked by:* the operator.
 - **Item 9 attestation (#43, PR #55).** *Done when:* the PR is merged onto current `main`, the
   item-9 envelope is regenerated from a run of the cold-start commands, and item 9 renders
   `met`. *Blocked by:* the operator's hold on the PR and its conflict with `main`; the host run

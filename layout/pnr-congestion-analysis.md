@@ -1,11 +1,13 @@
 # soc_top global-route congestion: analysis (issue #37)
 
-State: **not routed.** Five runs at the 3.8 mm² die
+State: **not routed.** Six runs at the 3.8 mm² die
 ([record 0004](../spec/decision-records/0004-sram-macro-organization.md), unchanged) fail global route
 (`GRT-0116`). No routed GDS, no timing, no Fmax figure exists. Evidence is under
-`verification/records/soc-pnr/20261111T19280{0..3}Z-11a90b0/` (a0 baseline, a1, a3, a4) and
-`verification/records/soc-pnr/20261219T184429Z-0a34c5b/` (a5).
-Tools: klt git `34a20645`, OpenROAD `26Q3-1510-g6cb3f2b704` for a0 to a4; klt 0.9.2 for a5. a0 is a re-run of the earlier
+`verification/records/soc-pnr/20261111T19280{0..3}Z-11a90b0/` (a0 baseline, a1, a3, a4),
+`verification/records/soc-pnr/20261219T184429Z-0a34c5b/` (a5) and
+`verification/records/soc-pnr/20261221T110812Z-cab9dbf/` (a5 again, on klt 0.10.8).
+Tools: klt git `34a20645`, OpenROAD `26Q3-1510-g6cb3f2b704` for a0 to a4; klt 0.9.2 for a5; klt 0.10.8, same
+OpenROAD, for the retry of a5 (§ 6). a0 is a re-run of the earlier
 arrangement, not one of the four new arrangements (a1, a3, a4 are three of them; a fourth was not run, see § 3).
 a5 is the one attempt of the operator ruling of 2026-12-19: origins on the router's GCell grid and a one-GCell keep-out
 ([record 0010](../spec/decision-records/0010-sram-macro-arrangement.md)). Its total overflow is 166 against a0's 1490,
@@ -43,6 +45,10 @@ capacity in the reported direction.
 | a3 | 4098 | 3755 (92 %) | 3598 of 3605 |
 | a4 (+5.44 µm) | 5119 | 4982 (97 %) | 4709 of 4738 |
 | a5 GCell-aligned + keep-out | 166 | 91 (55 %) | 81 of 84 |
+| a5 on klt 0.10.8 (retry, § 6) | 166 | 91 (55 %) | 81 of 84 |
+
+The last two rows are the same report: the klt 0.10.8 retry reproduces a5's `global_route -congestion_report_file`
+byte for byte (§ 6).
 
 For a0 to a4, 92–97 % of the overflow lies inside macro footprints. Nearly all interior violations have
 zero capacity in the reported direction. The gaps between macros carry the rest of the overflow. A 5.44 µm
@@ -58,7 +64,10 @@ Channel width is not the limiting factor at this die size. This is the evidence 
   keeps them.
 - Whether an arrangement with every macro edge on the g-cell grid routes. a5 (§ 5) puts all eight origins and
   both vertical edges of every macro on the grid; the top edges cannot be, the height being 60.368 GCells. It
-  does not route.
+  does not route, on klt 0.9.2 or on klt 0.10.8 (§ 6).
+- Whether a global router that refuses capacity-0 GCells can route this arrangement. klt 0.10.8 keeps
+  FastRoute's routes unchanged and retries with CUGR; on this layout CUGR did not converge either (§ 6). One
+  retry on one arrangement does not say whether any router can.
 - A fourth arrangement was not run in the 2026-11-11 pass: after a4 the data show arrangement changes move the total by an
   alignment effect, not a capacity trend, so another guess would not follow from the analysis.
   The operator bound is "at most four".
@@ -108,3 +117,36 @@ still fails: **166** total (met1 26, met2 23, met3 57, met4 27, met5 33).
 netlist `527458fb…` (resynthesised in #205). The only same-netlist number for a0 is the place-stage 1 188 of
 § 4, which has no CTS. The difference is consistent with the arrangement helping, and the operator's bound of
 one attempt does not separate arrangement, keep-out, klt build and netlist.
+
+## 6. Retry of a5 on klt 0.10.8 (2026-12-21)
+
+Record `20261221T110812Z-cab9dbf`: the one retry the operator ruling of 2026-12-19 (`r44-q02`) allowed after
+2AMLogic/klayout-tools#10002, which was to make capacity-0 GCells impassable and name the nets that cross them.
+Request, arrangement, die, netlist (`527458fb…`), macro digests and OpenROAD build are all those of a5; only klt
+(0.9.2 → 0.10.8) and the host differ. This is the first like-for-like comparison in this file.
+
+- **FastRoute is unchanged.** The primary `global_route` ends at **166** (met1 26, met2 23, met3 57, met4 27,
+  met5 33) and writes a congestion report byte-identical to a5's. The 91 inside-footprint units, the 85 on
+  zero-capacity tiles and the 75 outside are a5's numbers exactly.
+- **The diagnostic now names the nets.** klt 0.10.8 fails the pass with `route_blocked_gcell_overflow`: 85
+  blocked GCell edges carrying 89 overflow units on 14 nets, on edges it reports as having zero capacity on
+  every signal routing layer. Seven nets with 60 edges are inside instruction SRAM bank 2
+  (`u_core/u_cve2_core/if_stage_i/fetch_addr_n[18]` 17, `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_110_`
+  16, `core_sleep_o` 9, `u_fabric/g_isram_1rw1r.u_isram/net2756` 7, `rst_n` 6, `delaynet_27_clk_i` 4,
+  `u_fabric/g_isram_1rw1r.u_isram/net2724` 1); three with 25 edges are inside bank 1
+  (`clknet_0_clk_i_regs` 13, `net192` 7, `u_core/u_cve2_core/if_stage_i/fetch_addr_n[22]` 5); four with one
+  edge each sit in bank 1's keep-out band (`u_fabric/g_isram_1rw1r.u_isram/bank_dout1[1][13]`, `[15]`, `[17]`
+  and `u_fabric/g_isram_1rw1r.u_isram/net2759`). No data SRAM bank is named. This confirms § 4's
+  reading of the inside-footprint overflow with the tool's own attribution.
+- **The retry does not converge.** klt then runs CUGR (`global_route -use_cugr`, 50 iterations) from the CTS
+  checkpoint and accepts it only at zero overflow. CUGR finishes with congestion remaining (1719.10 on its own
+  fractional scale, not comparable to FastRoute's 166), bottleneck on met1 one GCell inside bank 2's south
+  edge, and 1 001 pins without a route. klt rejects it (`KLT_REJECTED_GCELL_DETOUR`); no detailed route runs.
+- **PDN unchanged**: the same 79 `PDN-0110` lines as a5, byte for byte.
+
+What this settles: the 166 and the blocked interior edges are not a klt 0.9.2 artefact. The same FastRoute
+result appears on 0.10.8, and the nets that cross blocked edges are now named by the tool. A second global
+router, CUGR, whose result klt accepts only if it reports zero overflow and crosses no blocked edge, does not
+converge within its budget on this layout either. What it leaves open: whether CUGR would converge with
+another budget, whether any router routes this arrangement, and whether any arrangement at this die routes.
+Those are for the operator; the ruling closed the arrangement search and allowed one retry.

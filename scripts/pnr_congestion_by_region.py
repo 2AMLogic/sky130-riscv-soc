@@ -17,8 +17,11 @@ of a `klt place-and-route` response (klt 0.9.2): direction, layer (null: this
 OpenROAD prints `-`), bbox_um, capacity, usage, overflow, and macro / where
 (`inside_footprint` when the g-cell centre lies in the footprint,
 `keepout_band` when it lies in the footprint plus the halo/keepout margin,
-else null).  A route stage that fails GRT-0116 returns an error document with
-no such list, so this derives it from the report the same stage wrote.
+else null).  klt 0.9.2's error document for a route stage that fails GRT-0116
+carries no such list, so this derives it from the report the same stage wrote.
+klt 0.10.8 does carry `overflow_regions`, with the nets named, in its
+`route_blocked_gcell_overflow` error document; this script stays the like-for-like
+derivation from the report across klt versions.
 """
 import collections
 import json

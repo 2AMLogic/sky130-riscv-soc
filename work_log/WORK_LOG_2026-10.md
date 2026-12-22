@@ -2,6 +2,15 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-22
+
+- **PR #12**: feat(verification): add cocotb smoke harness, record linter and CI
+- **Issue #6** (closed): Verification harness and CI skeleton (T1 items 9 and 10)
+
+### 2026-10-21
+
+- **PR #15**: Bump Repo Skills 0.24.3 -> 0.24.7
+
 ### 2026-10-18
 
 - **PR #10**: fix(env): bump klt pin and record the smoke P&R leg

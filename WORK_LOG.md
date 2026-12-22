@@ -9,6 +9,10 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-21
+
+- **PR #312**: chore: pin klt 0.10.8 and record the soc_top routing retry
+
 ### 2026-12-20
 
 - **PR #310**: feat: align soc_top macros to the GCell grid and record the attempt
@@ -274,13 +278,4 @@ Maintained by the Loom Guide role.
 - **PR #24**: feat: fetch, verify and sv2v-convert pinned CVE2 sources
 - **Issue #20** (closed): SoC RTL step 1a: fetch CVE2 at the pin, sha256-verify against the lock, sv2v conversion
 - **Issue #18** (closed): T1 verdict of record: commit a klt signoff block manifest and a CI job that keeps its report fresh
-
-### 2026-10-22
-
-- **PR #12**: feat(verification): add cocotb smoke harness, record linter and CI
-- **Issue #6** (closed): Verification harness and CI skeleton (T1 items 9 and 10)
-
-### 2026-10-21
-
-- **PR #15**: Bump Repo Skills 0.24.3 -> 0.24.7
 

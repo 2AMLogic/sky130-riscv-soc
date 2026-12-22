@@ -72,11 +72,12 @@ def parse_report(path):
 
 
 def gcell_size(rows):
-    coords = {round(r[k], 3) for r in rows for k in ("x1", "y1") if r[k] > 0}
-    g = round(max(coords) * 1000)
-    for c in sorted(coords):
-        g = math.gcd(g, round(c * 1000))
-    return g / 1000.0
+    steps = [round((r[b] - r[a]) * 1000) for r in rows for a, b in (("x1", "x2"), ("y1", "y2"))]
+    steps += [round(r[k] * 1000) for r in rows for k in ("x1", "y1")]
+    g = 0
+    for s in steps:
+        g = math.gcd(g, s)
+    return g / 1000.0 if g else None
 
 
 def place_pin(pin, macro, w, h):
@@ -244,6 +245,7 @@ def main(req_path, lef, rpt, netlist=None, gap_above=1):
     w, h, pins = lef_pins(lef)
     rows = parse_report(rpt)
     g = gcell_size(rows)
+    gcell = f"{g:g} um" if g else "not inferred (no violations)"
     col_x = min(m["x_um"] for m in req["macros"])
     column = sorted((m for m in req["macros"] if m["x_um"] == col_x),
                     key=lambda m: m["y_um"])
@@ -266,7 +268,7 @@ def main(req_path, lef, rpt, netlist=None, gap_above=1):
     total = sum(r["overflow"] for _, r in in_gap)
     pos = [(b, r) for b, r in in_gap if r["capacity"] > 0]
     zero = [r for _, r in in_gap if r["capacity"] == 0]
-    print(f"gcell {g:g} um; gap above {lo['instance']} (y {lo_top:.2f} .. {hi_bot:.2f} um, "
+    print(f"gcell {gcell}; gap above {lo['instance']} (y {lo_top:.2f} .. {hi_bot:.2f} um, "
           f"{hi_bot - lo_top:.2f} um), column x {xl:g} .. {xr:g} um, keep-out {keep:g} um, "
           f"placeable strip {hi_bot - lo_top - 2 * keep:.2f} um")
     print(f"violations with centre in the gap or its keep-out bands: {len(in_gap)} edges, "

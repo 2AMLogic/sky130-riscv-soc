@@ -151,26 +151,17 @@ def netlist_regions(netlist, regions):
         widths = {m.group(3).lstrip("\\"): (int(m.group(1)), int(m.group(2))) for m in re.finditer(
             r"^\s+(?:wire|input|output|inout)\s+\[(\d+):(\d+)\]\s+"
             r"(\\[^\s]+|[A-Za-z_]\w*)\s*;", body, re.M)}
-        ports = {m.group(3): m.group(2) for m in re.finditer(
-            r"^\s+(input|output|inout)\s+(\[[^\]]+\]\s+)?([A-Za-z_]\w*);", body, re.M)}
-        alias = {}
-
-        def find(x, alias=alias):
-            alias.setdefault(x, x)
-            while alias[x] != x:
-                x = alias[x]
-            return x
+        assignments = []
         for m in assign_re.finditer(body):
             lhs, rhs = expand(m.group(1), widths), expand(m.group(2), widths)
             if len(lhs) == len(rhs):
-                for a, b in zip(lhs, rhs, strict=True):
-                    alias[find(a)] = find(b)
+                assignments.extend(zip(lhs, rhs, strict=True))
         insts = []
         for m in inst_re.finditer(body):
             conns = [(pm.group(1), expand(pm.group(2), widths))
                      for pm in pin_re.finditer(m.group(3))]
             insts.append((m.group(1).lstrip("\\"), m.group(2).lstrip("\\"), conns))
-        parsed[name] = {"ports": ports, "alias": find, "insts": insts}
+        parsed[name] = {"widths": widths, "assignments": assignments, "insts": insts}
 
     def region_of(inst):
         best, best_len = "top", 0
@@ -179,45 +170,53 @@ def netlist_regions(netlist, regions):
                 best, best_len = label, len(prefix)
         return best
 
-    table = collections.defaultdict(list)
+    # Assignments and port connections join names for the same electrical net.
+    # Scope each name to its instance so repeated instances stay independent.
+    parents = {}
 
-    def walk(modname, prefix, port_map):
-        p = parsed[modname]
+    def root(net):
+        parents.setdefault(net, net)
+        while net != parents[net]:
+            parents[net] = parents[parents[net]]
+            net = parents[net]
+        return net
 
-        def flat(local):
-            local = p["alias"](local)
-            return port_map.get(local, (prefix + "/" if prefix else "") + local)
+    def connect(left, right):
+        parents[root(left)] = root(right)
 
-        for cell, iname, conns in p["insts"]:
-            ipath = (prefix + "/" if prefix else "") + iname
+    terminals = []
+
+    def walk(modname, prefix):
+        module = parsed[modname]
+        for lhs, rhs in module["assignments"]:
+            connect(prefix + lhs, prefix + rhs)
+        for cell, iname, conns in module["insts"]:
+            ipath = prefix + iname
             if cell in parsed:
-                pm = {}
+                child_prefix = ipath + "/"
                 for pin, nets in conns:
-                    rng = parsed[cell]["ports"].get(pin)
-                    if rng:
-                        hi, lo = map(int, re.match(r"\[(\d+):(\d+)\]",
-                                                  rng.strip()).groups())
-                        names = [f"{pin}[{i}]" for i in range(hi, lo - 1 if hi >= lo else lo + 1,
-                                                               -1 if hi >= lo else 1)]
-                    else:
-                        names = [pin]
-                    for pn, ln in zip(names, nets, strict=True):
-                        pm[pn] = flat(ln)
-                walk(cell, ipath, pm)
+                    bits = expand_one(pin, parsed[cell]["widths"])
+                    for bit, net in zip(bits, nets, strict=True):
+                        connect(child_prefix + bit, prefix + net)
+                walk(cell, child_prefix)
             else:
+                region = region_of(ipath)
                 for pin, nets in conns:
                     is_out = pin in OUT_PINS or (cell.startswith("sky130_sram")
                                                  and pin in MACRO_OUT_PINS)
-                    for ln in nets:
-                        table[flat(ln)].append((ipath, is_out))
+                    terminals.extend((prefix + net, region, is_out) for net in nets)
+
     if "soc_top" in parsed:
-        walk("soc_top", "", {})
-    out = {}
-    for net, terms in table.items():
-        drv = {region_of(i) for i, o in terms if o}
-        lds = {region_of(i) for i, o in terms if not o}
-        out[net] = ("+".join(sorted(drv)) or "-", "+".join(sorted(lds)) or "-")
-    return out
+        walk("soc_top", "")
+    # A later connection can join two earlier nets. Collect the leaf regions
+    # after the full walk, then make them available under every connected name.
+    regions_by_net = collections.defaultdict(lambda: (set(), set()))
+    for net, region, is_out in terminals:
+        drivers, loads = regions_by_net[root(net)]
+        (drivers if is_out else loads).add(region)
+    pairs = {net: ("+".join(sorted(drivers)) or "-", "+".join(sorted(loads)) or "-")
+             for net, (drivers, loads) in regions_by_net.items()}
+    return {name: pairs[canonical] for name in parents if (canonical := root(name)) in pairs}
 
 
 def base(net):

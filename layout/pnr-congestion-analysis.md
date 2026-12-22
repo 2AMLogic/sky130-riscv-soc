@@ -163,7 +163,7 @@ Those are for the operator; the ruling closed the arrangement search and allowed
 Operator ruling r47-o09 authorizes analysis of saved inputs only. Nothing was placed or routed for this section. Inputs:
 record `20261221T110812Z-cab9dbf` (`global_route_congestion.rpt` sha256 `6de335e2…`, `pnr_request.json` sha256
 `e2c4d740…`, equal to `flow/soc/pnr_request.json`; netlist `527458fb…`), the macro LEF (sha256 `e35072ac…` in
-`reuse.lock.json`), klt 0.10.8, OpenROAD `26Q3-1510-g6cb3f2b704`. Every table below is printed by
+`reuse.lock.json`), klt 0.10.8, OpenROAD `26Q3-1510-g6cb3f2b704`. To reproduce the edge, pin and net summaries, run
 
     python3 -I scripts/pnr_gap_overflow.py \
       verification/records/soc-pnr/20261221T110812Z-cab9dbf/pnr_request.json \
@@ -175,8 +175,10 @@ record `20261221T110812Z-cab9dbf` (`global_route_congestion.rpt` sha256 `6de335e
 
 - **Gap.** Between instruction SRAM bank 1 (y 510.6–927.14 µm, MY) and bank 2 (y 1007.4–1423.94 µm, R180): y 927.14–1007.40,
   80.26 µm, 11.6 GCells of 6.9 µm; the column spans x 20.7–703.8. The placement blockage (`pnr_soc_top_floorplan.tcl`)
-  ends 6.9 µm outside each macro, so the strip y 934.04–1000.50 (66.46 µm, 24 rows) is placeable and runs the full core
-  width: `ODB-0303` cut the rows with the eight macro blockages only. Its column portion is 683.1 × 65.28 = 44.6k µm².
+  ends 6.9 µm outside each macro. The strip y 934.04–1000.50 is 66.46 µm high and runs across the core.
+  In `floorplan.log`, the 709 rows between y 10.88 and 1939.36 give a 2.72 µm pitch. Only 23 whole rows fit
+  in the strip, spanning y 935.68–998.24. Within the macro column their area before horizontal site rounding
+  is 683.1 × 62.56 = 42 735 µm².
 - **Pins facing it.** 70: 64 `dout1` bits (both banks' port-1 read data), 4 `addr1[0:1]`, 2 `clk1`, all on met4, at
   x 49.5–560.1 µm (`dout1` at x 173.2–560.1); `channel_capacity.txt` gives the same 70 for this gap. The first and third
   gaps face 144 port-0 data, byte-mask and address pins each (`din0`, `dout0`, `addr0[0:1]`, `addr1[7:8]`, `wmask0`) and
@@ -198,8 +200,8 @@ record `20261221T110812Z-cab9dbf` (`global_route_congestion.rpt` sha256 `6de335e
 
 ### 7.2 The limiting positive-capacity edges
 
-Worst positive-capacity edges of the gap region; the first nine are also the first nine entries of
-`overflow_regions.json`:
+The table gives the ten worst horizontal edges, ordered by overflow and then by lower-left y and x.
+The first nine are also the first nine entries of `overflow_regions.json`.
 
 | col | row | x (µm) | y (µm) | capacity | usage | overflow |
 |---|---|---|---|---|---|---|
@@ -214,18 +216,20 @@ Worst positive-capacity edges of the gap region; the first nine are also the fir
 | 97 | 145 | 669.3 | 1000.5 | 26 | 29 | 3 (bank 2's keep-out band) |
 | 99 | 134 | 683.1 | 924.6 | 19 | 21 | 2 (bank 1's keep-out band) |
 
-- **Where.** All 38 horizontal edges lie at x 614.1–703.8 (cols 89–101), the east quarter of the column. By column
-  (gap proper): cols 89–95 eight edges / eight units, col 97 five / 15, col 99 five / 16, col 100 seven / 8,
-  col 101 four / 5. No edge west of x 614.1 and none east of x 703.8 is violated. By row, rows 135–145 carry 1–10 units
-  each (row 138, y 952.2: 10); no single row is the bottleneck.
-- **Capacity.** 22–29 tracks per horizontal edge against about 32 from the logged `GRT-0088` pitches (met1 20.3 +
-  met3 10.1 + met5 2.0 per 6.9 µm). The record does not say which layers carry the 3–10 missing tracks, nor which layer
-  carries the overflow: the directional report prints `Layer -`, and the design-wide table (met1 26 / met2 23 / met3 57 /
-  met4 27 / met5 33, per-layer maxima H 4 / – / 4 / – / 2) is consistent with the worst gap edges being met1, met3 or a mix.
-- **Vertical.** The seven positive vertical edges sit on bank 1's top boundary. Five (capacity 1) carry a
-  `bank_dout1[1][*]` pin net with one wrapper resizer net; col 66 (capacity 1) carries `gpio_rdata[2]` with `net2791`;
-  col 101 (capacity 3) carries `instr_rdata[23]`, `clknet_leaf_10_clk_i_regs`, `net2821` and `u_fabric/_01_`. Five of
-  the seven are pin access competing with one crossing net.
+- **Where.** All 38 horizontal violations lie within x 614.1–703.8 (cols 89–101) in this gap. Of the
+  31 gap-proper edges, cols 89–95 account for 8 edges / 8 units, col 97 for 5 / 15, col 98 for 2 / 2,
+  col 99 for 5 / 16, col 100 for 7 / 8 and col 101 for 4 / 5. Including the keep-out bands, rows 134–145
+  each carry 1–10 horizontal units. Row 138 (y 952.2) has the most, with 10 of the 64 units.
+- **Capacity.** Across all 38 horizontal edges capacity is 19–29 and usage is 20–32. Within the gap proper
+  the ranges are 22–29 and 23–32, respectively. The nominal horizontal pitches in `global_route.log`
+  (`GRT-0088`) give about 32 tracks per 6.9 µm across met1, met3 and met5. The report prints `Layer -`.
+  Its design-wide layer totals in the log (met1 26, met2 23, met3 57, met4 27, met5 33) cannot assign
+  the gap overflow to individual layers.
+- **Vertical.** All seven positive-capacity violations are on row 134 (y 924.6) at bank 1's top boundary.
+  Each has overflow 1. At cols 64, 68, 70 and 74, one bank output and one wrapper resizer net use an edge
+  of capacity 1. At col 48 the two users of its single track are bank outputs `bank_dout1[1][16]` and
+  `[18]`. At col 66 they are `gpio_rdata[2]` and `net2791`. Col 101 has capacity 3 and four users,
+  `instr_rdata[23]`, `clknet_leaf_10_clk_i_regs`, `net2821` and `u_fabric/_01_`.
 
 ### 7.3 What carries the demand
 
@@ -238,64 +242,76 @@ The 45 positive-capacity edges name 384 distinct nets in 1 063 net-edge incidenc
 | CTS (`clknet_*`) | 10 | 34 | |
 | hold repair (`delaynet_*`) | 3 | 7 | |
 
-Synthesized nets by driver region → load region (`netlist/soc_top_synth.v`, output pin = driver): 63 instruction SRAM
-wrapper → crossbar; 51 core → core; 24 ROM → ROM; 13 fabric → fabric; 9 core → core + crossbar; 8 crossbar → crossbar;
-6 instruction SRAM macro → wrapper; 5 crossbar → ROM; 4 crossbar → core; 4 ROM → crossbar; 6 other.
+The synthesized netlist identifies the driver and load regions for all 193 synthesized nets on these edges.
+Each net counts once, with all regions containing a load listed together.
 
-- The 63 wrapper → crossbar nets are every bit of both read-data buses, 31 `isd_rdata` and 32 `isi_rdata` (202
-  incidences). The rest: 33 prefetch-buffer internals, 17 `fetch_addr_n`, 24 ROM internals, 8 crossbar internals,
-  8 `instr_addr`, 8 `gpio_rdata`, 6 `bank_dout1[1][*]`, 4 `rom_addr`, 4 `rom_rdata`, 3 `instr_rdata`, 15 singletons.
-- Over the listed edges, 80 nets run from col 93 or further west to col 100–101, 124 from col 97–99 to col 100 or 101,
-  35 span 93–99, 79 sit on one column. The lists cover violated edges only, so spans are lower bounds.
-- The three overflow-4 edges each carry 10–16 resizer nets, 14–17 synthesized nets (4–13 read-data bits) and 1–2 CTS nets.
+| Driver region | Load regions | Nets |
+|---|---|---:|
+| instruction SRAM wrapper | crossbar | 63 |
+| core | core | 52 |
+| ROM | ROM | 24 |
+| fabric other | fabric other | 13 |
+| crossbar | crossbar | 8 |
+| core | core, crossbar, instruction SRAM macro | 6 |
+| instruction SRAM macro | instruction SRAM wrapper | 6 |
+| crossbar | ROM | 5 |
+| crossbar | core | 4 |
+| ROM | crossbar | 4 |
+| core | core, crossbar | 2 |
+| top | core, crossbar, fabric other, top | 1 |
+| crossbar | core, crossbar | 1 |
+| fabric other | core | 1 |
+| instruction SRAM wrapper | instruction SRAM wrapper | 1 |
+| core | core, crossbar, instruction SRAM wrapper | 1 |
+| fabric other | instruction SRAM wrapper | 1 |
 
-### 7.4 Established, and not established
+- The report names 63 of the 64 bits on the two 32-bit wrapper-to-crossbar read-data buses, in 202
+  net-edge incidences. All 32 bits of `isi_rdata` appear. Only `isd_rdata[12]` is absent. The other
+  130 synthesized nets include 33 prefetch-buffer internals, 17 `fetch_addr_n` bits, 24 ROM internals,
+  8 crossbar internals, 8 `instr_addr`, 8 `gpio_rdata`, 6 `bank_dout1[1][*]`, 4 `rom_addr`,
+  4 `rom_rdata`, 3 `instr_rdata` and 15 other nets.
+- Counting the first and last **reported** horizontal column per net, 80 nets have a first column ≤ 93
+  and a last column of 100 or 101. For 111 nets the first is 97–99 and the last is 100 or 101.
+  Another 35 have first/last columns 93/99, and 79 appear in a single column.
+- The overflow-4 edges at (97, 136), (97, 138) and (99, 142) list 14, 7 and 4 read-data bits,
+  respectively. Each also lists 10–16 resizer nets and 1–2 CTS nets.
 
-Established from the record:
+### 7.4 What the saved record establishes
 
-1. The demand is not pin access. Every facing pin is at x ≤ 560.1; every violated horizontal edge is at x ≥ 614.1;
-   only six `bank_dout1[1][*]` nets reach the listed edges, one edge each.
-2. It is east-west traffic across the east quarter of the gap: a plateau of 23–32 nets per violated horizontal edge
-   over x 614–704, which falls to capacity or below east of x 703.8. Traffic that only passed through toward the corridor
-   would keep rising to x 703.8; instead nets end or turn within cols 97–101.
-3. What runs there is the instruction side: both read-data buses, the fetch address path, ROM, crossbar and IF-stage
-   internals, and 178 resizer nets, 127 of them on the wrapper's own nets. The resizer created those after global
-   placement (`repair_design`, `repair_timing` in the place stage).
-4. The gap is the column's and the die's vertical centre (975 µm) and the only gap level with the corridor's middle.
-   The other two gaps have twice the facing pins and no overflow.
-5. The strip is placeable, and the request's `placement_density` 0.45 is 2.8× the design's average fill: synthesized
-   cells are 222 026 µm² (IFP-0103 less the eight macros) over 1 107 380 placeable sites of 1.2512 µm² (ODB-0303),
-   16.0 %, or 17.7 % with the 18 659 tapcells. The instruction-side clusters (IF stage 16 470, wrapper 1 826, ROM 1 690,
-   crossbar 1 948 µm²: 21.9k µm²) could fill the strip's 44.6k µm² column portion to 49 % at most, so the netlist
-   does not rule the target binding there, nor slack.
+The largest contribution is horizontal traffic at the east of the gap. All 64 horizontal units lie east
+of the facing macro pins (rightmost pin x 560.1, westernmost violated horizontal edge x 614.1).
+Read-data, fetch, ROM, crossbar and resizer nets share the reported resources. The six bank-output
+nets on positive-capacity edges appear on five vertical edges at the bank boundary. The other two gaps
+have 144 facing pins each and zero overflow.
 
-Not established:
+The congestion report lists only violated edges. On row 144, for example, the edges at cols 97 and 99
+share 21 named nets, while col 98 has no reported horizontal violation. The first and last listed
+columns therefore give a lower bound on each net's horizontal extent. Its endpoints, turns and route
+through edges operating within capacity are unknown. Hierarchy identifies driver and load functions,
+but their physical locations and the parent signals of the 178 resizer nets are absent from the record.
 
-1. The bin fill of the strip at the baseline placement. The record keeps no placement DEF or density report
-   (`realized_placement.txt` quotes the eight macro lines of `soc_top.place.def`; nothing else). Whether 0.45 binds in
-   the strip, and so whether any lower target would move cells out of it, is unknown.
-2. The layer of the gap's overflow (7.2).
-3. Which synthesized nets the 178 resizer nets buffer.
-4. Where cells sit. Region attribution in 7.3 is by net scope, not by position.
+The request specifies `placement_density` 0.45. The floorplan log gives 222 019 µm² of synthesized cells
+(`IFP-0103` less the eight macros) over 1 107 380 placeable sites of 1.2512 µm² (`ODB-0303`).
+This gives a design-wide fill of 16.0%, or 17.7% including the 18 659 tapcells. For scale, the IF stage,
+instruction SRAM wrapper, ROM and crossbar contain 16 470, 1 826, 1 690 and 1 948 µm² of synthesized
+standard cells respectively (netlist instances priced from the pinned HD Liberty), about 21.9k µm² in total. If all those cells occupied
+the column's 42.7k µm² of whole rows, they alone would occupy about 51% of that area. Their actual
+distribution among bins is unknown.
 
 ### 7.5 Recommendation: defer the `placement_density` setting
 
-A `placement_density` target acts only on bins whose fill exceeds it. Set above the strip's fill, a new value changes
-nothing in the gap and the run is spent without testing the hypothesis; set below the fill the placer needs in the
-corridor, it spreads the core instead. The record gives neither fill. The two anchors it gives are the baseline, 0.45,
-and the design average, 0.16–0.18; a justified value has to lie between them and below the strip's measured fill, and
-no such measurement exists. So no value is proposed.
+Defer a new density target until the baseline placement shows how full the strip is compared with the
+central corridor. The design-wide average cannot establish whether the instruction-side cells cluster
+in the strip. The 64 horizontal units identify the largest observed contribution in this gap. The saved
+route cannot predict which cells a different placement target would move, or how horizontal, vertical
+and blocked-edge overflow would change.
 
-A density change could also only reach the 64 horizontal units. The 7 vertical units and 4 zero-capacity markers on
-bank 1's boundary are pin access, and the 85 units on zero-capacity tiles inside footprints stay for klt's CUGR detour
-either way.
+**Measurement needed.** Use the baseline place-stage DEF (`build/pnr/soc_top.place.def`) to measure
+occupied cell area relative to available placement area per bin in the strip (x 20.7–703.8,
+y 934.04–1000.50) and in the corridor. Count the instances by module in the same bins. The saved
+`realized_placement.txt` contains only the eight macro placements. Recovering the baseline standard-cell
+coordinates through a new place-stage run requires an operator ruling.
 
-**Evidence gap.** Per-bin fill, and the instance count by module, of the strip x 20.7–703.8, y 934.04–1000.5 at the
-baseline placement, beside the corridor's fill. The place-stage DEF that klt writes (`build/pnr/soc_top.place.def`)
-carries it and was not committed. Producing it needs a place-stage run of the unchanged request, which is a P&R
-invocation and needs a ruling. Once measured: a strip fill clearly above the corridor's justifies a target between the
-two; a strip fill within a few points of the corridor's means no target acts on the strip selectively, and density is
-not the lever. Keeping cells out of the strip with a placement blockage would be a different request change, outside
-this ruling.
-
-This section changes no request, flow or arrangement. Routed outputs and item 2 remain open.
+Higher fill in the strip than in the corridor would support testing a lower target. A similar fill
+would give little evidence for selective relief there. Only a subsequent authorized run could measure
+the change in overflow against this 166-unit baseline. Routed outputs and item 2 remain open.

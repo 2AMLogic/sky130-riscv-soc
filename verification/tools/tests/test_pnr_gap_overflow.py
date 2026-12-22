@@ -36,7 +36,7 @@ REPORT = (
     "  comment: capacity:1 usage:4 congestion:3\n"
     "  bbox = (683.1, 1007.4) - (690.0, 1014.3) on Layer -\n"
 )
-NETLIST = """module soc_top(clk_i);
+NETLIST = r"""module soc_top(clk_i);
   input clk_i;
   wire clk_i;
   u_fabric u_fabric (
@@ -47,14 +47,34 @@ module u_fabric(clk_i);
   input clk_i;
   wire clk_i;
   wire [0:0] isd_rdata;
-  sky130_fd_sc_hd__buf_1 \\g_isram_1rw1r.u_isram/_049_ (
-    .A(clk_i),
-    .X(isd_rdata[0])
+  wire readback;
+  wire x;
+  wire y;
+  sram_wrapper \g_isram_1rw1r.u_isram (
+    .clk_i(clk_i),
+    .data_o(isd_rdata),
+    .copy_o(readback)
   );
-  sky130_fd_sc_hd__inv_1 \\u_xbar/_240_ (
+  sky130_fd_sc_hd__inv_1 \u_rom/_01_ (
+    .A(readback),
+    .Y(y)
+  );
+  sky130_fd_sc_hd__inv_1 \u_xbar/_240_ (
     .A(isd_rdata[0]),
     .Y(x)
   );
+endmodule
+module sram_wrapper(clk_i, data_o, copy_o);
+  input clk_i;
+  output [0:0] data_o;
+  output copy_o;
+  wire q;
+  sky130_fd_sc_hd__buf_1 _049_ (
+    .A(clk_i),
+    .X(q)
+  );
+  assign data_o[0] = q;
+  assign copy_o = q;
 endmodule
 """
 
@@ -90,13 +110,16 @@ class GapOverflow(unittest.TestCase):
         # Both banks present their LEF north side (dout1[0]) to the gap; din0[0] faces away.
         self.assertIn("pins facing the gap: 2 ({'dout1[*]': 2}) at x 560.2 .. 560.2 um", out)
 
-    def test_net_kinds_and_regions(self):
+    def test_net_kinds(self):
         out = self.run_report(True)
         self.assertIn("synthesized     1 nets,    1 incidences", out)
         self.assertIn("resizer         1 nets,    1 incidences", out)
         self.assertIn("CTS             1 nets,    1 incidences", out)
         self.assertIn("    1 u_fabric/g_isram_1rw1r.u_isram", out)
-        self.assertIn("    1 instruction SRAM wrapper -> crossbar", out)
+
+    def test_aliased_child_outputs_retain_driver_and_both_loads(self):
+        out = self.run_report(True)
+        self.assertIn("    1 instruction SRAM wrapper -> ROM+crossbar", out)
         self.assertIn("    (0 not found in the netlist)", out)
 
 

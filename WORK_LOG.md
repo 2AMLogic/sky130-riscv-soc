@@ -9,6 +9,14 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-22
+
+- **PR #318**: fix: bound gap-overflow GCell pitch by the bbox, handle empty reports
+- **PR #315**: docs: analyze the instruction-bank gap overflow from saved data
+- **PR #316**: chore(loom): resync installed Loom to v0.20.165
+- **PR #314**: chore(loom): resync installed Loom to v0.20.164
+- **Issue #317** (closed): Report correct GCell coordinates for sparse congestion input and handle zero violations
+
 ### 2026-12-21
 
 - **PR #312**: chore: pin klt 0.10.8 and record the soc_top routing retry

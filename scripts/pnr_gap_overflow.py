@@ -56,11 +56,17 @@ def lef_pins(path):
 
 
 def parse_report(path):
-    pat = (r"violation type: (\w+) congestion\s+srcs: (.*?)\n"
+    pat = (r"\s*(\w+) congestion\s+srcs: (.*?)\n"
            r"\s+comment: capacity:(\d+) usage:(\d+) "
            r"congestion:(\d+)\s+bbox = \(([\d.]+), ([\d.]+)\) - \(([\d.]+), ([\d.]+)\)")
     rows = []
-    for m in re.finditer(pat, open(path).read(), re.S):
+    with open(path) as report:
+        records = re.split(r"^[ \t]*violation type:", report.read(), flags=re.MULTILINE)
+    # The first part is the preamble. Each declaration must supply its own bbox.
+    for number, record in enumerate(records[1:], start=1):
+        m = re.match(pat, record, re.DOTALL)
+        if m is None:
+            sys.exit(f"{path}: invalid violation record {number} (expected srcs, congestion details and bbox)")
         d, srcs, cap, use, cong, x1, y1, x2, y2 = m.groups()
         rows.append({
             "dir": "horizontal" if d.startswith("H") else "vertical",
@@ -245,7 +251,9 @@ def main(req_path, lef, rpt, netlist=None, gap_above=1):
     w, h, pins = lef_pins(lef)
     rows = parse_report(rpt)
     g = gcell_size(rows)
-    gcell = f"{g:g} um" if g else "not inferred (no violations)"
+    if rows and g is None:
+        sys.exit(f"{rpt}: cannot infer GCell pitch from the violation bounds")
+    gcell = f"{g:g} um" if rows else "not inferred (no violations)"
     col_x = min(m["x_um"] for m in req["macros"])
     column = sorted((m for m in req["macros"] if m["x_um"] == col_x),
                     key=lambda m: m["y_um"])

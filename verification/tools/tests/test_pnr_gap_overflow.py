@@ -88,7 +88,7 @@ endmodule
 
 
 class GapOverflow(unittest.TestCase):
-    def run_report(self, netlist, report=REPORT):
+    def invoke_report(self, netlist, report):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             request, lef, rpt = (root / n for n in ("request.json", "macro.lef", "cong.rpt"))
@@ -99,7 +99,10 @@ class GapOverflow(unittest.TestCase):
             if netlist:
                 (root / "soc_top.v").write_text(NETLIST)
                 cmd.append(root / "soc_top.v")
-            run = subprocess.run([str(c) for c in cmd], check=False, capture_output=True, text=True)
+            return subprocess.run([str(c) for c in cmd], check=False, capture_output=True, text=True)
+
+    def run_report(self, netlist, report=REPORT):
+        run = self.invoke_report(netlist, report)
         self.assertEqual(run.returncode, 0, run.stderr)
         return run.stdout
 
@@ -112,6 +115,23 @@ class GapOverflow(unittest.TestCase):
         out = self.run_report(False, "")
         self.assertIn("violations with centre in the gap or its keep-out bands: 0 edges, 0 overflow units", out)
         self.assertIn("positive-capacity edges: 0 edges, 0 units; zero-capacity markers: 0 edges, 0 units", out)
+
+    def test_declared_violation_requires_a_complete_record(self):
+        truncated = SPARSE_REPORT.partition("  bbox")[0]
+        for report, record_number in ((truncated, 1), (truncated + SPARSE_REPORT, 1),
+                                      (SPARSE_REPORT + truncated, 2)):
+            with self.subTest(record_number=record_number, report=report):
+                run = self.invoke_report(False, report)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(f"invalid violation record {record_number}", run.stderr)
+                self.assertEqual(run.stdout, "")
+
+    def test_violation_with_no_measurable_pitch_is_reported(self):
+        report = SPARSE_REPORT.replace("(683.1, 993.6) - (690.0, 1000.5)", "(0, 0) - (0, 0)")
+        run = self.invoke_report(False, report)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("cannot infer GCell pitch", run.stderr)
+        self.assertEqual(run.stdout, "")
 
     def test_saved_report_keeps_the_recorded_totals(self):
         out = self.run_report(False, RECORD_REPORT.read_text())

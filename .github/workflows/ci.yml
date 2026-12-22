@@ -35,6 +35,7 @@ jobs:
           python3 -I verification/tools/lint_records.py
           python3 -I verification/tools/tests/test_lint_records.py
           python3 -I verification/tools/tests/test_pnr_congestion_by_region.py
+          python3 -I verification/tools/tests/test_pnr_gap_overflow.py
           verification/tools/tests/test_fetch_cve2.sh
           verification/tools/tests/test_lint_rtl.sh
           verification/tools/tests/test_setup_env_check.sh

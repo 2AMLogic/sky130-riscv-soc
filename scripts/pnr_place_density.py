@@ -58,6 +58,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pnr_common import REGIONS
+
 AV, A_SYN, A_INS, A_TAP, N_SYN, N_INS, N_TAP = range(7)
 KINDS = ("synthesized", "inserted", "tapcell")
 AREA_OF = {"synthesized": A_SYN, "inserted": A_INS, "tapcell": A_TAP}
@@ -65,15 +68,6 @@ COUNT_OF = {"synthesized": N_SYN, "inserted": N_INS, "tapcell": N_TAP}
 BIN_FIELDS = ("available", "synthesized", "inserted", "tapcell",
               "n_synthesized", "n_inserted", "n_tapcell")
 AREAS = ("available_um2", "synthesized_um2", "inserted_um2", "tapcell_um2")
-REGIONS = collections.OrderedDict([
-    ("u_fabric/g_isram_1rw1r.u_isram/g_bank", "instruction SRAM macro"),
-    ("u_fabric/g_isram_1rw1r.u_isram", "instruction SRAM wrapper"),
-    ("u_fabric/u_dsram", "data SRAM"),
-    ("u_fabric/u_rom", "ROM"),
-    ("u_core/u_cve2_core", "core"),
-    ("u_fabric/u_xbar", "crossbar"),
-    ("u_fabric/", "fabric other"),
-])
 STRIP = (20.7, 934.04, 703.8, 1000.50)
 CORRIDOR = (703.8, 10.0, 1255.8, 1940.0)
 BASIS = (("synthesized_inserted", "synth+ins"), ("with_tapcells", "+tap"))

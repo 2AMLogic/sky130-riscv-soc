@@ -2,12 +2,13 @@
 
 State: **not routed.** Six runs at the 3.8 mm² die
 ([record 0004](../spec/decision-records/0004-sram-macro-organization.md), unchanged) fail global route
-(`GRT-0116`). No routed GDS, no timing, no Fmax figure exists. Evidence is under
+(`GRT-0116`). The seventh, the one run at `placement_density` 0.35 of § 9, passes global route with zero
+overflow and did not finish detailed routing. No routed GDS, no timing, no Fmax figure exists. Evidence is under
 `verification/records/soc-pnr/20261111T19280{0..3}Z-11a90b0/` (a0 baseline, a1, a3, a4),
 `verification/records/soc-pnr/20261219T184429Z-0a34c5b/` (a5) and
 `verification/records/soc-pnr/20261221T110812Z-cab9dbf/` (a5 again, on klt 0.10.8).
 Tools: klt git `34a20645`, OpenROAD `26Q3-1510-g6cb3f2b704` for a0 to a4; klt 0.9.2 for a5; klt 0.10.8, same
-OpenROAD, for the retry of a5 (§ 6). a0 is a re-run of the earlier
+OpenROAD, for the retry of a5 (§ 6) and for the run at 0.35 (§ 9). a0 is a re-run of the earlier
 arrangement, not one of the four new arrangements (a1, a3, a4 are three of them; a fourth was not run, see § 3).
 a5 is the one attempt of the operator ruling of 2026-12-19: origins on the router's GCell grid and a one-GCell keep-out
 ([record 0010](../spec/decision-records/0010-sram-macro-arrangement.md)). Its total overflow is 166 against a0's 1490,
@@ -15,6 +16,8 @@ on a later klt build and a resynthesised netlist (§ 5). Section 7 analyses the 
 the gap between instruction banks 1 and 2, from the saved record only (operator ruling r47-o09, 2026-12-22).
 Section 8 measures the fill of that gap's placeable strip and of the corridor beside it, from one place-stage run of
 the unchanged request (operator ruling r49-q60, 2026-12-24; record `verification/records/soc-pnr/20261224T020712Z-f2521e7/`).
+Section 9 is the one full run at `placement_density` 0.35 (operator ruling r49-w04, 2026-12-24; record
+`verification/records/soc-pnr/20261224T092656Z-5d62f67/`).
 
 ## 1. Channel capacity against facing pins (done first)
 
@@ -49,9 +52,10 @@ capacity in the reported direction.
 | a4 (+5.44 µm) | 5119 | 4982 (97 %) | 4709 of 4738 |
 | a5 GCell-aligned + keep-out | 166 | 91 (55 %) | 81 of 84 |
 | a5 on klt 0.10.8 (retry, § 6) | 166 | 91 (55 %) | 81 of 84 |
+| a5 at `placement_density` 0.35 (§ 9) | 0 | 0 | 0 of 0 |
 
-The last two rows are the same report: the klt 0.10.8 retry reproduces a5's `global_route -congestion_report_file`
-byte for byte (§ 6).
+The two a5 rows are the same report: the klt 0.10.8 retry reproduces a5's `global_route -congestion_report_file`
+byte for byte (§ 6). The last row wrote no report, having no violation to list.
 
 For a0 to a4, 92–97 % of the overflow lies inside macro footprints. Nearly all interior violations have
 zero capacity in the reported direction. The gaps between macros carry the rest of the overflow. A 5.44 µm
@@ -70,7 +74,8 @@ Channel width is not the limiting factor at this die size. This is the evidence 
   does not route, on klt 0.9.2 or on klt 0.10.8 (§ 6).
 - Whether a global router that refuses capacity-0 GCells can route this arrangement. klt 0.10.8 keeps
   FastRoute's routes unchanged and retries with CUGR; on this layout CUGR did not converge either (§ 6). One
-  retry on one arrangement does not say whether any router can.
+  retry on one arrangement does not say whether any router can. At `placement_density` 0.35 FastRoute itself
+  converges without crossing a blocked edge (§ 9), on another placement of the same arrangement.
 - A fourth arrangement was not run in the 2026-11-11 pass: after a4 the data show arrangement changes move the total by an
   alignment effect, not a capacity trend, so another guess would not follow from the analysis.
   The operator bound is "at most four".
@@ -408,3 +413,75 @@ on the 166 units is not in this measurement:
   baseline.
 
 A value, or no experiment, is the operator's decision under r49-q60. Routed outputs and item 2 remain open.
+
+## 9. One full run at `placement_density` 0.35 (2026-12-24)
+
+Operator ruling r49-w04 authorizes one full P&R run with `placement_density` 0.45 → 0.35 and nothing else changed.
+Record `verification/records/soc-pnr/20261224T092656Z-5d62f67/`: the committed request with that one line changed
+(sha256 `dd86b8d2…` against `e2c4d740…`), through `scripts/pnr-soc.sh`, on klt 0.10.8 with the netlist, macro
+views, die, arrangement of record 0010 and OpenROAD build of § 6. 0.35 is a chosen test value below the 41 % local
+fill of § 8.3, not a measured optimum. The floorplan stage script and log, the route stage script and the realized
+placement are the baseline's; the place stage script differs in one word.
+
+### 9.1 Global route passes
+
+| | baseline, 0.45 (§ 6) | this run, 0.35 |
+|---|---|---|
+| Primary global route | `GRT-0116`, **166** | converged, **0** |
+| Overflow met1 / met2 / met3 / met4 / met5 | 26 / 23 / 57 / 27 / 33 | 0 / 0 / 0 / 0 / 0 |
+| Max H / max V overflow | 10 / 2 | 0 / 0 |
+| Extra iterations run | 50 of 50 | 11 of 50 |
+| Blocked-GCell marker, CUGR detour | printed, rejected | none, not launched |
+| Blocked edges / units / nets (klt diagnostic) | 85 / 89 / 14 | 0 / 0 / 0 |
+| Usage, all layers | 16.43 % | 17.07 % |
+| Wirelength, vias | 2 147 079 µm, 194 525 | 2 203 584 µm, 181 820 |
+
+- **The gap between instruction banks 1 and 2.** The baseline has 75 units there (§ 7.1: 71 on positive-capacity
+  edges, 64 horizontal and 7 vertical; 4 on zero-capacity markers), all 38 horizontal violations within x 614.1–703.8.
+  This run has no violated edge on the die, so none in the gap. OpenROAD wrote no congestion report.
+- **Inside the footprints.** The baseline has 91 units inside the instruction SRAM banks, 85 on zero-capacity tiles
+  (§ 5, § 6). This run has none. Routing resources are unchanged within nine tracks on met1 (1 477 510 → 1 477 519),
+  and § 4 showed that a placement blockage moves no routing resource. The nets that crossed the macro interiors at
+  0.45 do not do so at 0.35: the interior overflow followed the router's choice of paths, which the placement
+  changed, and was not fixed by the macro interiors alone.
+- **Both launches.** The run was launched twice with the same request after a session timeout ended the first
+  launch's `klt` process during detailed routing. The two global routes are the same route (11 iterations, 181 820
+  vias, 2 203 584 µm, 21 811 nets, zero overflow), and the two place and CTS DEF files are byte-identical.
+
+### 9.2 What moved
+
+Fill of synthesized + inserted cells against available placement area, measured with `scripts/pnr_place_density.py`
+on this run's place DEF with the definitions of § 8.1; the 0.45 column is record `20261224T020712Z-f2521e7`.
+
+| Region | Fill at 0.45 | Fill at 0.35 | Cells s / i at 0.45 | Cells s / i at 0.35 |
+|---|---|---|---|---|
+| strip, cols 89–101 (x 614.1–703.8) | 41.5 % | 31.0 % | 206 / 9 | 132 / 8 |
+| corridor over the strip's y range | 40.9 % | 32.8 % | 1 308 / 38 | 1 101 / 36 |
+| strip, cols 64–88 (x 441.6–614.1) | 38.7 % | 26.5 % | 273 / 25 | 172 / 15 |
+| strip | 19.9 % | 15.4 % | 557 / 62 | 380 / 55 |
+| corridor | 19.8 % | 19.9 % | 23 756 / 718 | 23 832 / 794 |
+| whole die | 17.3 % | 17.3 % | 26 041 / 1 468 | 26 041 / 1 529 |
+
+The two regions § 8.3 put at about 41 % lost 18 % of their cells; the west 421 µm of the strip kept its 7.6 % and
+the die its 17.3 %. The east end of the strip kept 107 of 111 prefetch-buffer cells but only 9 of 55 ROM cells and
+12 of 36 crossbar cells. The placer's own routability estimate did not predict the outcome: the place commit's
+`total_routing_overflow` is 847.16 against 742.96 at 0.45, while the global route went from 166 to 0. The spread
+cost wirelength: +7.7 % at the place stage and +2.6 % after global route.
+
+### 9.3 Detailed routing
+
+Detailed routing started in the same OpenROAD invocation and had not finished when the record was
+closed (2026-12-24T10:41:23Z). The initial detailed route reports 34 590 violations (25 420 of them shorts, 18 355 on met1) in 18:30; the optimization iterations then report 1st 22 219, then 2nd 19 489, at 16:29, 14:31 per iteration on this host. At the close its 3rd optimization iteration was in progress (10 618 violations at 80 %). No routed DEF, klt response or `power.pdn` exists for the run, and whether the detailed route converges on this placement is open.
+
+### 9.4 What this does and does not support
+
+**Supports.** The 166 is a property of the 0.45 placement, not of the arrangement alone: with the die, macros,
+keep-out, PDN, netlist and tools unchanged, one placement target takes the primary global route from 166 units and
+85 blocked edges to zero. The cells left the two regions § 8.3 named, which is the local effect § 8.4 asked a later
+run to test.
+
+**Does not support.** That `soc_top` is routed: detailed routing had not converged when the record was closed, and
+no klt response, routed DEF, GDS or SPEF exists. That 0.35 is the right value or the only one: one value was run.
+Which nets changed course, and why the inside-footprint overflow vanished, is not traced. Any timing statement:
+the stage logs' figures are estimates with estimated parasitics. Item 2 and the downstream issues remain open, and
+another value or a further attempt needs a new ruling.

@@ -1,0 +1,28 @@
+Realized macro placement, read from build/pnr/soc_top.place.def of the run
+(DEF UNITS DISTANCE MICRONS 1000; DIEAREA ( 0 0 ) ( 1950000 1950000 ), i.e. 1950 x 1950 um).
+DEF orientation letters: N = R0, S = R180, FN = MY, FS = MX.
+Every macro is + FIXED at the coordinate the request asked for (place_macro -exact).
+
+instance (u_fabric/)                                 realized (um)        DEF orient   requested (um)     orient
+g_isram_1rw1r.u_isram/g_bank[0].u_macro              (20.7, 20.7)         S   = R180   (20.7, 20.7)      R180
+g_isram_1rw1r.u_isram/g_bank[1].u_macro              (20.7, 510.6)        FN  = MY    (20.7, 510.6)     MY
+g_isram_1rw1r.u_isram/g_bank[2].u_macro              (20.7, 1007.4)       S   = R180   (20.7, 1007.4)    R180
+g_isram_1rw1r.u_isram/g_bank[3].u_macro              (20.7, 1504.2)       FN  = MY    (20.7, 1504.2)    MY
+u_dsram/g_bank[0].u_macro                            (1255.8, 20.7)       FS  = MX    (1255.8, 20.7)    MX
+u_dsram/g_bank[1].u_macro                            (1255.8, 510.6)      N   = R0    (1255.8, 510.6)   R0
+u_dsram/g_bank[2].u_macro                            (1255.8, 1007.4)     FS  = MX    (1255.8, 1007.4)  MX
+u_dsram/g_bank[3].u_macro                            (1255.8, 1504.2)     N   = R0    (1255.8, 1504.2)  R0
+
+DEF COMPONENTS lines (verbatim):
+
+    - u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 20700 20700 ) S ;
+    - u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 20700 510600 ) FN ;
+    - u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 20700 1007400 ) S ;
+    - u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 20700 1504200 ) FN ;
+    - u_fabric/u_dsram/g_bank\[0\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 1255800 20700 ) FS ;
+    - u_fabric/u_dsram/g_bank\[1\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 1255800 510600 ) N ;
+    - u_fabric/u_dsram/g_bank\[2\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 1255800 1007400 ) FS ;
+    - u_fabric/u_dsram/g_bank\[3\].u_macro sky130_sram_2kbyte_1rw1r_32x512_8 + FIXED ( 1255800 1504200 ) N ;
+
+Macro size 683.1 x 416.54 um (LEF), so the eight footprints span x 20.7-703.8 and 1255.8-1938.9 um;
+row y extents 20.7-437.24, 510.6-927.14, 1007.4-1423.94, 1504.2-1920.74 um.

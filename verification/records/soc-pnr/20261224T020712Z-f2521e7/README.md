@@ -59,9 +59,9 @@ The strip's available area is 42 735 µm²: the 23 whole rows between the two ke
 
 **Where the cells are** (`strip_bins.csv`, `corridor_bins.csv`, `strip_cells.csv`, `corridor_cells.csv`; per-column and per-band tables in `place_density.txt`):
 
-- **Strip, west to east.** Columns 3–63 (x 20.7–441.6) hold 7.6 %; columns 64–88 (x 441.6–614.1) 38.7 %; columns 89–101 (x 614.1–703.8) 41.5 %. 436 of the 860 bins west of x 614.1 hold no cell at all. By GCell row the strip is even: 14.3 % to 23.0 % in rows 135 to 143.
+- **Strip, west to east.** Columns 3–63 (x 20.7–441.6) hold 7.6 %; columns 64–88 (x 441.6–614.1) 38.7 %; columns 89–101 (x 614.1–703.8) 41.5 %. 436 of the 860 bins west of x 614.1 hold no cell at all. By GCell row the strip is even: 14.3 % to 23.0 % in rows 135 to 144.
 - **Corridor, west to east.** Columns 103–154 (x 710.7–1069.5) hold 22.6 %, columns 155–179 (x 1069.5–1242) 14.1 %.
-- **Corridor, south to north.** Bands of 10 GCells: 5.6 % for y 10–552, 37.7 % for y 552–1242, 26.0 % for y 1242–1587, 4.6 % for y 1587–1940.
+- **Corridor, south to north.** Bands of 10 GCells: 5.6 % for y 10–552, 37.7 % for y 552–1242, 26.0 % for y 1242–1518, 4.6 % for y 1518–1940.
 - **By module in the strip**: prefetch buffer 220 synthesized + 1 inserted, `u_fabric/u_gpio` 159, instruction SRAM wrapper 75 + 43, ROM 55, crossbar 40 + 1. The east end (x 614.1–703.8) holds 111 of the prefetch buffer's cells, all 55 ROM cells of the strip, 36 crossbar cells and one wrapper cell; the instruction SRAM wrapper's and the GPIO controller's cells sit west of x 614.1.
 - **By module in the corridor over the strip's y range**: register file 520 + 9, load-store unit 229 + 4, crossbar 170 + 2, ROM 91, decoder 82, ALU 57, fetch FIFO 51.
 - **ROM and crossbar overall.** Of the ROM's 146 synthesized cells, 55 are in the east end of the strip and 91 in the corridor opposite it. Of the crossbar's 275, 36 are in that east end, 170 opposite it, 4 elsewhere in the strip and 217 in the corridor in total.

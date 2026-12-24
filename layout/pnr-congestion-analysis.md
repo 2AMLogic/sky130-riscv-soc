@@ -368,15 +368,15 @@ Per bin (s+i) the two distributions are alike as well: median 8.9 % against 7.9 
 | corridor, x 1069.5–1242 | 332 663 | 4 749 / 96 | 14.1 % | | |
 | corridor, y 10–552 | 292 044 | | 5.6 % | | |
 | corridor, y 552–1242 | 372 221 | | 37.7 % | | |
-| corridor, y 1242–1587 | 149 407 | | 26.0 % | | |
-| corridor, y 1587–1940 | 226 926 | | 4.6 % | | |
+| corridor, y 1242–1518 | 149 407 | | 26.0 % | | |
+| corridor, y 1518–1940 | 226 926 | | 4.6 % | | |
 
-- **Strip.** Along y the strip is even (14.3 % to 23.0 % in each GCell row from 135 to 143); along x it is not.
+- **Strip.** Along y the strip is even (14.3 % to 23.0 % in each GCell row from 135 to 144); along x it is not.
   436 of the 860 bins west of x 614.1 hold no cell. The fill rises from 38.7 % at x 441.6–614.1 to 41.5 % in the
   89.7 µm where all 38 horizontal violations of the gap lie (§ 7.2: 54 units in the gap proper, 10 in the
   keep-out bands).
 - **Corridor.** Its average equals the strip's, but the band opposite the strip is at 40.9 %. By bands of 69 µm
-  the corridor runs from 5.6 % (y 10–552) through 37.7 % (y 552–1242) to 4.6 % (y 1587–1940); its west part
+  the corridor runs from 5.6 % (y 10–552) through 37.7 % (y 552–1242) to 4.6 % (y 1518–1940); its west part
   (x 710.7–1069.5) is at 22.6 % and its east part at 14.1 %.
 - **Which cells.** The east end of the strip holds 111 prefetch buffer cells, the 55 ROM cells that are in the
   strip, and 36 crossbar cells. The corridor opposite it holds the register file (520), the load-store unit (229),

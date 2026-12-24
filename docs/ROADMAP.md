@@ -23,7 +23,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 | Item | Verdict | Evidence or owning issue |
 |---|---|---|
 | 1 Design sources | met | `rtl/`, `netlist/soc_top_synth.v`, `evidence/item1.json` (PR #84) |
-| 2 Layout | unmet | #37: six global-route failures recorded, the last on klt 0.10.8; no routed GDS |
+| 2 Layout | unmet | #37: six global-route failures recorded, the last on klt 0.10.8; one run at `placement_density` 0.35 passes global route and has not finished detailed routing; no routed GDS |
 | 3 DRC clean | unmet | #38, waits on #37 |
 | 4 LVS clean | unmet | #39, waits on #37 |
 | 5 Corner verification | unmet | #40, split into #49 (riscv-arch-test) and #50 (`klt sta`) |
@@ -51,7 +51,10 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   held the design inputs fixed and reproduced the congestion report byte for byte on klt
   0.10.8. In both a5 runs, 91 of 166 units (55%) were inside footprints, including 85 on tiles
   with zero capacity in the reported direction (51% of the total). The retry named 14 nets
-  crossing 85 blocked GCell edges and rejected the CUGR detour.
+  crossing 85 blocked GCell edges and rejected the CUGR detour. One run with `placement_density` 0.35
+  instead of 0.45 and nothing else changed (operator ruling r49-w04,
+  `verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow
+  after 11 of 50 iterations; its detailed routing had not finished when its record was closed.
 - **Timing.** One pre-route, netlist-level estimate exists
   (`verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/`, `klt sta` on the
   synthesized netlist at `tt_025C_1v80`, 20 ns): every data path closes with at least
@@ -72,13 +75,15 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Next
 
-- **Decide the next step for `soc_top` routing (#37).** The arrangement search is closed (ruling of
-  2026-11-11) and the one retry the ruling of 2026-12-19 allowed has been spent: on klt 0.10.8
-  (`PIN_KLT` in `scripts/setup-env.sh`) the committed arrangement of record 0010 still ends at
-  `GRT-0116` with 166, and klt's CUGR detour does not converge
-  (`verification/records/soc-pnr/20261221T110812Z-cab9dbf/`). *Done when:* the operator rules on
-  the next step; any further routing attempt or a die or spec change needs that ruling.
-  *Blocked by:* the operator.
+- **Finish the `soc_top` run at `placement_density` 0.35 (#37).** The arrangement search is closed (ruling of
+  2026-11-11) and the committed request (`placement_density` 0.45) still ends at `GRT-0116` with 166 on klt
+  0.10.8 (`PIN_KLT` in `scripts/setup-env.sh`). The one run at 0.35 that ruling r49-w04 authorized
+  (`verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow; its
+  detailed routing did not finish within the session that ran it, so no klt response or routed output exists.
+  *Done when:* a completed run of that request has its routed DEF, GDS, Verilog, SPEF and klt response
+  committed with `power.pdn: true`, and the item-2 envelope is created; or its detailed route is shown not
+  to converge and the evidence returns to the operator. Any other value, or a die or spec change, needs a
+  ruling. *Blocked by:* the detailed route of that run.
 - **Item 9 attestation (#43, PR #55).** *Done when:* the PR is merged onto current `main`, the
   item-9 envelope is regenerated from a run of the cold-start commands, and item 9 renders
   `met`. *Blocked by:* the operator's hold on the PR and its conflict with `main`; the host run

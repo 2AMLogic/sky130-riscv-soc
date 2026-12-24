@@ -1,0 +1,9 @@
+macro 683.1 x 416.54 um; signal pins by LEF side: {'S': 72, 'W': 10, 'N': 35, 'E': 6}
+column x=21
+  gap   73.36 um  facing S+S = 144 pins   1.96 pins/um
+  gap   80.26 um  facing N+N =  70 pins   0.87 pins/um
+  gap   80.26 um  facing S+S = 144 pins   1.79 pins/um
+column x=1256
+  gap   73.36 um  facing S+S = 144 pins   1.96 pins/um
+  gap   80.26 um  facing N+N =  70 pins   0.87 pins/um
+  gap   80.26 um  facing S+S = 144 pins   1.79 pins/um

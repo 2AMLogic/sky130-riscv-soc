@@ -13,6 +13,8 @@ a5 is the one attempt of the operator ruling of 2026-12-19: origins on the route
 ([record 0010](../spec/decision-records/0010-sram-macro-arrangement.md)). Its total overflow is 166 against a0's 1490,
 on a later klt build and a resynthesised netlist (§ 5). Section 7 analyses the 71 positive-capacity units of the retry in
 the gap between instruction banks 1 and 2, from the saved record only (operator ruling r47-o09, 2026-12-22).
+Section 8 measures the fill of that gap's placeable strip and of the corridor beside it, from one place-stage run of
+the unchanged request (operator ruling r49-q60, 2026-12-24; record `verification/records/soc-pnr/20261224T020712Z-f2521e7/`).
 
 ## 1. Channel capacity against facing pins (done first)
 
@@ -315,3 +317,94 @@ coordinates through a new place-stage run requires an operator ruling.
 Higher fill in the strip than in the corridor would support testing a lower target. A similar fill
 would give little evidence for selective relief there. Only a subsequent authorized run could measure
 the change in overflow against this 166-unit baseline. Routed outputs and item 2 remain open.
+
+## 8. Place-stage density: the strip against the corridor (2026-12-24)
+
+Operator ruling r49-q60 authorizes one place-stage run of the unchanged request, to measure local density, and
+nothing else. Record `20261224T020712Z-f2521e7`: `flow/soc/pnr_request.json` with `target_stage: "place"`, klt
+0.10.8, the netlist, macro views and die of § 6. The floorplan stage is byte for byte the baseline's, and the
+place stage reports the `placement_routability` (742.9574, 45 752 tiles, 1.1025) that the baseline kept in its CTS
+commit file. The baseline kept no place DEF, so the DEF itself is not compared. The measurement comes from
+`scripts/pnr_place_density.py` on that DEF; the DEF is not committed and its sha256 is in the record.
+
+### 8.1 Definitions
+
+- **Bin.** 6.9 µm, the router's GCell, on a grid with origin (0, 0), clipped to the region. Bins map one to one
+  onto the columns and rows of § 7.2.
+- **Bounds.** Strip x 20.7–703.8, y 934.04–1000.50 µm, as § 7.5 names it. Corridor x 703.8–1255.8 µm between the
+  two macro columns, y 10–1940 µm. Two derived regions are reported as well: the corridor over the strip's y
+  range, and the whole die.
+- **Available placement area.** Each DEF row's x span minus the x span of every placement blockage that overlaps
+  the row in y. klt writes the eight blockages for `macros[].keepout`; a row that one clips is unusable over its
+  whole x span. OpenROAD has already cut the rows around the macros. LEF obstructions, PDN straps and the PDN
+  halo do not enter.
+- **Occupied area.** Each standard cell's rectangle (DEF placement point, LEF size), clipped to the bin:
+  synthesized (an instance of the netlist), inserted (not in the netlist; all 1 468 carry `+ SOURCE TIMING`) and
+  tapcells. An instance is counted in the bin holding its placement point. No cell's module is unresolved.
+- **The placer's own grid.** OpenROAD applies `placement_density` 0.45 on 256 × 256 bins of 7.54 µm (`GPL-0028`
+  and `GPL-0029` of the place log). Its density is not this geometric fill and is not measured here.
+
+### 8.2 The strip and the corridor are filled alike
+
+| Region | Available (µm²) | Synthesized (µm²) | Inserted (µm²) | Fill s | Fill s+i | With tapcells | Cells s / i |
+|---|---|---|---|---|---|---|---|
+| strip | 42 735 | 7 836 | 666 | 18.3 % | 19.9 % | 21.6 % | 557 / 62 |
+| corridor | 1 040 598 | 200 012 | 5 883 | 19.2 % | 19.8 % | 21.5 % | 23 756 / 718 |
+| whole die | 1 313 058 | 215 215 | 11 326 | 16.4 % | 17.3 % | 18.9 % | 26 041 / 1 468 |
+
+Per bin (s+i) the two distributions are alike as well: median 8.9 % against 7.9 %, mean 19.4 % against 19.7 %,
+90th percentile 53.8 % against 54.6 %, maximum 100 % in both.
+
+### 8.3 The fill sits at the east end of the strip and in the corridor opposite it
+
+| Region | Available (µm²) | Cells s / i | Fill s+i | Median bin | Bins at 45 % or more |
+|---|---|---|---|---|---|
+| strip, cols 3–63 (x 20.7–441.6) | 26 332 | 78 / 28 | 7.6 % | 0.0 % | 15 of 610 |
+| strip, cols 64–88 (x 441.6–614.1) | 10 792 | 273 / 25 | 38.7 % | 37.3 % | 90 of 250 |
+| strip, cols 89–101 (x 614.1–703.8) | 5 612 | 206 / 9 | 41.5 % | 41.7 % | 61 of 130 |
+| strip, cols 3–88 (x 20.7–614.1) | 37 123 | 351 / 53 | 16.6 % | 0.0 % | 105 of 860 |
+| corridor over the strip's y range | 36 632 | 1 308 / 38 | 40.9 % | 40.6 % | 332 of 800 |
+| corridor, x 710.7–1069.5 | 691 939 | 18 843 / 526 | 22.6 % | | |
+| corridor, x 1069.5–1242 | 332 663 | 4 749 / 96 | 14.1 % | | |
+| corridor, y 10–552 | 292 044 | | 5.6 % | | |
+| corridor, y 552–1242 | 372 221 | | 37.7 % | | |
+| corridor, y 1242–1518 | 149 407 | | 26.0 % | | |
+| corridor, y 1518–1940 | 226 926 | | 4.6 % | | |
+
+- **Strip.** Along y the strip is even (14.3 % to 23.0 % in each GCell row from 135 to 144); along x it is not.
+  436 of the 860 bins west of x 614.1 hold no cell. The fill rises from 38.7 % at x 441.6–614.1 to 41.5 % in the
+  89.7 µm where all 38 horizontal violations of the gap lie (§ 7.2: 54 units in the gap proper, 10 in the
+  keep-out bands).
+- **Corridor.** Its average equals the strip's, but the band opposite the strip is at 40.9 %. By bands of 69 µm
+  the corridor runs from 5.6 % (y 10–552) through 37.7 % (y 552–1242) to 4.6 % (y 1518–1940); its west part
+  (x 710.7–1069.5) is at 22.6 % and its east part at 14.1 %.
+- **Which cells.** The east end of the strip holds 111 prefetch buffer cells, the 55 ROM cells that are in the
+  strip, and 36 crossbar cells. The corridor opposite it holds the register file (520), the load-store unit (229),
+  the crossbar (170) and the ROM (91). All 146 ROM cells and 206 of the 275 crossbar cells are in these two
+  regions. 74 of the instruction SRAM wrapper's 75 cells in the strip and all 159 GPIO controller cells are
+  west of x 614.1.
+- **Tapcells.** 1 000 of the 18 659 tapcells lie inside the eight keep-out rectangles, in the rows next to the
+  bands: `tapcell` does not honor the placement blockage. They have power pins only and are left out of every
+  area.
+
+### 8.4 What this does and does not support
+
+**Answers § 7.5's comparison.** The strip is not fuller than the corridor: 19.9 % against 19.8 %, with alike
+per-bin distributions. By § 7.5's own test that is no evidence for relieving the strip as a whole.
+
+**Adds a gradient that the strip's average hides.** The 89.7 µm of the strip that carry the gap's horizontal
+violations are at 41.5 %, about 2.4 times the die's 17.3 % and within 3.5 points of the request's 0.45 target.
+The corridor opposite is at 40.9 %. On this measure a `placement_density` value of 0.45 is above both regions
+and a value would have to be below about 0.41 to be under their mean fill.
+
+**Does not say what a lower target would do.** Whether it would move those cells, where to, or with what effect
+on the 166 units is not in this measurement:
+
+- The placer acts on its own 7.54 µm bins with its own density, which is not measured.
+- Inside the strip only the empty west is free; north and south are the keep-out bands and the macros. Whether
+  cells would go there, or into the empty north and south of the corridor, is not shown.
+- The place stage has no CTS buffers and no hold buffers, so it has fewer cells than the placement the baseline
+  routed, and it shows no overflow. Only a later authorized run can measure a change against the 166-unit
+  baseline.
+
+A value, or no experiment, is the operator's decision under r49-q60. Routed outputs and item 2 remain open.

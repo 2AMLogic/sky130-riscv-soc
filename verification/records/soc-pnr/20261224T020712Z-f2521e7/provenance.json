@@ -1,0 +1,147 @@
+{
+  "commit": "f2521e76194a2f6e6b50a2807b7c10b50986f6bd",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.10.8 (PyPI release klayout-tools==0.10.8, wheel sha256 1c4f1171a6f51bed053dc37511ebf3b3c1ca40c76b37da35e38db02f310a8290 per the PyPI JSON API; run through `uvx --from klayout-tools==0.10.8`, the PIN_KLT in scripts/setup-env.sh; the response's provenance block says klt_git_commit 205088af99a38965ab88a173db25aa76df4f1d8d, klayout 0.30.14)",
+    "openroad": "26Q3-1510-g6cb3f2b704 (openroad/orfs image sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b, the digest the host wrapper runs by that digest; OpenROAD invoked with -threads 1, as in the baseline)",
+    "pdk": "sky130A from ciel 3.1.0 at /home/ubuntu/.ciel (PIN_CIEL); the pdk_revision above is the open_pdks revision pinned in scripts/setup-env.sh",
+    "python": "3.12.3 (scripts/pnr_place_density.py)",
+    "host": "loom-crew-6 (AWS dispatch worker), one run, one job"
+  },
+  "command": "PDK=sky130A OMP_NUM_THREADS=2 uvx --from klayout-tools==0.10.8 klt place-and-route build/pnr_place/pnr_request_place.json --backend local --format json > build/pnr_place/klt_place_result.json   (from the repository root; build/pnr_place/pnr_request_place.json is flow/soc/pnr_request.json with target_stage \"place\", kept two levels below the root so that its relative paths resolve)\npython3 -I scripts/pnr_place_density.py build/pnr/soc_top.place.def netlist/soc_top_synth.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef --also \"strip x614.1-703.8 (cols 89-101)\" 614.1 934.04 703.8 1000.5 --also \"strip x20.7-614.1 (cols 3-88)\" 20.7 934.04 614.1 1000.5 --out-dir verification/records/soc-pnr/20261224T020712Z-f2521e7 > verification/records/soc-pnr/20261224T020712Z-f2521e7/place_density.txt",
+  "note": "The place-stage density measurement authorised by operator ruling r49-q60 (2026-12-23): one run of the unchanged request through target_stage place, to measure local standard-cell fill. Nothing else ran: no CTS, no routing, no placement_density change, no macro rearrangement. The run started at 2026-12-24T02:07:12Z and ended at 2026-12-24T02:09:13Z (121 s); klt exited 0 and wrote nothing to stderr. The commit is main when the run was made. The request copy, the response and the measurement are committed beside this file; build/ is not. Layout state: floorplan and placement only; no routed DEF, GDS or SPEF; no overflow measured; no timing or Fmax figure is claimed (the fmax_mhz of klt_place_result.json is OpenROAD's place-stage estimate with estimated parasitics, kept as raw stage evidence only).",
+  "request": {
+    "committed": {
+      "file": "flow/soc/pnr_request.json",
+      "sha256": "e2c4d740a5ca72ff6ca504ed03400cbcda7da0dc437894baef19996c0dc31b43"
+    },
+    "run": {
+      "file": "build/pnr_place/pnr_request_place.json",
+      "committed_as": "pnr_request_place.json",
+      "sha256": "942c194049b222c13a28df91269ecec3cd971adcbab814e8fb5cad1439a9f954"
+    },
+    "difference": "one line: \"target_stage\": \"route\" -> \"place\"; everything else, including outputs.dir ../../build/pnr, is byte for byte the committed request"
+  },
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "pinned_inputs": {
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_liberty_sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba",
+    "sram_macro_lef_sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+    "sram_macro_gds_sha256": "c91d35525d6aa4f42053773eef80ecfc9e3e6eba20c6c6f3ca792a2a1422bb2c"
+  },
+  "lef_sha256": {
+    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef": "5de46c6f7c2cf82599b93d30a6459465f770f63c85b36182c672782219938519",
+    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef": "3a3ea4e9d0973402702764d897659e52fe3d413eb48c306cd811de40a75264fa"
+  },
+  "openroad_invocations": {
+    "floorplan": "a5bd2d60306d47f7b350f9c1f11ae599 (returncode 0)",
+    "place": "48e03d034f5a49edac83f4310a02d0cf (returncode 0)"
+  },
+  "klt_response": {
+    "status": "ok",
+    "stage_reached": "place",
+    "applied": {
+      "placement_density": 0.45,
+      "route_congestion_iterations": 50,
+      "route_allow_congestion": false,
+      "signal_layers": "met1-met5"
+    },
+    "environment": {
+      "threads": 1
+    },
+    "power": {
+      "pdn": true,
+      "global_connect": true,
+      "power_net": "VDD",
+      "ground_net": "VSS",
+      "tapcell_master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+      "tapcell_distance_um": 14
+    }
+  },
+  "not_committed": {
+    "build/pnr/soc_top.place.def": {
+      "sha256": "0d6c7649409185f8bc5dbffa5aed9a6e492f1dfaed31e22cb14f01baf9f38eaf",
+      "bytes": 27804605
+    },
+    "build/pnr/soc_top_floorplan.odb": {
+      "sha256": "d155eadcb3eb838f6b60e25ec135effc8ba8043208eb39a13ed3ec1bbb3bc59a"
+    },
+    "build/pnr/soc_top_place.odb": {
+      "sha256": "105c7ab03478c0cb325ee8a2acdacf26f51845e1f8e55e219d21115517feb318"
+    },
+    "build/pnr_place/klt_stderr.log": "empty (0 bytes)"
+  },
+  "artifacts_sha256": {
+    "corridor_bins.csv": "1a5205eeee97a2de7fe0f57c74fcc52cefbb97d4b8c034ddf55097deb4a5eda3",
+    "corridor_cells.csv": "31216ba11cd2aae536e0afc157d2e4efa81da73f252a602e2b2b8ac18b8e285a",
+    "floorplan.log": "afbddf349f67913d39157da9c6b1c50ab776643af258d9fc7f29b06bed891ea7",
+    "klt_place_result.json": "11186ba1835a53362dfd5b56d6d42d0d455bc473a0903320f454186e7ac8a138",
+    "modules.csv": "5f13bba3541d642bc990d75d10cf71535b279009c8f68d7090d35d0a4c1063db",
+    "place_density.json": "4a1c1f92e182f72230d0d64be497b83d472adf401bbe1a70cb6256f4eb0af309",
+    "place_density.txt": "f78420952886fdf116ee06d6a7b875de37adb1b209ead2de8b1d528696011637",
+    "place_stage.log": "4b737b1452d525ff6b6dc2585907795f884bc52b2a7e1a898acc3e3ac6c52215",
+    "pnr_request_place.json": "942c194049b222c13a28df91269ecec3cd971adcbab814e8fb5cad1439a9f954",
+    "pnr_soc_top_floorplan.tcl": "ed92634111d096abdeae371716f8d3813cce3b0c2e8edda959fca1f1cb3e3130",
+    "pnr_soc_top_place.tcl": "1bb6fbdf7a396d2655d4b2390810e753b5e99313d24bbedb6f617519290e4003",
+    "realized_placement.txt": "fdf584c043d7b0c33723a588697245621e208516712b5e5cc60b0ad610145a7c",
+    "soc_top_floorplan.commit.json": "4ab75906214183aa271ed85929834403830e9dd55cf53361249d306d5959b3bd",
+    "soc_top_floorplan_metrics.json": "0b664b381d9e8db3eb36fb6da50a999cd4d1af6e2fd5a7f72be7763e80980053",
+    "soc_top_place.commit.json": "c92125f4f0e979d36a93851d854c42f87ccbf31ece1cab00255cdb1e927c7f2e",
+    "soc_top_place_metrics.json": "d418f2284af23ded65ec6f8fa604caf9d8417e0d8a539bf7be0c2663666550e2",
+    "strip_bins.csv": "8f351527c92dc2a120ed4e4c0ac7daa37b8337b4b36223ddbfecd5ff5bdc2efb",
+    "strip_cells.csv": "ef539f81eb22477cf85a452e6c5a5fd80254ba29192465edca1af22b6e8e0ec6"
+  },
+  "measurement": {
+    "script": {
+      "file": "scripts/pnr_place_density.py",
+      "sha256": "df8fa7857448bac1d94d0dca449d4cd9c5ba01de7c4e2772451c71dbe6733b0c"
+    },
+    "test": {
+      "file": "verification/tools/tests/test_pnr_place_density.py",
+      "sha256": "890633e3f5da534a5024aba129e259f411c8d67ce47b3c08d641654534ffc089"
+    },
+    "bin": "6.9 x 6.9 um (one router GCell, grid origin (0, 0)), clipped to the region",
+    "regions": {
+      "strip": "x 20.7-703.8, y 934.04-1000.50 um (layout/pnr-congestion-analysis.md section 7.5)",
+      "corridor": "x 703.8-1255.8, y 10-1940 um (between the two macro columns, the core's y range)",
+      "corridor over the strip's y range": "x 703.8-1255.8, y 934.04-1000.50 um",
+      "whole die": "x 0-1950, y 0-1950 um",
+      "strip x614.1-703.8 (cols 89-101)": "the span that holds all 38 horizontal violations of the baseline's congestion report (section 7.2)",
+      "strip x20.7-614.1 (cols 3-88)": "the rest of the strip"
+    },
+    "definitions": "available placement area = each DEF row's x span minus the x span of every DEF PLACEMENT RECT (the keep-out blockages klt writes for macros[].keepout) that overlaps the row in y; occupied area = each standard cell's rectangle (DEF placement point, LEF SIZE) clipped to the bin; an instance is counted in the bin holding its placement point. A cell that no legal row span contains (1000 of the 18659 tapcells, all inside the eight keep-out rectangles) is left out of every area and listed. The script's docstring has the full definitions."
+  },
+  "comparison_with_baseline": {
+    "baseline_record": "verification/records/soc-pnr/20261221T110812Z-cab9dbf",
+    "floorplan_stage_script": "byte-identical",
+    "floorplan_stage_script_sha256": "ed92634111d096abdeae371716f8d3813cce3b0c2e8edda959fca1f1cb3e3130",
+    "floorplan_stage_input_hash": {
+      "this_run": "fd38b4497ed257c6a3511cb9a49605c3f8b22a43a39dbcfb757153a8ff56198b",
+      "baseline": "fd38b4497ed257c6a3511cb9a49605c3f8b22a43a39dbcfb757153a8ff56198b"
+    },
+    "floorplan_log": "identical except the last line, [INFO PDN-0500] Runtime: 1.15s here against 0.78s in the baseline; 79 PDN-0110 warnings in both",
+    "place_stage": "the placement_routability block of soc_top_place.commit.json here equals the block the baseline kept in soc_top_cts.commit.json: {\"total_routing_overflow\": 742.9574, \"overflowed_tile_count\": 45752, \"final_weighted_congestion\": 1.1025}; equal: True. The baseline did not keep its place DEF, so the two placements cannot be compared DEF against DEF",
+    "inputs": "netlist, committed request, macro digests and die are the baseline's (the hashes above equal the baseline's provenance.json)"
+  },
+  "outcome": {
+    "stage_reached": "place",
+    "klt_status": "ok",
+    "placement_density": 0.45,
+    "fill_synthesized_inserted": {
+      "strip": 0.1989,
+      "corridor": 0.1979,
+      "corridor over the strip's y range": 0.4088,
+      "whole die": 0.1725,
+      "strip x614.1-703.8 (cols 89-101)": 0.4149,
+      "strip x20.7-614.1 (cols 3-88)": 0.1663
+    },
+    "cts_or_routing_run": false,
+    "overflow_measured": false,
+    "routed_outputs": false,
+    "timing_or_fmax_claimed": false
+  }
+}

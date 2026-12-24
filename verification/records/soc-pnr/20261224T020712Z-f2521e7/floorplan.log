@@ -1,0 +1,125 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 709 rows of 4195 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 1950.000 1950.000 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 1939.820 1939.360 ) um
+[INFO IFP-0102] Core area:                      3721387.856 um^2
+[INFO IFP-0103] Total instances area:           2498326.976 um^2
+[INFO IFP-0104] Effective utilization:                0.671
+[INFO IFP-0105] Number of instances:                  27587
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro placed. Bounding box (20.700um, 20.700um), (703.800um, 437.240um). Orientation R180
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro placed. Bounding box (20.700um, 510.600um), (703.800um, 927.140um). Orientation MY
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro placed. Bounding box (20.700um, 1007.400um), (703.800um, 1423.940um). Orientation R180
+[INFO MPL-0035] Macro u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro placed. Bounding box (20.700um, 1504.200um), (703.800um, 1920.740um). Orientation MY
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[0\].u_macro placed. Bounding box (1255.800um, 20.700um), (1938.900um, 437.240um). Orientation MX
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[1\].u_macro placed. Bounding box (1255.800um, 510.600um), (1938.900um, 927.140um). Orientation R0
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[2\].u_macro placed. Bounding box (1255.800um, 1007.400um), (1938.900um, 1423.940um). Orientation MX
+[INFO MPL-0035] Macro u_fabric/u_dsram/g_bank\[3\].u_macro placed. Bounding box (1255.800um, 1504.200um), (1938.900um, 1920.740um). Orientation R0
+[INFO ODB-0303] The initial 709 rows (2974255 sites) were cut with 8 shapes for a total of 1334 rows (1107380 sites).
+[INFO TAP-0005] Inserted 18659 tapcells.
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[0\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[1\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[2\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro - u_fabric/g_isram_1rw1r.u_isram/g_bank\[3\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[0\].u_macro - u_fabric/u_dsram/g_bank\[0\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[1\].u_macro - u_fabric/u_dsram/g_bank\[1\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[2\].u_macro - u_fabric/u_dsram/g_bank\[2\].u_macro
+[INFO PDN-0001] Inserting grid: macro_u_fabric/u_dsram/g_bank\[3\].u_macro - u_fabric/u_dsram/g_bank\[3\].u_macro
+[WARNING PDN-0110] No via inserted between met4 and met5 at (36.4600, 1425.6200) - (38.0600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (36.4600, 1922.4200) - (38.0600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (63.6000, 1425.6200) - (65.2000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (63.6000, 1922.4200) - (65.2000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (90.7400, 1425.6200) - (92.3400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (90.7400, 1922.4200) - (92.3400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (117.8800, 1425.6200) - (119.4800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (117.8800, 1922.4200) - (119.4800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (145.0200, 1425.6200) - (146.6200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (145.0200, 1922.4200) - (146.6200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (172.1600, 1923.3400) - (173.7600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (199.3000, 1922.4200) - (200.9000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (226.4400, 1425.6200) - (228.0400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (226.4400, 1922.4200) - (228.0400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (253.5800, 1425.6200) - (255.1800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (253.5800, 1922.4200) - (255.1800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (280.7200, 1425.6200) - (282.3200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (280.7200, 1922.4200) - (282.3200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (307.8600, 1425.6200) - (309.4600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (307.8600, 1922.4200) - (309.4600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (335.0000, 1923.3400) - (336.6000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (362.1400, 1922.4200) - (363.7400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (389.2800, 1425.6200) - (390.8800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (389.2800, 1922.4200) - (390.8800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (416.4200, 1922.4200) - (418.0200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (443.5600, 1425.6200) - (445.1600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (443.5600, 1922.4200) - (445.1600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (470.7000, 1923.3400) - (472.3000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (497.8400, 1923.3400) - (499.4400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (524.9800, 1425.6200) - (526.5800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (524.9800, 1922.4200) - (526.5800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (552.1200, 1922.4200) - (553.7200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (579.2600, 1425.6200) - (580.8600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (579.2600, 1922.4200) - (580.8600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (606.4000, 1922.4200) - (608.0000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (633.5400, 1425.6200) - (635.1400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (633.5400, 1922.4200) - (635.1400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (660.6800, 1425.6200) - (662.2800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (660.6800, 1922.4200) - (662.2800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (687.8200, 1425.6200) - (689.4200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (687.8200, 1922.4200) - (689.4200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1257.7600, 1425.6200) - (1259.3600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1257.7600, 1922.4200) - (1259.3600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1284.9000, 1425.6200) - (1286.5000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1284.9000, 1922.4200) - (1286.5000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1312.0400, 1425.6200) - (1313.6400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1312.0400, 1922.4200) - (1313.6400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1339.1800, 1425.6200) - (1340.7800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1339.1800, 1922.4200) - (1340.7800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1366.3200, 1425.6200) - (1367.9200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1366.3200, 1922.4200) - (1367.9200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1393.4600, 1922.4200) - (1395.0600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1420.6000, 1425.6200) - (1422.2000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1420.6000, 1922.4200) - (1422.2000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1447.7400, 1923.3400) - (1449.3400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1474.8800, 1922.4200) - (1476.4800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1502.0200, 1425.6200) - (1503.6200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1502.0200, 1922.4200) - (1503.6200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1529.1600, 1425.6200) - (1530.7600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1529.1600, 1922.4200) - (1530.7600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1556.3000, 1425.6200) - (1557.9000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1556.3000, 1922.4200) - (1557.9000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1583.4400, 1922.4200) - (1585.0400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1610.5800, 1923.3400) - (1612.1800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1637.7200, 1425.6200) - (1639.3200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1637.7200, 1922.4200) - (1639.3200, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1664.8600, 1425.6200) - (1666.4600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1664.8600, 1922.4200) - (1666.4600, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1692.0000, 1425.6200) - (1693.6000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1692.0000, 1922.4200) - (1693.6000, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1719.1400, 1425.6200) - (1720.7400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1719.1400, 1922.4200) - (1720.7400, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1746.2800, 1923.3400) - (1747.8800, 1923.5000) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1800.5600, 1425.6200) - (1802.1600, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1827.7000, 1425.6200) - (1829.3000, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1854.8400, 1425.6200) - (1856.4400, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1881.9800, 1425.6200) - (1883.5800, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1909.1200, 1425.6200) - (1910.7200, 1426.0800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (1936.2600, 1425.6200) - (1937.8600, 1426.0800) on VDD
+[INFO PDN-0500] Runtime: 1.15s

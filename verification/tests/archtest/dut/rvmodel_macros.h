@@ -27,7 +27,9 @@
 
 #define STANDARD_SM_SUPPORTED
 
-// SoC addresses (spec/soc.md § Memory map, records 0004 and 0005).
+// SoC addresses (spec/soc.md § Memory map; records
+// spec/decision-records/0004-peripheral-register-map.md and
+// spec/decision-records/0005-uart-register-map.md).
 #define SOC_DSRAM_BASE      0x20000000
 #define SOC_UART_BASE       0x40000000
 #define SOC_TIMER_BASE      0x40002000

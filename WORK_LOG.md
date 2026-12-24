@@ -11,6 +11,7 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-24
 
+- **PR #324**: feat: measure place-stage cell fill of the soc_top strip and corridor
 - **PR #322**: docs: name records 0004 and 0005 by filename in rvmodel_macros.h
 - **Issue #147** (closed): Two decision records share the number 0004, so a bare "record 0004" citation is ambiguous
 

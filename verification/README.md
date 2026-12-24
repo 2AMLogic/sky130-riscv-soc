@@ -97,6 +97,8 @@ relative to the repository root:
 | `lint` | `apt-get install -y verilator iverilog` | Verilator for RTL lint; Icarus because the CVE2 convert smoke test elaborates with it |
 | `lint` | `verification/tools/lint_records.py`, `verification/tools/tests/test_lint_records.py` | the record linter over `records/`, and its good/bad fixture test |
 | `lint` | `verification/tools/tests/test_pnr_congestion_by_region.py` | table binning and JSON macro attribution for a GCell in a wide keep-out |
+| `lint` | `verification/tools/tests/test_pnr_gap_overflow.py` | gap tabulation from a saved congestion report: edge classes, pin sides, net kinds, and the recorded totals of the committed baseline report |
+| `lint` | `verification/tools/tests/test_pnr_place_density.py` | per-bin standard-cell fill of a placed DEF on a fixture: the available area after a placement blockage, clipping at bin and region edges, cell kinds against the netlist and the DEF flags, module attribution, and the refusal of an unparsed DEF |
 | `lint` | `verification/tools/tests/test_fetch_cve2.sh` | the CVE2, SRAM and ACT4 importers against local fixtures, including archive member types and staging cleanup |
 | `lint` | `verification/tools/tests/test_lint_rtl.sh`, `verification/tools/tests/test_setup_env_check.sh` | `lint_rtl.sh` on an empty `rtl/` tree, the cocotb preflight, and ACT4 checks for the selected klt executable and matching toolchain pins |
 | `lint` | `verification/tools/tests/test_archtest_manifest.py` | the ACT4 manifest tool with faked inputs: a consistent build becomes a manifest, and each inconsistency the tool promises to refuse fails naming its cause |
@@ -133,7 +135,7 @@ a green CI says nothing about timing or layout.
 | --- | --- | --- |
 | synthesis | `scripts/synth-soc.sh` | `records/soc-synth/` |
 | pre-route STA | `scripts/fetch-sram-macro.sh` then `klt sta flow/soc/sta_preroute_request.json --format json` | `records/soc-sta-preroute/` |
-| place-and-route | `scripts/pnr-soc.sh` | `records/soc-pnr/` |
+| place-and-route | `scripts/pnr-soc.sh`; `scripts/pnr_place_density.py PLACE.def NETLIST.v LEF…` measures a place-stage DEF | `records/soc-pnr/` |
 | architecture tests | `make -C verification archtest` (ACT4 toolchain, see above) | `records/archtest/` |
 
 Pre-route STA times `netlist/soc_top_synth.v` directly (`klt sta`'s DEF-free

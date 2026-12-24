@@ -27,18 +27,10 @@ import collections
 import json
 import re
 import sys
+from pathlib import Path
 
-
-def margins(m):
-    """Per-side halo/keepout margin of one request macro entry (0 when unset)."""
-    out = {"left": 0.0, "bottom": 0.0, "right": 0.0, "top": 0.0}
-    for key in ("halo", "keepout"):
-        v = m.get(key)
-        if v is None:
-            continue
-        sides = {s: v for s in out} if isinstance(v, (int, float)) else v
-        out = {s: max(base, float(sides.get(s, 0))) for s, base in out.items()}
-    return out
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pnr_common import margins
 
 
 def main(req, lef, rpt, max_regions=None):

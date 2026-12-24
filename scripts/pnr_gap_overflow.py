@@ -24,35 +24,13 @@ import json
 import math
 import re
 import sys
+from pathlib import Path
 
-FLIP_Y = {"MX", "R180"}  # orientations that swap a macro's N and S sides
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pnr_common import FLIP_Y, REGIONS, lef_pins, margins
+
 OUT_PINS = {"Y", "X", "Q", "Q_N", "HI", "LO"}
 MACRO_OUT_PINS = {"dout0", "dout1"}
-REGIONS = collections.OrderedDict([
-    ("u_fabric/g_isram_1rw1r.u_isram/g_bank", "instruction SRAM macro"),
-    ("u_fabric/g_isram_1rw1r.u_isram", "instruction SRAM wrapper"),
-    ("u_fabric/u_dsram", "data SRAM"),
-    ("u_fabric/u_rom", "ROM"),
-    ("u_core/u_cve2_core", "core"),
-    ("u_fabric/u_xbar", "crossbar"),
-    ("u_fabric/", "fabric other"),
-])
-
-
-def lef_pins(path):
-    text = open(path).read()
-    w, h = map(float, re.search(r"SIZE ([\d.]+) BY ([\d.]+)", text).groups())
-    pins = []
-    for name, body in re.findall(r"PIN (\S+)\n(.*?)END \1\n", text, re.S):
-        if name.startswith(("vccd", "vssd")):
-            continue
-        x1, y1, x2, y2 = map(float, re.search(
-            r"RECT\s+([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)", body).groups())
-        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-        side = ("W" if cx < 3 else "E" if cx > w - 3 else "S" if cy < 3
-                else "N" if cy > h - 3 else "int")
-        pins.append((name, side, cx, cy))
-    return w, h, pins
 
 
 def parse_report(path):
@@ -93,17 +71,6 @@ def place_pin(pin, macro, w, h):
     px = w - x if o in ("MY", "R180") else x
     py = h - y if o in FLIP_Y else y
     return name, macro["x_um"] + px, macro["y_um"] + py
-
-
-def margins(m):
-    out = {s: 0.0 for s in ("left", "bottom", "right", "top")}
-    for key in ("keepout", "halo"):
-        v = m.get(key)
-        if v is None:
-            continue
-        sides = {s: v for s in out} if isinstance(v, (int, float)) else v
-        out = {s: max(base, float(sides.get(s, 0))) for s, base in out.items()}
-    return out
 
 
 def expand_one(s, widths):

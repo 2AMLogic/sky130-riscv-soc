@@ -12,28 +12,16 @@ router result; the router result is in each verification/records/soc-pnr/ run.
 """
 import collections
 import json
-import re
 import sys
+from pathlib import Path
 
-# LEF side -> side after orientation (only N/S matter for vertical gaps).
-FLIP_Y = {"MX", "R180"}
-
-
-def lef_sides(path):
-    text = open(path).read()
-    w, h = map(float, re.search(r"SIZE ([\d.]+) BY ([\d.]+)", text).groups())
-    sides = collections.Counter()
-    for name, body in re.findall(r"PIN (\S+)\n(.*?)END \1\n", text, re.S):
-        if name.startswith(("vccd", "vssd")):
-            continue
-        x1, y1, x2, y2 = map(float, re.search(r"RECT\s+([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)", body).groups())
-        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-        sides["W" if cx < 3 else "E" if cx > w - 3 else "S" if cy < 3 else "N" if cy > h - 3 else "int"] += 1
-    return w, h, sides
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pnr_common import FLIP_Y, lef_pins
 
 
 def main(req_path, lef):
-    w, h, sides = lef_sides(lef)
+    w, h, pins = lef_pins(lef)
+    sides = collections.Counter(p[1] for p in pins)
     macros = json.load(open(req_path))["macros"]
     print(f"macro {w} x {h} um; signal pins by LEF side: {dict(sides)}")
     cols = collections.defaultdict(list)

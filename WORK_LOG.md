@@ -11,6 +11,9 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-24
 
+- **PR #329**: feat: record the soc_top place-and-route run at placement_density 0.35: global route 166 to 0
+- **PR #328**: chore(loom): resync installed Loom to v0.20.176
+- **Issue #325** (closed): Friction: klt tapcell places cells inside the macros[].keepout placement blockages klt writes
 - **PR #324**: feat: measure place-stage cell fill of the soc_top strip and corridor
 - **PR #322**: docs: name records 0004 and 0005 by filename in rvmodel_macros.h
 - **Issue #147** (closed): Two decision records share the number 0004, so a bare "record 0004" citation is ambiguous

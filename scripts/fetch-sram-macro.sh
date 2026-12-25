@@ -3,7 +3,7 @@
 #
 #   scripts/fetch-sram-macro.sh
 #
-# Downloads the efabless/sky130_sram_macros files (Verilog, Liberty, LEF, GDS) at
+# Downloads the efabless/sky130_sram_macros files (Verilog, Liberty, LEF, GDS, LVS netlist) at
 # the pinned commit into $SRAM_OUT (default build/sram_macro, git-ignored), flat
 # by file name. Every file's sha256 must match the lock; nothing is moved into
 # place unless all of them verify. Exit 1 on any mismatch or download failure.

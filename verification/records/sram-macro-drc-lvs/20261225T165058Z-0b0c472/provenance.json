@@ -1,0 +1,23 @@
+{
+  "commit": "0b0c472",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.10.8",
+    "klt_git_commit": "205088af99a38965ab88a173db25aa76df4f1d8d",
+    "klayout_binary (PDK DRC and LVS decks)": "0.30.12",
+    "klayout_module (curated DRC)": "0.30.14"
+  },
+  "command": "scripts/fetch-sram-macro.sh && bash verification/records/sram-macro-drc-lvs/20261225T165058Z-0b0c472/reproduce.sh",
+  "inputs": {
+    "macro_repo": "efabless/sky130_sram_macros",
+    "macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "gds_sha256": "c91d35525d6aa4f42053773eef80ecfc9e3e6eba20c6c6f3ca792a2a1422bb2c",
+    "lvs_netlist_sha256": "6224991d3eb44c9135ef6764cf1d739da7e8def1985b08cc39b02fd385511aef",
+    "planted_gds_sha256": "190879ab4280644b3178c9cc6ae78db77ca8f73cdbfe3ee9d82f43ae7dbd1747"
+  },
+  "deck_sha256": {
+    "klt curated sky130": "4c9f613f8c991fb5bac882b4db0ee4a22cb6b8a6b8c93bc7e7869c2c8ceefc7a",
+    "sky130A_mr.drc": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+    "sky130.lvs": "5b4ede4bdb4744b60e42c9b29baa93f40bb24430fb8f3a48a276a712a492ac38"
+  }
+}

@@ -31,7 +31,7 @@
         "role": "source",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:3491135c90c70a253b2e0d002b403e9b0717835c22443a06a7d44e7f1d53a8e8"
+        "content_hash": "sha256:a41f514cd355c15751358eb0f6ee3802c68ff9cdd90d9e9c8258909e763b2c13"
       },
       {
         "check": "present",
@@ -122,7 +122,7 @@
         "role": "source",
         "path": "scripts/fetch-sram-macro.sh",
         "passed": true,
-        "content_hash": "sha256:524740e881363028389cba263ffdb801c615df430c9184f77a860fb8bad86c11"
+        "content_hash": "sha256:08ddf8602b75040903f51a6758e08a54809f350876698637a62f310eb5199d28"
       },
       {
         "check": "present",
@@ -162,7 +162,7 @@
             "path": "attest/item1.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:364b407da8c21f6ad9d0db6c8b287fae8602806592d100a35a761072483a4259"
+          "content_hash": "sha256:b23315a8df626e39acb67ad548c64498bb5b1e9b5630cac1fa4bc6e3550918c8"
         },
         {
           "path": {
@@ -190,7 +190,7 @@
             "path": "reuse.lock.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:3491135c90c70a253b2e0d002b403e9b0717835c22443a06a7d44e7f1d53a8e8"
+          "content_hash": "sha256:a41f514cd355c15751358eb0f6ee3802c68ff9cdd90d9e9c8258909e763b2c13"
         },
         {
           "path": {
@@ -281,7 +281,7 @@
             "path": "scripts/fetch-sram-macro.sh",
             "scope": "repo"
           },
-          "content_hash": "sha256:524740e881363028389cba263ffdb801c615df430c9184f77a860fb8bad86c11"
+          "content_hash": "sha256:08ddf8602b75040903f51a6758e08a54809f350876698637a62f310eb5199d28"
         },
         {
           "path": {
@@ -291,7 +291,7 @@
           "content_hash": "sha256:c747166487204bfa4cc32d254eeb5a898036111c29872a3cbc0b8f8628c6ab0b"
         }
       ],
-      "content_hash": "sha256:835c555bc7e45ddf86639bfcda9a6b38202e9ded7da2b7a186b5c1cd49863eb0"
+      "content_hash": "sha256:bdef95e0029b9cc767217c10d1797a7dd9f10aba1f65ef2f806ffcd204264333"
     }
   }
 }

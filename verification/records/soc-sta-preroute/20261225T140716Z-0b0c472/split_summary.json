@@ -1,0 +1,1178 @@
+{
+  "label_for_ss_ff_macro_paths": "macro paths use the `TT_1p8V_25C` view — not signoff",
+  "netlist": "netlist/soc_top_synth.v",
+  "runs": [
+    {
+      "corner": "tt_025C_1v80",
+      "period_ns": 20.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": 7.06007,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 6.51429,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 10.90999,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": 8.56161,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.74609,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/csb1",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 4.60229,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.70988,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 9.63387,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.2301,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -65.7885,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2778
+          },
+          "hold": {
+            "slack_ns": 38.44451,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": 8.03706,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_707_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.47003,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": 7.06007,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": 9.73889,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": 7.49437,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.70369,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": 9.72924,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_899_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.52438,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 2778,
+        "hold": 0
+      }
+    },
+    {
+      "corner": "ss_100C_1v60",
+      "period_ns": 20.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": -6.07896,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 1580
+          },
+          "hold": {
+            "slack_ns": 0.68385,
+            "check": "hold",
+            "startpoint": "u_fabric/u_uart/_877_/Q",
+            "endpoint": "u_fabric/u_uart/_878_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 3.19641,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 11.42801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": -2.82259,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 10
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 1.43506,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 0.0,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 1.39884,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 7.84316,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.4616,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -115.71909,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2778
+          },
+          "hold": {
+            "slack_ns": 57.81926,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": -3.58062,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_705_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 1230
+          },
+          "hold": {
+            "slack_ns": 0.94152,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": -6.07896,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 1246
+          },
+          "hold": {
+            "slack_ns": 0.68624,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": -1.52953,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 32
+          },
+          "hold": {
+            "slack_ns": 0.68385,
+            "check": "hold",
+            "startpoint": "u_fabric/u_uart/_877_/Q",
+            "endpoint": "u_fabric/u_uart/_878_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": -5.0794,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 334
+          },
+          "hold": {
+            "slack_ns": 1.41086,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": -1.40419,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_895_/D",
+            "violating_endpoints": 42
+          },
+          "hold": {
+            "slack_ns": 1.03594,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 4368,
+        "hold": 0
+      }
+    },
+    {
+      "corner": "ff_n40C_1v95",
+      "period_ns": 20.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": 12.00346,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 7.86734,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 10.72102,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": 12.85483,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 0.48618,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 7.05503,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.45607,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 9.77007,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.14619,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -39.40865,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2778
+          },
+          "hold": {
+            "slack_ns": 31.46507,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": 12.55483,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_707_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.29363,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": 12.00346,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": 13.99323,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_fabric/u_rom/_279_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": 12.30587,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_279_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.43511,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": 14.08475,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_879_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33381,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 2778,
+        "hold": 0
+      }
+    },
+    {
+      "corner": "tt_025C_1v80",
+      "period_ns": 40.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": 27.06007,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 16.51429,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 20.90998,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": 28.56161,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.74609,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/csb1",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 14.60229,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.70988,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 19.63387,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.2301,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -45.7885,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2778
+          },
+          "hold": {
+            "slack_ns": 38.44451,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": 28.03705,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_707_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.47003,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": 27.06007,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": 29.73889,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": 27.49437,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.70369,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": 29.72924,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_899_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.52438,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 2778,
+        "hold": 0
+      }
+    },
+    {
+      "corner": "ss_100C_1v60",
+      "period_ns": 40.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": 13.92104,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.68385,
+            "check": "hold",
+            "startpoint": "u_fabric/u_uart/_877_/Q",
+            "endpoint": "u_fabric/u_uart/_878_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 13.19641,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 21.42801,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": 17.17741,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 1.43506,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 8.29346,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 1.39884,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 19.2452,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.4616,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -95.71909,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2778
+          },
+          "hold": {
+            "slack_ns": 57.81926,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": 16.41938,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_705_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.94152,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": 13.92104,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.68624,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": 18.47047,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.68385,
+            "check": "hold",
+            "startpoint": "u_fabric/u_uart/_877_/Q",
+            "endpoint": "u_fabric/u_uart/_878_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": 14.9206,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_277_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 1.41086,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": 18.59581,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1543_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_895_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 1.03594,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 2778,
+        "hold": 0
+      }
+    },
+    {
+      "corner": "ff_n40C_1v95",
+      "period_ns": 40.0,
+      "sizes": {
+        "macros": 8,
+        "logic_launch": 2818,
+        "logic_capture": 2856,
+        "macro_inputs": 472,
+        "async_pins": 2780,
+        "muldiv_output_pins": 3385
+      },
+      "groups": {
+        "logic_reg_to_reg": {
+          "setup": {
+            "slack_ns": 32.00346,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_launched": {
+          "setup": {
+            "slack_ns": 17.86734,
+            "check": "setup",
+            "startpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]",
+            "endpoint": "u_core/u_cve2_core/register_file_i/_7231_/D",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 20.72102,
+            "check": "hold",
+            "startpoint": "u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_933_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "macro_captured": {
+          "setup": {
+            "slack_ns": 32.85483,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1",
+            "violating_endpoints": 0
+          },
+          "label": "macro paths use the `TT_1p8V_25C` view — not signoff",
+          "hold": {
+            "slack_ns": 0.48618,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]",
+            "violating_endpoints": 0
+          }
+        },
+        "latch_setup_hold": {
+          "setup": {
+            "slack_ns": 17.05503,
+            "check": "latch setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.45607,
+            "check": "hold",
+            "startpoint": "u_core/_8_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_4_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "clock_gating": {
+          "setup": {
+            "slack_ns": 19.77007,
+            "check": "clock gating setup",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.14619,
+            "check": "clock gating hold",
+            "startpoint": "u_core/core_clock_gate_i/_4_/Q",
+            "endpoint": "u_core/core_clock_gate_i/_3_/B",
+            "violating_endpoints": 0
+          }
+        },
+        "reset_recovery_removal": {
+          "setup": {
+            "slack_ns": -19.40865,
+            "check": "recovery",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 2681
+          },
+          "hold": {
+            "slack_ns": 31.46507,
+            "check": "removal",
+            "startpoint": "u_rst_sync/_1_/Q",
+            "endpoint": "u_core/_7_/RESET_B",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_through_multdiv": {
+          "setup": {
+            "slack_ns": 32.55483,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_707_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.29363,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q",
+            "endpoint": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_core": {
+          "setup": {
+            "slack_ns": 32.00346,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_rst_sync/_2_/Q",
+            "endpoint": "u_rst_sync/_1_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_fabric": {
+          "setup": {
+            "slack_ns": 33.99323,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_fabric/u_rom/_279_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.20971,
+            "check": "hold",
+            "startpoint": "u_fabric/u_gpio/_250_/Q",
+            "endpoint": "u_fabric/u_gpio/_258_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_core_to_fabric": {
+          "setup": {
+            "slack_ns": 32.30587,
+            "check": "setup",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/_716_/Q",
+            "endpoint": "u_fabric/u_rom/_279_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.43511,
+            "check": "hold",
+            "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q",
+            "endpoint": "u_fabric/g_isram_1rw1r.u_isram/_114_/D",
+            "violating_endpoints": 0
+          }
+        },
+        "logic_fabric_to_core": {
+          "setup": {
+            "slack_ns": 34.08475,
+            "check": "setup",
+            "startpoint": "u_fabric/u_timer/_1584_/Q",
+            "endpoint": "u_core/u_cve2_core/load_store_unit_i/_879_/D",
+            "violating_endpoints": 0
+          },
+          "hold": {
+            "slack_ns": 0.33381,
+            "check": "hold",
+            "startpoint": "u_fabric/u_xbar/_428_/Q",
+            "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D",
+            "violating_endpoints": 0
+          }
+        }
+      },
+      "violating_endpoints_union": {
+        "setup": 2681,
+        "hold": 0
+      }
+    }
+  ]
+}

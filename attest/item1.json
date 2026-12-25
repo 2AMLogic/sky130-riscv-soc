@@ -38,11 +38,11 @@
           "rtl/soc_top.sv": "bf3e3c84a3b879e5d1799d2ab278aa0aa8d3da482733939933ea562a7422767f",
           "rtl/timer.sv": "894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881",
           "rtl/uart.sv": "873af8d3c977c6be973d6c0387db6646c73fe9710612e343d7ddccf94b0d84c1",
-          "reuse.lock.json": "3491135c90c70a253b2e0d002b403e9b0717835c22443a06a7d44e7f1d53a8e8",
+          "reuse.lock.json": "a41f514cd355c15751358eb0f6ee3802c68ff9cdd90d9e9c8258909e763b2c13",
           "scripts/fetch-import.sh": "2d15ca8849fe997159df8263c7fe1c22741e9f322fb0da26832dc496e1f800f8",
           "scripts/fetch-cve2.sh": "e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986",
           "scripts/convert-cve2.sh": "d8aa67f04510b02fd0715da52f74215ded4a053bd91aa78eabfdf1de97d51260",
-          "scripts/fetch-sram-macro.sh": "524740e881363028389cba263ffdb801c615df430c9184f77a860fb8bad86c11",
+          "scripts/fetch-sram-macro.sh": "08ddf8602b75040903f51a6758e08a54809f350876698637a62f310eb5199d28",
           "scripts/synth-soc.sh": "c747166487204bfa4cc32d254eeb5a898036111c29872a3cbc0b8f8628c6ab0b",
           "flow/soc/synth_request.json": "9ccd658756f7e5fa209998c621d8a45c9fd8bc25bb082ce9e46021bdde8410ed",
           "firmware/soc/banner.hex": "2011a7b95b82a11eee90026f30ad9061deb48e3e3e3062cfe861c0be1f5fa366"

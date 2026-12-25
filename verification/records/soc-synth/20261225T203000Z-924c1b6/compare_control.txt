@@ -1,0 +1,45 @@
+baseline netlist/soc_top_synth.v sha256 527458fbc1adf641… 40 modules
+
+build/soc_gate/banner/out/soc_top_synth.v sha256 69de783e990b90c1…  byte-identical: False  generator line identical: True
+  boot_rom                             identical
+  cve2_alu[RV32B]                      identical
+  cve2_clock_gate                      identical
+  cve2_compressed_decoder              identical
+  cve2_controller                      identical
+  cve2_core[8518f471]                  identical
+  cve2_counter[111119ef]               identical
+  cve2_counter[CounterW]               identical
+  cve2_counter[c16eccae]               identical
+  cve2_counter[f6f02fd3]               identical
+  cve2_cs_registers[eaa9894d]          identical
+  cve2_csr[1890c80d]                   identical
+  cve2_csr[34601000]                   identical
+  cve2_csr[85ba01ab]                   identical
+  cve2_csr[88debaac]                   identical
+  cve2_csr[9a435d8f]                   identical
+  cve2_csr[bc034ef4]                   identical
+  cve2_csr[dbbd118b]                   identical
+  cve2_csr[e299d0c0]                   identical
+  cve2_csr[eccb28a0]                   identical
+  cve2_decoder[2806d0a7]               identical
+  cve2_ex_block[b3df05b8]              identical
+  cve2_fetch_fifo[NUM_REQS]            identical
+  cve2_id_stage[2806d0a7]              identical
+  cve2_if_stage                        identical
+  cve2_load_store_unit                 identical
+  cve2_multdiv_fast[RV32M]             identical
+  cve2_prefetch_buffer                 identical
+  cve2_register_file_ff[2ec49592]      identical
+  cve2_top[0cf35f83]                   identical
+  cve2_wb                              identical
+  gpio                                 identical
+  obi_xbar[9d5a3da8]                   identical
+  rst_sync                             identical
+  soc_fabric[9d5a3da8]                 identical
+  soc_sram_i[AW,USE_P]                 identical
+  soc_top                              identical
+  timer                                identical
+  uart                                 identical
+  39 modules: 39 identical
+  ok: every module outside --allow-differ has the same declaration and circuit
+control exit=0

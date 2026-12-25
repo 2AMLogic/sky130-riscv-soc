@@ -144,8 +144,9 @@ passed. The one klt-0.9 path klt 0.10 no longer writes -- the sv2v scratch
 directory inside function-argument wire names -- is normalised away.
 
 The record of the first full run, with the per-module tables, the proof logs
-and the four gate-level transcripts, is under `records/soc-synth/` (the
-directory whose README names issue #333). Its stated limits, repeated here:
+and the four gate-level runs, is
+[`records/soc-synth/20261225T203000Z-924c1b6/`](records/soc-synth/20261225T203000Z-924c1b6/README.md).
+Its stated limits, repeated here:
 the cell models are zero-delay functional models (no timing is checked), and
 the SRAM is the stand-in, not the macro's own model.
 

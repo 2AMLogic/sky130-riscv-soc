@@ -1,0 +1,40 @@
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_negative/results.xml
+"make" -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/cocotb.mk /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_negative/results.xml
+make[2]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_negative/results.xml
+COCOTB_TEST_MODULES=test_banner COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         /home/ubuntu/.local/bin/vvp -M /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798229776
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_banner.banner_matches_golden (1/1)
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_READ0 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_READ1 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_WRITE0 via any registered implementation
+1476100.00ns WARNING  ..hes_golden.banner_matches_golden transcript b'sky130-riscv-soc\n' != golden b'rky130-riscv-soc\n'
+                                                         Traceback (most recent call last):
+                                                           File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/tests/soc/test_banner.py", line 16, in banner_matches_golden
+                                                             assert got == want, f"transcript {got!r} != golden {want!r}"
+                                                                    ^^^^^^^^^^^
+                                                         AssertionError: transcript b'sky130-riscv-soc\n' != golden b'rky130-riscv-soc\n'
+1476100.00ns WARNING  cocotb.regression                  test_banner.banner_matches_golden failed
+1476100.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                         ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *******************************************************************************************
+                                                         ** test_banner.banner_matches_golden   FAIL     1476100.00         608.24       2426.82  **
+                                                         *******************************************************************************************
+                                                         ** TESTS=1 PASS=0 FAIL=1 SKIP=0                 1476100.00         608.25       2426.79  **
+                                                         *******************************************************************************************
+make[2]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_negative/results.xml] Error 1
+make[2]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+make[1]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'

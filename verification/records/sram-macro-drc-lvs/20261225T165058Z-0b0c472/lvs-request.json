@@ -1,0 +1,8 @@
+{
+  "engine": "klayout-runset",
+  "layout": {"file": "../sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.gds", "top": "sky130_sram_2kbyte_1rw1r_32x512_8"},
+  "reference": {"netlist": "../sram_netlists/m.lvs.sp", "top": "sky130_sram_2kbyte_1rw1r_32x512_8"},
+  "deck_file": "$PDK_ROOT/sky130A/libs.tech/klayout/lvs/sky130.lvs",
+  "deck_vars": {"thr": "2", "run_mode": "deep"},
+  "options": {"runset_timeout_s": 5000}
+}

@@ -1,0 +1,8 @@
+make: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+make -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/cocotb.mk TESTDIR=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/tests/soc TOPLEVEL=soc_top MODULE=test_banner VERILOG_SOURCES="/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/netlist/soc_top_synth.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v" COMPILE_ARGS="-DFUNCTIONAL -DUNIT_DELAY=#0" SIM_BUILD=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate/sim.vvp
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+make[1]: '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate/sim.vvp' is up to date.
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+                                                         AssertionError: transcript b'sky130-riscv-soc\n' != golden b'rky130-riscv-soc\n'
+soc-gate-negative: perturbed transcript rejected, as required
+make: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'

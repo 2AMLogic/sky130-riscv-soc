@@ -1,0 +1,35 @@
+{
+  "liberty": "/home/ubuntu/.ciel/ciel/sky130/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "proofs": [
+    {
+      "status": "proven",
+      "yosys_exit": 0,
+      "equiv_cells": 34,
+      "proven": 34,
+      "unproven": 0,
+      "module": "cve2_compressed_decoder",
+      "netlist": "build/soc_gate/echo/out/soc_top_synth.v",
+      "dir": "build/soc_gate/equiv/0_cve2_compressed_decoder"
+    },
+    {
+      "status": "proven",
+      "yosys_exit": 0,
+      "equiv_cells": 34,
+      "proven": 34,
+      "unproven": 0,
+      "module": "cve2_compressed_decoder",
+      "netlist": "build/soc_gate/gpio/out/soc_top_synth.v",
+      "dir": "build/soc_gate/equiv/1_cve2_compressed_decoder"
+    },
+    {
+      "status": "proven",
+      "yosys_exit": 0,
+      "equiv_cells": 34,
+      "proven": 34,
+      "unproven": 0,
+      "module": "cve2_compressed_decoder",
+      "netlist": "build/soc_gate/timer/out/soc_top_synth.v",
+      "dir": "build/soc_gate/equiv/2_cve2_compressed_decoder"
+    }
+  ]
+}

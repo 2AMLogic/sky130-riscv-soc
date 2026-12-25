@@ -1,0 +1,45 @@
+make: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/../scripts/synth-soc-gate.sh gpio
+klt   klayout-tools==0.9.2
+ok    fetched 32 CVE2 files @ d7f21568028a1114be663599bd42145dccf28928 into /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/cve2/upstream
++ sv2v -DSYNTHESIS -I vendor/lowrisc_ip/ip/prim/rtl -I rtl -I vendor/lowrisc_ip/dv/sv/dv_utils vendor/lowrisc_ip/ip/prim/rtl/prim_assert.sv rtl/cve2_pkg.sv vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv rtl/cve2_alu.sv rtl/cve2_clock_gate.sv rtl/cve2_compressed_decoder.sv rtl/cve2_controller.sv rtl/cve2_counter.sv rtl/cve2_cs_registers.sv rtl/cve2_csr.sv rtl/cve2_decoder.sv rtl/cve2_ex_block.sv rtl/cve2_fetch_fifo.sv rtl/cve2_id_stage.sv rtl/cve2_if_stage.sv rtl/cve2_load_store_unit.sv rtl/cve2_multdiv_fast.sv rtl/cve2_multdiv_slow.sv rtl/cve2_pmp.sv rtl/cve2_prefetch_buffer.sv rtl/cve2_register_file_ff.sv rtl/cve2_wb.sv rtl/cve2_core.sv rtl/cve2_top.sv --top cve2_top -w /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/cve2/cve2_top.v
+ok    icarus elaborates cve2_top
+ok    fetched 4 SRAM macro files @ ebfbf5775c8cd433ad38a4d825e46c2275231511 into /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/sram_macro
+synth gpio -> /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/soc_gate/gpio
+ok    build/soc_gate/gpio/out/soc_top_synth.v sha256 7ef28798828fc230601db39f9c114d4865d365db2766d4f7926e44ba9708613a
+SOC_GATE=1 make -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/cocotb.mk TESTDIR=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/tests/soc TOPLEVEL=soc_top MODULE=test_gpio VERILOG_SOURCES="/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/soc_gate/gpio/out/soc_top_synth.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v" COMPILE_ARGS="-DFUNCTIONAL -DUNIT_DELAY=#0" SIM_BUILD=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio/results.xml
+"make" -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/cocotb.mk /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio/results.xml
+make[2]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+mkdir -p /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio
+/home/ubuntu/.local/bin/iverilog -o /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio/sim.vvp -s soc_top -g2012 -DFUNCTIONAL -DUNIT_DELAY=#0  /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/build/soc_gate/gpio/out/soc_top_synth.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio/results.xml
+COCOTB_TEST_MODULES=test_gpio COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         /home/ubuntu/.local/bin/vvp -M /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification/sim_build/soc_gate_gpio/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798228519
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_gpio.gpio_toggle_and_readback (1/1)
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_READ0 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_READ1 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create MEM_WRITE0 via any registered implementation
+  4660.00ns INFO     cocotb.regression                  test_gpio.gpio_toggle_and_readback passed
+  4660.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_gpio.gpio_toggle_and_readback   PASS        4660.00           2.01       2318.21  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     4660.00           2.01       2316.52  **
+                                                        ********************************************************************************************
+make[2]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'
+make: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-333/verification'

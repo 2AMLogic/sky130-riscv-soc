@@ -1,0 +1,69 @@
+{
+  "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.9.2",
+    "klt_invocation": "uvx --from \"klayout-tools==0.9.2\" klt (scripts/synth-soc-gate.sh at KLT_SPEC, the default in verification/Makefile). NOT PIN_KLT: scripts/setup-env.sh pins 0.10.8 (since cab9dbf), but the committed netlist was synthesized by klt 0.9.2 (PR #205) and 0.10.8 maps the same inputs to a different netlist (compare_pinned_klt_0108.*). The host's own klt (0.10.12.dev16) was not used.",
+    "yosys": "0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159)",
+    "sv2v": "v0.0.13",
+    "iverilog": "13.0 (stable) (v13_0)",
+    "cocotb": "2.0.1",
+    "python": "3.12.4",
+    "host": "loom-crew-2 (shared AWS dispatch worker; load average 17-28 on 8 vCPUs during the runs; the four gate-level simulations ran two at a time)",
+    "pdk_std_cell_liberty": "sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib (the cell functions for the equivalence proof; not -lib)",
+    "cell_models": "sky130A/libs.ref/sky130_fd_sc_hd/verilog/{primitives.v,sky130_fd_sc_hd.v}, -DFUNCTIONAL -DUNIT_DELAY=#0 (zero delay)",
+    "sram_model": "verification/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v (the stand-in, not the pinned macro model)"
+  },
+  "command": "env -u TMPDIR make -C verification soc-gate-negative; env -u TMPDIR make -C verification soc-gate (soc-gate-banner, soc-gate-echo, soc-gate-gpio, soc-gate-timer; each non-banner target first runs scripts/synth-soc-gate.sh at KLT_SPEC=klayout-tools==0.9.2); env -u TMPDIR make -C verification soc-gate-compare (scripts/synth-soc-gate.sh banner echo gpio timer; tools/compare_netlists.py netlist/soc_top_synth.v build/soc_gate/banner/out/soc_top_synth.v; tools/compare_netlists.py --allow-differ boot_rom banner-scratch echo gpio timer; tools/prove_netlist_differences.py on the result, with the tt_025C_1v80 Liberty); env -u TMPDIR KLT_SPEC=klayout-tools==0.10.8 SOC_GATE_BUILD=build/soc_gate_klt0108 scripts/synth-soc-gate.sh banner and tools/compare_netlists.py against the committed netlist (the pin-drift control); make -C verification soc soc-negative boot xbar periph; python3 -I verification/tools/tests/test_compare_netlists.py; python3 -I verification/tools/tests/test_prove_netlist_differences.py",
+  "note": "Issue #333: the echo, GPIO and timer firmware tests run on gate-level netlists for the first time, each on a scratch netlist synthesized from the committed request with only SOC_ROM_HEX changed (scripts/synth-soc-gate.sh, under the git-ignored build/soc_gate/). The committed netlist netlist/soc_top_synth.v was not regenerated or modified: sha256 527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a before and after, attest/item1.json sha256 364b407da8c21f6ad9d0db6c8b287fae8602806592d100a35a761072483a4259 before and after. TMPDIR was unset for every synthesis (klt synthesize deadlocks in Yosys' abc pass under the loom-sandbox TMPDIR, as each earlier records/soc-synth provenance notes). Pre-route synthesis only, zero-delay cell models: no Fmax or timing claim.",
+  "committed_netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a",
+    "lines": 145390,
+    "changed_by_this_record": false
+  },
+  "scratch_netlists": {
+    "klt": "0.9.2",
+    "banner": {"sha256": "69de783e990b90c1214d9f6dc316fc5871c4d511c6623de1142aaf00010384a5", "lines": 145390, "instance_count": 27587, "area_um2": 222019.184, "sequential_area_um2": 70829.1808},
+    "echo": {"sha256": "afcda557f3da97d31c42032f4782ae8cd48b3321d5cd176417f48957244eab3c", "lines": 145632, "instance_count": 27616, "area_um2": 222258.1632, "sequential_area_um2": 70769.1232},
+    "gpio": {"sha256": "7ef28798828fc230601db39f9c114d4865d365db2766d4f7926e44ba9708613a", "lines": 145667, "instance_count": 27623, "area_um2": 222268.1728, "sequential_area_um2": 70799.152},
+    "timer": {"sha256": "6dc17ce8a896e354442b76206daabb8b049a926e64d0ba8030ac94cfcdffe068", "lines": 145999, "instance_count": 27672, "area_um2": 222523.4176, "sequential_area_um2": 70799.152}
+  },
+  "pin_drift_control": {
+    "klt": "0.10.8 (PIN_KLT at this commit)",
+    "banner_sha256": "c3618afea790e3786191c8a8ebf3fea5b3c484f92fb56ff0c32f0b2a9bda9473",
+    "reproduced_byte_for_byte_by_a_second_run": true,
+    "lines": 123836,
+    "instance_count": 22118,
+    "area_um2": 201490.7456,
+    "sequential_area_um2": 70829.1808,
+    "conb_1_cells": "1120 against 6197 in the committed netlist",
+    "modules_differing_from_committed": "32 of 39"
+  },
+  "per_module_comparison": {
+    "tool": "verification/tools/compare_netlists.py (declaration text, instance multiset by cell type and pin-to-net connections, instance order; the klt-0.9 sv2v scratch directory in 15 function-argument wire names normalised away)",
+    "control_scratch_banner_vs_committed": "40 of 40 modules identical",
+    "images_vs_scratch_banner": {
+      "boot_rom": "differs (expected): 158 -> 193 (echo), 200 (gpio), 249 (timer) cells; 32 -> 30 / 31 / 31 edfxtp_1 output-register flops, Yosys merging bits equal at every address",
+      "cve2_register_file_ff": "order-only (4257 -> 4257 instances, same multiset)",
+      "cve2_compressed_decoder": "differs: 271 -> 265 cells, re-mapped by ABC for every non-banner image (the three images carry the same re-mapped module); proven equivalent, see equivalence_check",
+      "other_36": "identical"
+    }
+  },
+  "equivalence_check": {
+    "tool": "verification/tools/prove_netlist_differences.py: Yosys read_liberty (tt_025C_1v80 functions) + equiv_make + flatten + equiv_simple -seq 5 + equiv_induct -seq 5 + equiv_status -assert; cell and auto-named wire names hidden first",
+    "result": "cve2_compressed_decoder: 34 of 34 $equiv cells proven (the module's 34 output bits), for banner-scratch against echo, gpio and timer",
+    "negative_control": "verification/tools/tests/test_prove_netlist_differences.py: a re-mapped y = a & b proven, the same cells wired to a & b -> a | b unproven (exit 1), a rewritten netlist refused by sha256, a missing module refused (exit 2), a module with a flop never passed (the Liberty gives sequential cells no function)",
+    "logs": ["equiv/cve2_compressed_decoder.equiv.log", "equiv/equiv.json", "equiv/prove.txt"]
+  },
+  "gate_level_regression": {
+    "banner": "PASS 1/1, 1476100 ns sim time, 556.83 s wall (committed netlist)",
+    "echo": "PASS 1/1, 36040 ns, 21.64 s",
+    "gpio": "PASS 1/1, 4660 ns, 2.01 s (D-SRAM words read from the stand-in's bank-0 mem)",
+    "timer": "PASS 1/1, 241440 ns, 133.28 s; mtime at programming 16, mtimecmp 1016, mtime at handler entry 1024 (latency 8), the RTL run's own values",
+    "negative": "SOC_PERTURB=1 banner on the committed netlist: AssertionError: transcript b'sky130-riscv-soc\\n' != golden b'rky130-riscv-soc\\n'; 1476100 ns, 608.25 s; rejected, as required",
+    "skipped": "none: TESTS=1 PASS=1 FAIL=0 SKIP=0 for each of the four; the test modules are the RTL ones, unchanged"
+  },
+  "rtl_regression": "make -C verification soc soc-negative boot xbar periph: banner, echo, gpio, timer 1/1 each, soc-negative rejected, boot 3/3, xbar 9/9, rst_sync 2/2, uart 11, gpio 7, timer 8, window decode 6; each firmware test ends at the same simulation time as its gate-level run",
+  "supersedes": null
+}

@@ -6,9 +6,14 @@
 #                                   interrupt (checked-in firmware/soc/*.hex; needs the
 #                                   same converted CVE2 as boot, no RISC-V compiler)
 #   make -C verification soc-negative  the banner test with one expected byte perturbed must fail
-#   make -C verification soc-gate   the banner test on the synthesized netlist
-#                                   (netlist/soc_top_synth.v) with sky130_fd_sc_hd cell models and
-#                                   the macro stand-in; transcript must equal the RTL one
+#   make -C verification soc-gate   the four firmware tests on gate-level netlists
+#                                   (banner on netlist/soc_top_synth.v, the others on
+#                                   scratch netlists from scripts/synth-soc-gate.sh) with
+#                                   sky130_fd_sc_hd cell models and the macro stand-in
+#   make -C verification soc-gate-negative  the banner test with one expected byte perturbed
+#                                   must fail on the committed netlist
+#   make -C verification soc-gate-compare   the scratch netlists against the committed one,
+#                                   module by module (Yosys proves any other difference)
 #   make -C verification boot       SoC top boots firmware/boot (needs build/cve2/cve2_top.v:
 #                                   scripts/fetch-cve2.sh && scripts/convert-cve2.sh)
 #   make -C verification archtest   ACT4 architecture tests on the SoC, one cocotb test per
@@ -124,24 +129,110 @@ soc-negative:
 	    echo "soc-negative: the perturbed transcript was accepted" >&2; exit 1; \
 	else grep -m1 'AssertionError' $(ROOT)/sim_build/soc-negative.log; echo "soc-negative: perturbed transcript rejected, as required"; fi
 
-# Post-synthesis regression (issue #35): the banner image is baked into the netlist at
-# synthesis (flow/soc/synth_request.json), so one test. Cell models: the PDK's
-# sky130_fd_sc_hd verilog (primitives.v + sky130_fd_sc_hd.v, FUNCTIONAL, zero delay);
-# SRAM macros: models/..._standin.v (the pinned macro model does not elaborate in Icarus).
+# Post-synthesis regression (issues #35, #333): every firmware test on a
+# gate-level netlist. banner runs on netlist/soc_top_synth.v, the committed
+# netlist, which carries the banner image from synthesis
+# (flow/soc/synth_request.json). The image is fixed at synthesis, so each other
+# image runs on a scratch netlist of its own: scripts/synth-soc-gate.sh runs the
+# same flow with only SOC_ROM_HEX changed and writes it under build/soc_gate/
+# <image>/ (git-ignored); the committed netlist, attest/ and evidence/ are not
+# touched. Cell models: the PDK's sky130_fd_sc_hd verilog (primitives.v +
+# sky130_fd_sc_hd.v, FUNCTIONAL, zero delay); SRAM macros: models/..._standin.v
+# (the pinned macro model does not elaborate in Icarus). The D-SRAM result block
+# is read out of the stand-in (tests/lib/soc_top_bench.py).
 # PDK_VERILOG overrides the cell-model directory (default: the ciel/volare install).
 PDK_VERILOG ?= $(or $(wildcard $(PDK_ROOT)/$(PDK)/libs.ref/sky130_fd_sc_hd/verilog),$(wildcard $(HOME)/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog))
-GATE_SRC := $(abspath $(ROOT)/../netlist/soc_top_synth.v) $(PDK_VERILOG)/primitives.v $(PDK_VERILOG)/sky130_fd_sc_hd.v $(ROOT)/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v
+GATE_MODELS := $(PDK_VERILOG)/primitives.v $(PDK_VERILOG)/sky130_fd_sc_hd.v $(ROOT)/models/sky130_sram_2kbyte_1rw1r_32x512_8_standin.v
+GATE_COMMITTED := $(abspath $(ROOT)/../netlist/soc_top_synth.v)
+GATE_BUILD ?= $(abspath $(ROOT)/../build/soc_gate)
+# The klt that synthesized the committed netlist (0.9.2, PR #205). PIN_KLT has
+# moved on since and maps these inputs to a different netlist, so the pinned klt
+# no longer reproduces the committed one; the scratch netlists must, since
+# soc-gate-compare holds them against it. Move this to PIN_KLT when the
+# committed netlist is regenerated with it.
+KLT_SPEC ?= klayout-tools==0.9.2
+export KLT_SPEC
+export SOC_GATE_BUILD := $(GATE_BUILD)
 
-.PHONY: soc-gate
-soc-gate:
-	$(CHECK_COCOTB)
-	@test -r $(PDK_VERILOG)/sky130_fd_sc_hd.v || { echo "sky130_fd_sc_hd verilog models not found (set PDK_VERILOG)" >&2; exit 1; }
-	@test -r $(abspath $(ROOT)/../netlist/soc_top_synth.v) || { echo "netlist missing: run scripts/synth-soc.sh" >&2; exit 1; }
-	SOC_GATE=1 $(MAKE) -f $(ROOT)/cocotb.mk \
-	    TESTDIR=$(ROOT)/tests/soc TOPLEVEL=soc_top MODULE=test_banner \
-	    VERILOG_SOURCES="$(GATE_SRC)" \
-	    COMPILE_ARGS="-DFUNCTIONAL -DUNIT_DELAY=#0" \
-	    SIM_BUILD=$(ROOT)/sim_build/soc_gate
+define CHECK_GATE
+$(CHECK_COCOTB)
+@test -r $(PDK_VERILOG)/sky130_fd_sc_hd.v || { echo "sky130_fd_sc_hd verilog models not found (set PDK_VERILOG)" >&2; exit 1; }
+endef
+
+# cocotb.mk on a gate-level netlist: $1 netlist, $2 image, $3 build suffix.
+define GATE_MAKE
+$(MAKE) -f $(ROOT)/cocotb.mk \
+    TESTDIR=$(ROOT)/tests/soc TOPLEVEL=soc_top MODULE=test_$(2) \
+    VERILOG_SOURCES="$(1) $(GATE_MODELS)" \
+    COMPILE_ARGS="-DFUNCTIONAL -DUNIT_DELAY=#0" \
+    SIM_BUILD=$(ROOT)/sim_build/soc_gate$(3)
+endef
+
+define GATE_RUN
+SOC_GATE=1 $(call GATE_MAKE,$(1),$2,$(3))
+endef
+
+.PHONY: soc-gate soc-gate-synth soc-gate-compare soc-gate-negative $(addprefix soc-gate-,$(SOC_TESTS))
+soc-gate: soc-gate-synth $(addprefix soc-gate-,$(SOC_TESTS))
+
+# One scratch netlist per image other than banner. One invocation, before any
+# simulation: the script re-fetches the pinned inputs under build/ in place, so
+# two at once race on them (a parallel `make -j soc-gate` is safe from here on,
+# each test compiling into its own sim_build).
+soc-gate-synth:
+	$(ROOT)/../scripts/synth-soc-gate.sh $(filter-out banner,$(SOC_TESTS))
+
+# soc-gate-<image>: test_<image> on the netlist that carries that image.
+$(addprefix soc-gate-,$(SOC_TESTS)): soc-gate-%:
+	$(CHECK_GATE)
+	@test -r $(if $(filter banner,$*),$(GATE_COMMITTED),$(GATE_BUILD)/$*/out/soc_top_synth.v) || \
+	    { echo "$(if $(filter banner,$*),netlist missing: run scripts/synth-soc.sh,scratch netlist missing: run make soc-gate-synth)" >&2; exit 1; }
+	$(call GATE_RUN,$(if $(filter banner,$*),$(GATE_COMMITTED),$(GATE_BUILD)/$*/out/soc_top_synth.v),$*,$(if $(filter banner,$*),,_$*))
+
+$(filter-out soc-gate-banner,$(addprefix soc-gate-,$(SOC_TESTS))): soc-gate-synth
+
+# The transcript comparison must be able to fail on a netlist too: the banner
+# test with SOC_PERTURB=1 (its expected first byte flipped, as soc-negative) has
+# to fail. It compiles the committed netlist (only compiles it: cocotb's sim
+# target re-runs unconditionally, so this does not go through soc-gate-banner)
+# into soc-gate-banner's sim_build and writes its own results file. The
+# rejection has to be the transcript assertion itself (`AssertionError:
+# transcript`, the tests' own message): any other failure -- a bench that cannot
+# reach the netlist, a simulator error -- fails the target instead of passing
+# for it.
+soc-gate-negative:
+	$(CHECK_GATE)
+	@test -r $(GATE_COMMITTED) || { echo "netlist missing: run scripts/synth-soc.sh" >&2; exit 1; }
+	$(call GATE_MAKE,$(GATE_COMMITTED),banner,) $(ROOT)/sim_build/soc_gate/sim.vvp
+	@mkdir -p $(ROOT)/sim_build/soc_gate_negative
+	@if SOC_GATE=1 SOC_PERTURB=1 $(call GATE_MAKE,$(GATE_COMMITTED),banner,) \
+	    COCOTB_RESULTS_FILE=$(ROOT)/sim_build/soc_gate_negative/results.xml \
+	    >$(ROOT)/sim_build/soc_gate_negative/soc-gate-negative.log 2>&1; then \
+	    echo "soc-gate-negative: the perturbed transcript was accepted" >&2; exit 1; \
+	else log=$(ROOT)/sim_build/soc_gate_negative/soc-gate-negative.log; \
+	    if grep -m1 'AssertionError: transcript' $$log; then echo "soc-gate-negative: perturbed transcript rejected, as required"; \
+	    else echo "soc-gate-negative: the run failed, but not on the transcript:" >&2; tail -n 15 $$log >&2; exit 1; fi; fi
+
+# The scratch netlists against the committed one, module by module
+# (tools/compare_netlists.py). Control first: the banner scratch netlist must
+# reproduce netlist/soc_top_synth.v in every module, which shows the scratch
+# flow itself changes nothing, so a difference in another image is the image's.
+# Then each other image against the banner scratch netlist (same klt, same
+# flow): boot_rom is where the image lives, so it may differ; every module that
+# differs elsewhere goes to Yosys equiv (tools/prove_netlist_differences.py),
+# and one left unproven fails the target. For these images ABC re-maps
+# cve2_compressed_decoder (record soc-synth, issue #333): not the same cells,
+# proven the same logic.
+soc-gate-compare:
+	$(ROOT)/../scripts/synth-soc-gate.sh $(SOC_TESTS)
+	rm -f $(GATE_BUILD)/compare.json
+	python3 -I $(ROOT)/tools/compare_netlists.py --json $(GATE_BUILD)/compare_banner.json \
+	    $(GATE_COMMITTED) $(GATE_BUILD)/banner/out/soc_top_synth.v
+	python3 -I $(ROOT)/tools/compare_netlists.py --allow-differ boot_rom \
+	    --json $(GATE_BUILD)/compare.json \
+	    $(GATE_BUILD)/banner/out/soc_top_synth.v $(foreach i,$(filter-out banner,$(SOC_TESTS)),$(GATE_BUILD)/$i/out/soc_top_synth.v) \
+	    || python3 -I $(ROOT)/tools/prove_netlist_differences.py $(GATE_BUILD)/compare.json \
+	        $(abspath $(PDK_VERILOG)/../lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
 
 # ACT4 architecture tests (issue #49): one cocotb test per self-checking image
 # riscv-arch-test selects for the SoC, each ending in ACT4's own pass/fail

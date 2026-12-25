@@ -1,0 +1,140 @@
+baseline netlist/soc_top_synth.v sha256 527458fbc1adf641… 40 modules
+
+build/soc_gate_klt0108/banner/out/soc_top_synth.v sha256 c3618afea790e378…  byte-identical: False  generator line identical: True
+  boot_rom                             identical
+  cve2_alu[RV32B]                      differs  instances 1880 -> 997
+      declaration lines only in baseline/other: [1029, 0]
+      instances only in baseline/other: [949, 66]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -883}
+  cve2_clock_gate                      differs  instances 4 -> 3
+      declaration lines only in baseline/other: [3, 0]
+      instances only in baseline/other: [1, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_compressed_decoder              differs  instances 271 -> 270
+      declaration lines only in baseline/other: [3, 0]
+      instances only in baseline/other: [1, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_controller                      differs  instances 422 -> 382
+      declaration lines only in baseline/other: [46, 0]
+      instances only in baseline/other: [40, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -40}
+  cve2_core[8518f471]                  differs  instances 41 -> 26
+      declaration lines only in baseline/other: [19, 0]
+      instances only in baseline/other: [15, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -15}
+  cve2_counter[111119ef]               differs  instances 371 -> 322
+      declaration lines only in baseline/other: [104, 2]
+      instances only in baseline/other: [97, 48]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -49}
+  cve2_counter[CounterW]               differs  instances 502 -> 501
+      declaration lines only in baseline/other: [68, 0]
+      instances only in baseline/other: [65, 64]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_counter[c16eccae]               differs  instances 474 -> 473
+      declaration lines only in baseline/other: [3, 0]
+      instances only in baseline/other: [1, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_counter[f6f02fd3]               differs  instances 406 -> 357
+      declaration lines only in baseline/other: [144, 2]
+      instances only in baseline/other: [137, 88]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -49}
+  cve2_cs_registers[eaa9894d]          differs  instances 5713 -> 2029
+      declaration lines only in baseline/other: [5615, 1535]
+      instances only in baseline/other: [5677, 1993]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -3684}
+  cve2_csr[1890c80d]                   differs  instances 41 -> 41
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[34601000]                   differs  instances 16 -> 16
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[85ba01ab]                   differs  instances 68 -> 68
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[88debaac]                   differs  instances 14 -> 14
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[9a435d8f]                   differs  instances 68 -> 68
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[bc034ef4]                   differs  instances 3 -> 3
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[dbbd118b]                   differs  instances 68 -> 68
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_csr[e299d0c0]                   differs  instances 7 -> 7
+      declaration lines only in baseline/other: [5, 3]
+      instances only in baseline/other: [7, 7]
+      cell-type delta (other - baseline): {}
+  cve2_csr[eccb28a0]                   differs  instances 3 -> 3
+      declaration lines only in baseline/other: [2, 0]
+      instances only in baseline/other: [1, 1]
+      cell-type delta (other - baseline): {}
+  cve2_decoder[2806d0a7]               differs  instances 257 -> 252
+      declaration lines only in baseline/other: [72, 4]
+      instances only in baseline/other: [54, 49]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -5}
+  cve2_ex_block[b3df05b8]              identical
+  cve2_fetch_fifo[NUM_REQS]            differs  instances 647 -> 646
+      declaration lines only in baseline/other: [5, 1]
+      instances only in baseline/other: [2, 1]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_id_stage[2806d0a7]              differs  instances 873 -> 807
+      declaration lines only in baseline/other: [325, 0]
+      instances only in baseline/other: [310, 244]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -66}
+  cve2_if_stage                        differs  instances 448 -> 447
+      declaration lines only in baseline/other: [3, 0]
+      instances only in baseline/other: [1, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_load_store_unit                 differs  instances 542 -> 539
+      declaration lines only in baseline/other: [9, 2]
+      instances only in baseline/other: [5, 2]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -3}
+  cve2_multdiv_fast[RV32M]             differs  instances 3375 -> 3369
+      declaration lines only in baseline/other: [25, 0]
+      instances only in baseline/other: [10, 4]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -6}
+  cve2_prefetch_buffer                 differs  instances 284 -> 282
+      declaration lines only in baseline/other: [6, 1]
+      instances only in baseline/other: [4, 2]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -2}
+  cve2_register_file_ff[2ec49592]      differs  instances 4257 -> 4192
+      declaration lines only in baseline/other: [103, 1]
+      instances only in baseline/other: [97, 32]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -65}
+  cve2_top[0cf35f83]                   differs  instances 9 -> 8
+      declaration lines only in baseline/other: [3, 0]
+      instances only in baseline/other: [1, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  cve2_wb                              identical
+  gpio                                 differs  instances 189 -> 189
+      declaration lines only in baseline/other: [25, 0]
+      instances only in baseline/other: [24, 24]
+      cell-type delta (other - baseline): {}
+  obi_xbar[9d5a3da8]                   differs  instances 294 -> 229
+      declaration lines only in baseline/other: [73, 0]
+      instances only in baseline/other: [66, 1]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -65}
+  rst_sync                             identical
+  soc_fabric[9d5a3da8]                 identical
+  soc_sram_i[AW,USE_P]                 identical
+  soc_top                              identical
+  timer                                differs  instances 1021 -> 884
+      declaration lines only in baseline/other: [151, 0]
+      instances only in baseline/other: [137, 0]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -137}
+  uart                                 differs  instances 517 -> 516
+      declaration lines only in baseline/other: [19, 0]
+      instances only in baseline/other: [17, 16]
+      cell-type delta (other - baseline): {'sky130_fd_sc_hd__conb_1': -1}
+  39 modules: 32 differs, 7 identical
+  FAILED: cve2_alu[RV32B], cve2_clock_gate, cve2_compressed_decoder, cve2_controller, cve2_core[8518f471], cve2_counter[111119ef], cve2_counter[CounterW], cve2_counter[c16eccae], cve2_counter[f6f02fd3], cve2_cs_registers[eaa9894d], cve2_csr[1890c80d], cve2_csr[34601000], cve2_csr[85ba01ab], cve2_csr[88debaac], cve2_csr[9a435d8f], cve2_csr[bc034ef4], cve2_csr[dbbd118b], cve2_csr[e299d0c0], cve2_csr[eccb28a0], cve2_decoder[2806d0a7], cve2_fetch_fifo[NUM_REQS], cve2_id_stage[2806d0a7], cve2_if_stage, cve2_load_store_unit, cve2_multdiv_fast[RV32M], cve2_prefetch_buffer, cve2_register_file_ff[2ec49592], cve2_top[0cf35f83], gpio, obi_xbar[9d5a3da8], timer, uart differ outside --allow-differ

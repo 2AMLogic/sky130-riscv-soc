@@ -1,0 +1,4 @@
+build/soc_gate/echo/out/soc_top_synth.v: cve2_compressed_decoder differs in text, proven equivalent: 34 of 34 $equiv cells proven (build/soc_gate/equiv/0_cve2_compressed_decoder/equiv.log)
+build/soc_gate/gpio/out/soc_top_synth.v: cve2_compressed_decoder differs in text, proven equivalent: 34 of 34 $equiv cells proven (build/soc_gate/equiv/1_cve2_compressed_decoder/equiv.log)
+build/soc_gate/timer/out/soc_top_synth.v: cve2_compressed_decoder differs in text, proven equivalent: 34 of 34 $equiv cells proven (build/soc_gate/equiv/2_cve2_compressed_decoder/equiv.log)
+prove exit=0

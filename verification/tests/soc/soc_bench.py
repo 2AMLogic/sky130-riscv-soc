@@ -9,9 +9,12 @@ the clock, the reset sequence, the D-SRAM result block and its preload, stated
 once there and shared with verification/tests/boot -- plus the UART codecs
 below, which are this testbench's own.
 
-Set SOC_GATE=1 when the DUT is the synthesized netlist (make -C verification
-soc-gate): the D-SRAM is then the macro stand-in, not soc_sram_i.mem, so the
-RTL-only memory peeks are skipped; only tests that decode the UART (banner) run.
+Set SOC_GATE=1 when the DUT is a synthesized netlist (make -C verification
+soc-gate): the D-SRAM is then the macro stand-in, not soc_sram_i.mem, and
+soc_top_bench.SocTop reads the result block out of the stand-in instead. Every
+test runs on a netlist as on RTL: each one on the netlist that carries its ROM
+image (banner: netlist/soc_top_synth.v; the others: a scratch netlist per
+image, scripts/synth-soc-gate.sh), because the image is fixed at synthesis.
 
 Set SOC_PERTURB=1 to flip one byte of every expected transcript; the tests
 must then fail (make -C verification soc-negative checks that).

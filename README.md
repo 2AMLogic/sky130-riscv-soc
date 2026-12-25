@@ -14,9 +14,9 @@ The SoC RTL (`rtl/`), the checked-in firmware and its cocotb testbenches
 the RTL in simulation, and the banner test passes again on the synthesized
 netlist. Place-and-route has not completed — the recorded runs reach global
 routing and fail there (`verification/records/soc-pnr/`) — so there is no
-routed layout. One pre-route, netlist-level static timing estimate at
-`tt_025C_1v80` is recorded
-([record](verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/)); it
+routed layout. A pre-route, netlist-level static timing estimate at the three
+standard-cell corners, with the SRAM macro held at its typical view, is recorded
+([record](verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/)); it
 has no placement, no clock tree, no routing and no extraction, and it is not
 signoff timing. **No signoff timing and no Fmax is claimed here.**
 
@@ -108,12 +108,12 @@ also been synthesized ahead of that rung
 ([record](verification/records/soc-synth/20261126T082834Z-69d441b/), and the
 banner test passes on the netlist), but the *next* rung is "synthesized with
 timing met at the target" — timing met at the slow corner `ss_100C_1v60`. The
-only timing run recorded is a pre-route, netlist-level estimate at
-`tt_025C_1v80`
-([record](verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/)):
-neither `ss_100C_1v60` nor `ff_n40C_1v95` was analysed, and the pinned SRAM
-macro has no Liberty view at either. That rung is therefore not reached and no
-Fmax is claimed.
+timing recorded is a pre-route, netlist-level estimate
+([record](verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/)):
+at `ss_100C_1v60` register-to-register logic does not meet 20 ns (it does meet
+the 40 ns fallback period), and the pinned SRAM macro has no Liberty view at
+either `ss_100C_1v60` or `ff_n40C_1v95`. That rung is therefore not reached and
+no Fmax is claimed.
 
 What each unmet signoff item is waiting on, and the order the remaining work is
 planned in: [`docs/ROADMAP.md`](docs/ROADMAP.md).

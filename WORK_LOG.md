@@ -11,6 +11,8 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-24
 
+- **PR #332**: refactor: share the LEF, margin and region-table helpers of the pnr analysis scripts
+- **Issue #331** (closed): Deduplicate the LEF, margin and region-table helpers copied across the place-and-route analysis scripts
 - **PR #329**: feat: record the soc_top place-and-route run at placement_density 0.35: global route 166 to 0
 - **PR #328**: chore(loom): resync installed Loom to v0.20.176
 - **Issue #325** (closed): Friction: klt tapcell places cells inside the macros[].keepout placement blockages klt writes
@@ -275,9 +277,4 @@ Maintained by the Loom Guide role.
 - **Issue #41** (closed): T1 item 6 (Monte Carlo): record "not applicable" as a hash-bound statement covering every spec/soc.md row
 - **PR #53**: feat: bank 2 KB sky130 SRAM macros behind SOC_SRAM_MACRO, record row 8a and die budget
 - **Issue #36** (closed): T1 item 2 (Layout): settle SRAM macro organisation (spec row 8a) and die budget, instantiate the macros
-
-### 2026-10-25
-
-- **PR #31**: refactor(verification): retire placeholder smoke DUT, run xbar tests in CI
-- **Issue #30** (closed): Retire placeholder smoke DUT: CI and npm test simulate nothing of the SoC
 

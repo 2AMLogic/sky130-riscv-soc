@@ -1,0 +1,29 @@
+{
+  "commit": "0b0c472ae2a492d321d03834f267e3b3d18cce4c",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.10.8",
+    "openroad": "26Q3-1510-g6cb3f2b704",
+    "klayout": "0.30.14",
+    "host": "loom-worker (AWS dispatch worker)"
+  },
+  "command": "scripts/fetch-sram-macro.sh; mkdir -p build/control && git show 49e2709:netlist/soc_top_synth.v > build/control/soc_top_synth.v; for n in sta_20ns sta_40ns control_oldnetlist_tt_20ns; do PDK=sky130A PDK_ROOT=$HOME/.ciel uvx --from klayout-tools==0.10.8 klt sta verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/${n}_request.json --format json > verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/${n}_response.json; done; PDK_ROOT=$HOME/.ciel python3 verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/split_paths.py",
+  "note": "commit is the base the run was made on; this record was uncommitted when the run was made. Pre-route netlist-level estimate only -- see README.md.",
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "control_netlist": {
+    "file": "git show 49e2709:netlist/soc_top_synth.v",
+    "sha256": "0e03ac74ce0f93691735437e96d910f56cb9bf5d789082ed83a0b72c7d4403c0"
+  },
+  "pinned_inputs": {
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_liberty_sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba",
+    "stdcell_liberty_sha256": {
+      "sky130_fd_sc_hd__tt_025C_1v80": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+      "sky130_fd_sc_hd__ss_100C_1v60": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361",
+      "sky130_fd_sc_hd__ff_n40C_1v95": "fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139"
+    }
+  }
+}

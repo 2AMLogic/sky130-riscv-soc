@@ -55,14 +55,16 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   instead of 0.45 and nothing else changed (operator ruling r49-w04,
   `verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow
   after 11 of 50 iterations; its detailed routing had not finished when its record was closed.
-- **Timing.** One pre-route, netlist-level estimate exists
-  (`verification/records/soc-sta-preroute/20261113T092526Z-33ebe33/`, `klt sta` on the
-  synthesized netlist at `tt_025C_1v80`, 20 ns): every data path closes with at least
-  +5.46 ns of slack, so the multiplier and the counters are not the limiter; the only
-  failing checks are asynchronous recovery on an unbuffered reset net, a netlist artifact
-  that placement resolves. **No Fmax is claimed.** It has no placement, no clock tree, no
-  routing and no extraction, it is at the typical corner rather than the slow one, and it is
-  not signoff timing and not item 5 evidence. Post-route timing at `ss_100C_1v60` still
+- **Timing.** A pre-route, netlist-level estimate of the current netlist at three standard-cell
+  corners
+  ([`verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/`](../verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/README.md),
+  `klt sta`, SRAM macro held at `TT_1p8V_25C`): at `ss_100C_1v60` register-to-register logic
+  misses 20 ns by 6.079 ns and meets the 40 ns (25 MHz) fallback period by +13.921 ns. The worst
+  paths are in the core, ending in the performance counters, not in the multiplier or the fabric.
+  At `tt_025C_1v80` and `ff_n40C_1v95` every group except reset recovery meets 20 ns. Reset
+  recovery fails at all three corners on the unbuffered reset net and is reported separately.
+  **No Fmax is claimed.** It has no placement, no clock tree, no routing and no extraction, and
+  it is not signoff timing and not item 5 evidence. Post-route timing at `ss_100C_1v60` still
   waits on #37 and #50.
 
 ## Now

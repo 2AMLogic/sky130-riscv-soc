@@ -1,0 +1,1881 @@
+===== tt_025C_1v80 20.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	7.060069	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_reg_to_reg	hold	0.338007	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	macro_launched	setup	6.514289	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D
+GROUP	macro_launched	hold	10.909986	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D
+GROUP	macro_captured	setup	8.561613	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1
+GROUP	macro_captured	hold	0.746094	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/csb1
+GROUP	latch_setup_hold	setup	4.602293	latch setup	u_fabric/u_timer/_1584_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	0.709875	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	9.633870	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.230099	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-65.788498	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	38.444511	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	8.037055	setup	u_core/u_cve2_core/if_stage_i/_707_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_through_multdiv	hold	0.470032	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D
+GROUP	logic_core_to_core	setup	7.060069	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_core_to_core	hold	0.338007	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	9.738892	setup	u_fabric/u_timer/_1584_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_fabric_to_fabric	hold	0.338007	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	logic_core_to_fabric	setup	7.494375	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_core_to_fabric	hold	0.703691	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	9.729237	setup	u_fabric/u_timer/_1584_/Q	u_core/u_cve2_core/load_store_unit_i/_899_/D
+GROUP	logic_fabric_to_core	hold	0.524381	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1584_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1584_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.4042    0.4042 v u_fabric/u_timer/_1584_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.1662    0.5704 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.3561    0.9265 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.3625    1.2890 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.3548    1.6437 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.1192    1.7630 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0870    1.8500 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.3491    2.1991 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.1199    2.3190 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0502    2.3692 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0701    2.4393 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1253    2.5647 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.2511    2.8158 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.0819    2.8977 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.1333    3.0310 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0950    3.1260 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0732    3.1992 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.0889    3.2880 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.0797    3.3677 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.1074    3.4751 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.0738    3.5489 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.0812    3.6301 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.1441    3.7742 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   0.4791    4.2532 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.3873    4.6406 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.3047    4.9453 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.1622    5.1075 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.0682    5.1756 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.2186    5.3942 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0035    5.3977 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+             5.3977   data arrival time
+
+  10.0000   10.0000   clock clk_i (fall edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   0.0000   10.0000   time borrowed from endpoint
+            10.0000   data required time
+-------------------------------------------------------------
+            10.0000   data required time
+            -5.3977   data arrival time
+-------------------------------------------------------------
+             4.6023   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      10.0000
+library setup time                     -0.1215
+----------------------------------------------
+max time borrow                         9.8785
+actual time borrow                      0.0000
+----------------------------------------------
+
+
+LATCH_END
+
+===== ss_100C_1v60 20.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	-6.078960	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_reg_to_reg	hold	0.683853	hold	u_fabric/u_uart/_877_/Q	u_fabric/u_uart/_878_/D
+GROUP	macro_launched	setup	3.196412	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_launched	hold	11.428010	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	setup	-2.822594	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	hold	1.435056	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	latch_setup_hold	setup	0.000000	latch setup	u_fabric/u_timer/_1543_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	1.398841	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	7.843162	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.461603	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-115.719086	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	57.819263	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	-3.580619	setup	u_core/u_cve2_core/if_stage_i/_705_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_through_multdiv	hold	0.941519	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/D
+GROUP	logic_core_to_core	setup	-6.078960	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_core_to_core	hold	0.686235	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	-1.529530	setup	u_fabric/u_timer/_1543_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_fabric_to_fabric	hold	0.683853	hold	u_fabric/u_uart/_877_/Q	u_fabric/u_uart/_878_/D
+GROUP	logic_core_to_fabric	setup	-5.079398	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_core_to_fabric	hold	1.410857	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	-1.404187	setup	u_fabric/u_timer/_1543_/Q	u_core/u_cve2_core/load_store_unit_i/_895_/D
+GROUP	logic_fabric_to_core	hold	1.035945	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+PATH_BEGIN	1	-6.078960	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06585_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1885    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06585_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1885    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1928    0.3349   23.3502 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3524 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5658 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5683 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0199 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0216 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3871 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3893 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7839 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7876 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7876   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7876   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0790   slack (VIOLATED)
+
+
+PATH_END	1
+PATH_BEGIN	2	-6.070940	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06589_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1712    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06589_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1712    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1928    0.3269   23.3422 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3444 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5578 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5603 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0119 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0136 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3791 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3813 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7758 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7796 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7796   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[4].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7796   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0709   slack (VIOLATED)
+
+
+PATH_END	2
+PATH_BEGIN	3	-6.067536	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06587_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1638    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06587_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1639    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1928    0.3235   23.3388 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3410 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5544 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5569 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0085 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0101 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3757 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3779 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7724 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7762 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7762   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[6].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7762   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0675   slack (VIOLATED)
+
+
+PATH_END	3
+PATH_BEGIN	4	-6.066227	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06593_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1610    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06593_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1610    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1927    0.3222   23.3375 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3397 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5531 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5556 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0072 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0088 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3744 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3766 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7711 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7749 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7749   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[0].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7749   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0662   slack (VIOLATED)
+
+
+PATH_END	4
+PATH_BEGIN	5	-6.059315	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06592_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1461    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06592_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1461    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1927    0.3153   23.3306 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1927    0.0022   23.3328 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5462 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5487 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0003 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0019 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3675 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3697 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7642 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7680 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7680   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7680   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0593   slack (VIOLATED)
+
+
+PATH_END	5
+PATH_BEGIN	6	-6.059315	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06591_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1461    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06591_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1461    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1927    0.3153   23.3306 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1927    0.0022   23.3328 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5462 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5487 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0003 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0019 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3675 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3697 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7642 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7680 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7680   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[2].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7680   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0593   slack (VIOLATED)
+
+
+PATH_END	6
+PATH_BEGIN	7	-6.059315	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06590_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1461    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06590_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1461    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1927    0.3153   23.3306 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1927    0.0022   23.3328 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5462 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5487 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0003 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0019 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3675 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3697 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7642 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7680 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7680   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7680   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0593   slack (VIOLATED)
+
+
+PATH_END	7
+PATH_BEGIN	8	-6.059315	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_631_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_631_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06588_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1461    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06588_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1461    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1927    0.3153   23.3306 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1927    0.0022   23.3328 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5462 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5487 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0003 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0019 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3675 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0022   25.3697 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_517_/A2 (sky130_fd_sc_hd__o21a_1)
+     1    0.0022    0.0607    0.3946   25.7642 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_517_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0608    0.0037   25.7680 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_631_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7680   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[5].gen_imp.mcounters_variable_i/_631_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.2914   19.7086   library setup time
+                                       19.7086   data required time
+-------------------------------------------------------------------------------------
+                                       19.7086   data required time
+                                      -25.7680   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0593   slack (VIOLATED)
+
+
+PATH_END	8
+PATH_BEGIN	9	-6.043816	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_629_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_629_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06585_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1885    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06585_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1885    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1928    0.3349   23.3502 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3524 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5658 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5683 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0199 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0216 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3871 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0021   25.3892 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_524_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0028    0.1536    0.2242   25.6135 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_524_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1536    0.0048   25.6182 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_525_/B1 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0022    0.1417    0.0967   25.7149 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_525_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1417    0.0038   25.7187 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_629_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7187   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_629_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.3251   19.6749   library setup time
+                                       19.6749   data required time
+-------------------------------------------------------------------------------------
+                                       19.6749   data required time
+                                      -25.7187   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0438   slack (VIOLATED)
+
+
+PATH_END	9
+PATH_BEGIN	10	-6.043816	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_630_/D
+Startpoint: u_core/u_cve2_core/if_stage_i/_716_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_630_
+          (rising edge-triggered flip-flop clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk_i (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ u_core/u_cve2_core/if_stage_i/_716_/CLK (sky130_fd_sc_hd__dfrtp_1)
+    88    0.2051    1.8568    2.0695    2.0695 v u_core/u_cve2_core/if_stage_i/_716_/Q (sky130_fd_sc_hd__dfrtp_1)
+                    1.8568    0.0015    2.0711 v u_core/u_cve2_core/id_stage_i/decoder_i/_274_/B (sky130_fd_sc_hd__nor2_1)
+     4    0.0106    0.6181    0.9019    2.9729 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_274_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.6181    0.0032    2.9761 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_275_/B (sky130_fd_sc_hd__nand2_1)
+     3    0.0076    0.1903    0.3519    3.3280 v u_core/u_cve2_core/id_stage_i/decoder_i/_275_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1903    0.0030    3.3310 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/C (sky130_fd_sc_hd__or4_4)
+     3    0.0094    0.1725    1.0269    4.3579 v u_core/u_cve2_core/id_stage_i/decoder_i/_277_/X (sky130_fd_sc_hd__or4_4)
+                    0.1725    0.0054    4.3633 v u_core/u_cve2_core/id_stage_i/decoder_i/_284_/B1 (sky130_fd_sc_hd__o21ai_2)
+     2    0.0080    0.2191    0.1562    4.5196 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_284_/Y (sky130_fd_sc_hd__o21ai_2)
+                    0.2194    0.0064    4.5259 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/A1 (sky130_fd_sc_hd__o211a_4)
+     3    0.0079    0.0874    0.4033    4.9292 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_301_/X (sky130_fd_sc_hd__o211a_4)
+                    0.0874    0.0031    4.9323 ^ u_core/u_cve2_core/id_stage_i/decoder_i/_304_/B1 (sky130_fd_sc_hd__o2111ai_1)
+    10    0.0218    0.7295    0.6769    5.6092 v u_core/u_cve2_core/id_stage_i/decoder_i/_304_/Y (sky130_fd_sc_hd__o2111ai_1)
+                    0.7295    0.0021    5.6113 v u_core/u_cve2_core/ex_block_i/alu_i/_1822_/D (sky130_fd_sc_hd__nand4bb_1)
+     3    0.0164    0.3728    0.6158    6.2270 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1822_/Y (sky130_fd_sc_hd__nand4bb_1)
+                    0.3729    0.0056    6.2327 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1824_/B1 (sky130_fd_sc_hd__o22ai_2)
+     2    0.0087    0.1638    0.2880    6.5206 v u_core/u_cve2_core/ex_block_i/alu_i/_1824_/Y (sky130_fd_sc_hd__o22ai_2)
+                    0.1639    0.0051    6.5258 v u_core/u_cve2_core/ex_block_i/alu_i/_1829_/C (sky130_fd_sc_hd__nor4_2)
+     6    0.0208    0.9052    0.8546    7.3804 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1829_/Y (sky130_fd_sc_hd__nor4_2)
+                    0.9052    0.0027    7.3831 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1883_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0042    0.1748    0.3542    7.7374 v u_core/u_cve2_core/ex_block_i/alu_i/_1883_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1748    0.0019    7.7393 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/A (sky130_fd_sc_hd__and3_1)
+     3    0.0086    0.1188    0.3898    8.1291 v u_core/u_cve2_core/ex_block_i/alu_i/_1886_/X (sky130_fd_sc_hd__and3_1)
+                    0.1191    0.0053    8.1343 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/A2 (sky130_fd_sc_hd__o21ba_4)
+     3    0.0115    0.0744    0.3865    8.5209 v u_core/u_cve2_core/ex_block_i/alu_i/_1888_/X (sky130_fd_sc_hd__o21ba_4)
+                    0.0751    0.0053    8.5262 v u_core/u_cve2_core/ex_block_i/alu_i/_1895_/A1 (sky130_fd_sc_hd__o211ai_2)
+     1    0.0028    0.1747    0.2406    8.7668 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1895_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.1748    0.0048    8.7716 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1897_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0083    0.2432    0.3097    9.0813 v u_core/u_cve2_core/ex_block_i/alu_i/_1897_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2434    0.0045    9.0858 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/C (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7402    9.8260 v u_core/u_cve2_core/ex_block_i/alu_i/_1898_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053    9.8313 v u_core/u_cve2_core/ex_block_i/alu_i/_1907_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   10.2004 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1907_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   10.2062 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1910_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2521    0.3422   10.5483 v u_core/u_cve2_core/ex_block_i/alu_i/_1910_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2521    0.0052   10.5536 v u_core/u_cve2_core/ex_block_i/alu_i/_1913_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0101    0.5019    0.5463   11.0999 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1913_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.5019    0.0058   11.1057 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1952_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2522    0.4082   11.5139 v u_core/u_cve2_core/ex_block_i/alu_i/_1952_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2522    0.0052   11.5191 v u_core/u_cve2_core/ex_block_i/alu_i/_1954_/A3 (sky130_fd_sc_hd__o311ai_2)
+     2    0.0053    0.3847    0.4479   11.9670 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1954_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.3847    0.0032   11.9702 ^ u_core/u_cve2_core/ex_block_i/alu_i/_1956_/A3 (sky130_fd_sc_hd__a31oi_1)
+     2    0.0078    0.2403    0.3710   12.3413 v u_core/u_cve2_core/ex_block_i/alu_i/_1956_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2405    0.0040   12.3452 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/A (sky130_fd_sc_hd__maj3_2)
+     3    0.0114    0.1544    0.7668   13.1120 v u_core/u_cve2_core/ex_block_i/alu_i/_2023_/X (sky130_fd_sc_hd__maj3_2)
+                    0.1547    0.0053   13.1173 v u_core/u_cve2_core/ex_block_i/alu_i/_2031_/A1 (sky130_fd_sc_hd__o211ai_2)
+     3    0.0101    0.2897    0.3691   13.4864 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2031_/Y (sky130_fd_sc_hd__o211ai_2)
+                    0.2897    0.0058   13.4922 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2033_/A3 (sky130_fd_sc_hd__a311oi_2)
+     3    0.0094    0.2322    0.3422   13.8343 v u_core/u_cve2_core/ex_block_i/alu_i/_2033_/Y (sky130_fd_sc_hd__a311oi_2)
+                    0.2322    0.0052   13.8396 v u_core/u_cve2_core/ex_block_i/alu_i/_2035_/A3 (sky130_fd_sc_hd__o311ai_2)
+     3    0.0080    0.4493    0.4950   14.3345 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2035_/Y (sky130_fd_sc_hd__o311ai_2)
+                    0.4493    0.0032   14.3377 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2114_/A3 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0046    0.1850    0.3370   14.6748 v u_core/u_cve2_core/ex_block_i/alu_i/_2114_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1855    0.0080   14.6828 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/A (sky130_fd_sc_hd__xnor2_1)
+    10    0.0223    0.3900    0.4913   15.1741 v u_core/u_cve2_core/ex_block_i/alu_i/_2116_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3901    0.0015   15.1755 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/B (sky130_fd_sc_hd__or3_2)
+     1    0.0026    0.1606    1.1538   16.3293 v u_core/u_cve2_core/ex_block_i/alu_i/_2681_/X (sky130_fd_sc_hd__or3_2)
+                    0.1606    0.0046   16.3339 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/C (sky130_fd_sc_hd__or4_4)
+     1    0.0084    0.1719    1.0105   17.3443 v u_core/u_cve2_core/ex_block_i/alu_i/_2690_/X (sky130_fd_sc_hd__or4_4)
+                    0.1723    0.0145   17.3589 v u_core/u_cve2_core/ex_block_i/alu_i/_2691_/B1 (sky130_fd_sc_hd__a2111oi_4)
+     1    0.0028    0.3648    0.5454   17.9043 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2691_/Y (sky130_fd_sc_hd__a2111oi_4)
+                    0.3648    0.0048   17.9090 ^ u_core/u_cve2_core/ex_block_i/alu_i/_2692_/B1 (sky130_fd_sc_hd__o211ai_1)
+     2    0.0072    0.2527    0.3688   18.2779 v u_core/u_cve2_core/ex_block_i/alu_i/_2692_/Y (sky130_fd_sc_hd__o211ai_1)
+                    0.2530    0.0057   18.2836 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.0025    0.1127    0.2930   18.5766 v u_core/u_cve2_core/ex_block_i/alu_i/_2715_/Y (sky130_fd_sc_hd__mux2i_1)
+                    0.1128    0.0044   18.5810 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/C1 (sky130_fd_sc_hd__a211o_1)
+     4    0.0087    0.1379    0.5043   19.0852 v u_core/u_cve2_core/ex_block_i/alu_i/_2716_/X (sky130_fd_sc_hd__a211o_1)
+                    0.1380    0.0030   19.0883 v u_core/u_cve2_core/id_stage_i/_1029_/A1 (sky130_fd_sc_hd__a32o_1)
+     1    0.0026    0.0708    0.4170   19.5053 v u_core/u_cve2_core/id_stage_i/_1029_/X (sky130_fd_sc_hd__a32o_1)
+                    0.0710    0.0045   19.5098 v u_core/u_cve2_core/id_stage_i/_1034_/B1 (sky130_fd_sc_hd__a211o_2)
+     5    0.0165    0.1567    0.6627   20.1725 v u_core/u_cve2_core/id_stage_i/_1034_/X (sky130_fd_sc_hd__a211o_2)
+                    0.1576    0.0104   20.1829 v u_core/u_cve2_core/id_stage_i/_1037_/D (sky130_fd_sc_hd__nor4_4)
+     2    0.0046    0.3312    0.2598   20.4427 ^ u_core/u_cve2_core/id_stage_i/_1037_/Y (sky130_fd_sc_hd__nor4_4)
+                    0.3312    0.0023   20.4450 ^ u_core/u_cve2_core/cs_registers_i/_06548_/B1 (sky130_fd_sc_hd__o21ai_0)
+     5    0.0126    0.4515    0.4490   20.8940 v u_core/u_cve2_core/cs_registers_i/_06548_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.4515    0.0020   20.8960 v u_core/u_cve2_core/cs_registers_i/_06582_/B (sky130_fd_sc_hd__or2_1)
+     5    0.0100    0.1611    0.6966   21.5926 v u_core/u_cve2_core/cs_registers_i/_06582_/X (sky130_fd_sc_hd__or2_1)
+                    0.1611    0.0019   21.5945 v u_core/u_cve2_core/cs_registers_i/_06583_/C (sky130_fd_sc_hd__or3_1)
+     3    0.0071    0.1808    0.8123   22.4068 v u_core/u_cve2_core/cs_registers_i/_06583_/X (sky130_fd_sc_hd__or3_1)
+                    0.1808    0.0027   22.4095 v u_core/u_cve2_core/cs_registers_i/_06584_/A (sky130_fd_sc_hd__clkbuf_1)
+    10    0.0239    0.2763    0.3852   22.7946 v u_core/u_cve2_core/cs_registers_i/_06584_/X (sky130_fd_sc_hd__clkbuf_1)
+                    0.2763    0.0021   22.7967 v u_core/u_cve2_core/cs_registers_i/_06585_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0026    0.1885    0.2141   23.0108 ^ u_core/u_cve2_core/cs_registers_i/_06585_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1885    0.0045   23.0154 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/A (sky130_fd_sc_hd__clkbuf_2)
+    10    0.0217    0.1928    0.3349   23.3502 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_366_/X (sky130_fd_sc_hd__clkbuf_2)
+                    0.1928    0.0022   23.3524 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/A (sky130_fd_sc_hd__inv_1)
+     7    0.0167    0.1556    0.2134   23.5658 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_387_/Y (sky130_fd_sc_hd__inv_1)
+                    0.1557    0.0025   23.5683 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/A1 (sky130_fd_sc_hd__a21o_2)
+     7    0.0163    0.1205    0.4516   24.0199 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_500_/X (sky130_fd_sc_hd__a21o_2)
+                    0.1205    0.0017   24.0216 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/A (sky130_fd_sc_hd__dlygate4sd3_1)
+    10    0.0248    0.2964    1.3656   25.3871 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_501_/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2965    0.0021   25.3892 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_520_/B (sky130_fd_sc_hd__nor2_1)
+     1    0.0028    0.1536    0.2242   25.6135 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_520_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.1536    0.0048   25.6182 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_521_/B1 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0022    0.1417    0.0967   25.7149 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_521_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1417    0.0038   25.7187 v u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_630_/D (sky130_fd_sc_hd__dfrtp_1)
+                                       25.7187   data arrival time
+
+                    0.0000   20.0000   20.0000   clock clk_i (rise edge)
+                              0.0000   20.0000   clock network delay (ideal)
+                              0.0000   20.0000   clock reconvergence pessimism
+                                       20.0000 ^ u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_630_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                             -0.3251   19.6749   library setup time
+                                       19.6749   data required time
+-------------------------------------------------------------------------------------
+                                       19.6749   data required time
+                                      -25.7187   data arrival time
+-------------------------------------------------------------------------------------
+                                       -6.0438   slack (VIOLATED)
+
+
+PATH_END	10
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1543_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1543_/CLK (sky130_fd_sc_hd__dfstp_2)
+   1.1238    1.1238 ^ u_fabric/u_timer/_1543_/Q (sky130_fd_sc_hd__dfstp_2)
+   0.1264    1.2503 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.7812    2.0314 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.7959    2.8273 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.7842    3.6115 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.2105    3.8220 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1859    4.0079 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.7699    4.7778 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.2114    4.9893 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1041    5.0934 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1275    5.2209 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2879    5.5087 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.4449    5.9537 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.1875    6.1411 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.2369    6.3780 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.1885    6.5665 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1282    6.6947 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.2040    6.8987 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.1507    7.0494 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.2485    7.2979 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.1453    7.4432 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1987    7.6419 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.3270    7.9689 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   1.1357    9.1046 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.9514   10.0560 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.7044   10.7604 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.2893   11.0497 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.1665   11.2162 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.4870   11.7032 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0034   11.7065 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+            11.7065   data arrival time
+
+  10.0000   10.0000   clock clk_i (fall edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   1.7065   11.7065   time borrowed from endpoint
+            11.7065   data required time
+-------------------------------------------------------------
+            11.7065   data required time
+           -11.7065   data arrival time
+-------------------------------------------------------------
+             0.0000   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      10.0000
+library setup time                     -0.2559
+----------------------------------------------
+max time borrow                         9.7441
+actual time borrow                      1.7065
+----------------------------------------------
+
+
+LATCH_END
+
+===== ff_n40C_1v95 20.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	12.003464	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_reg_to_reg	hold	0.209713	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	macro_launched	setup	7.867338	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_launched	hold	10.721017	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	setup	12.854834	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	hold	0.486175	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	latch_setup_hold	setup	7.055032	latch setup	u_fabric/u_timer/_1584_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	0.456069	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	9.770069	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.146188	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-39.408653	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	31.465071	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	12.554829	setup	u_core/u_cve2_core/if_stage_i/_707_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_through_multdiv	hold	0.293632	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D
+GROUP	logic_core_to_core	setup	12.003464	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_core_to_core	hold	0.209713	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	13.993226	setup	u_fabric/u_timer/_1584_/Q	u_fabric/u_rom/_279_/D
+GROUP	logic_fabric_to_fabric	hold	0.209713	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	logic_core_to_fabric	setup	12.305870	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_279_/D
+GROUP	logic_core_to_fabric	hold	0.435114	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	14.084751	setup	u_fabric/u_timer/_1584_/Q	u_core/u_cve2_core/load_store_unit_i/_879_/D
+GROUP	logic_fabric_to_core	hold	0.333806	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1584_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1584_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.2589    0.2589 v u_fabric/u_timer/_1584_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.1038    0.3627 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.1781    0.5408 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.1827    0.7235 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.1776    0.9011 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.0582    0.9593 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0514    1.0107 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.1739    1.1846 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.0587    1.2434 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0262    1.2696 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0490    1.3186 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0456    1.3642 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.1290    1.4932 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.0387    1.5319 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.0520    1.5839 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0430    1.6269 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0492    1.6761 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.0417    1.7178 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.0547    1.7725 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.0485    1.8210 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.0493    1.8703 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.0465    1.9168 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.0876    2.0045 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   0.2730    2.2775 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.2142    2.4916 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.1787    2.6703 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.1103    2.7806 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.0291    2.8097 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1316    2.9413 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0036    2.9450 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+             2.9450   data arrival time
+
+  10.0000   10.0000   clock clk_i (fall edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   0.0000   10.0000   time borrowed from endpoint
+            10.0000   data required time
+-------------------------------------------------------------
+            10.0000   data required time
+            -2.9450   data arrival time
+-------------------------------------------------------------
+             7.0550   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      10.0000
+library setup time                     -0.0729
+----------------------------------------------
+max time borrow                         9.9271
+actual time borrow                      0.0000
+----------------------------------------------
+
+
+LATCH_END
+
+===== tt_025C_1v80 40.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	27.060068	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_reg_to_reg	hold	0.338007	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	macro_launched	setup	16.514292	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D
+GROUP	macro_launched	hold	20.909985	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D
+GROUP	macro_captured	setup	28.561613	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1
+GROUP	macro_captured	hold	0.746094	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/csb1
+GROUP	latch_setup_hold	setup	14.602293	latch setup	u_fabric/u_timer/_1584_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	0.709875	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	19.633871	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.230100	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-45.788498	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	38.444511	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	28.037054	setup	u_core/u_cve2_core/if_stage_i/_707_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_through_multdiv	hold	0.470032	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D
+GROUP	logic_core_to_core	setup	27.060068	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_629_/D
+GROUP	logic_core_to_core	hold	0.338007	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	29.738890	setup	u_fabric/u_timer/_1584_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_fabric_to_fabric	hold	0.338007	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	logic_core_to_fabric	setup	27.494373	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_core_to_fabric	hold	0.703691	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	29.729237	setup	u_fabric/u_timer/_1584_/Q	u_core/u_cve2_core/load_store_unit_i/_899_/D
+GROUP	logic_fabric_to_core	hold	0.524381	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1584_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1584_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.4042    0.4042 v u_fabric/u_timer/_1584_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.1662    0.5704 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.3561    0.9265 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.3625    1.2890 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.3548    1.6437 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.1192    1.7630 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0870    1.8500 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.3491    2.1991 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.1199    2.3190 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0502    2.3692 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0701    2.4393 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1253    2.5647 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.2511    2.8158 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.0819    2.8977 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.1333    3.0310 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0950    3.1260 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0732    3.1992 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.0889    3.2880 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.0797    3.3677 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.1074    3.4751 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.0738    3.5489 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.0812    3.6301 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.1441    3.7742 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   0.4791    4.2532 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.3873    4.6406 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.3047    4.9453 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.1622    5.1075 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.0682    5.1756 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.2186    5.3942 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0035    5.3977 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+             5.3977   data arrival time
+
+  20.0000   20.0000   clock clk_i (fall edge)
+   0.0000   20.0000   clock network delay (ideal)
+   0.0000   20.0000   clock reconvergence pessimism
+            20.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   0.0000   20.0000   time borrowed from endpoint
+            20.0000   data required time
+-------------------------------------------------------------
+            20.0000   data required time
+            -5.3977   data arrival time
+-------------------------------------------------------------
+            14.6023   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      20.0000
+library setup time                     -0.1215
+----------------------------------------------
+max time borrow                        19.8785
+actual time borrow                      0.0000
+----------------------------------------------
+
+
+LATCH_END
+
+===== ss_100C_1v60 40.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	13.921041	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_reg_to_reg	hold	0.683853	hold	u_fabric/u_uart/_877_/Q	u_fabric/u_uart/_878_/D
+GROUP	macro_launched	setup	13.196413	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_launched	hold	21.428011	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	setup	17.177406	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	hold	1.435056	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	latch_setup_hold	setup	8.293461	latch setup	u_fabric/u_timer/_1543_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	1.398841	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	19.245197	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.461602	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-95.719086	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	57.819263	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	16.419382	setup	u_core/u_cve2_core/if_stage_i/_705_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_through_multdiv	hold	0.941519	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6447_/D
+GROUP	logic_core_to_core	setup	13.921041	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[8].gen_imp.mcounters_variable_i/_631_/D
+GROUP	logic_core_to_core	hold	0.686235	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	18.470470	setup	u_fabric/u_timer/_1543_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_fabric_to_fabric	hold	0.683853	hold	u_fabric/u_uart/_877_/Q	u_fabric/u_uart/_878_/D
+GROUP	logic_core_to_fabric	setup	14.920602	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_277_/D
+GROUP	logic_core_to_fabric	hold	1.410857	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	18.595814	setup	u_fabric/u_timer/_1543_/Q	u_core/u_cve2_core/load_store_unit_i/_895_/D
+GROUP	logic_fabric_to_core	hold	1.035945	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1543_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1543_/CLK (sky130_fd_sc_hd__dfstp_2)
+   1.1238    1.1238 ^ u_fabric/u_timer/_1543_/Q (sky130_fd_sc_hd__dfstp_2)
+   0.1264    1.2503 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.7812    2.0314 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.7959    2.8273 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.7842    3.6115 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.2105    3.8220 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1859    4.0079 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.7699    4.7778 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.2114    4.9893 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1041    5.0934 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1275    5.2209 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2879    5.5087 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.4449    5.9537 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.1875    6.1411 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.2369    6.3780 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.1885    6.5665 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1282    6.6947 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.2040    6.8987 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.1507    7.0494 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.2485    7.2979 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.1453    7.4432 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1987    7.6419 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.3270    7.9689 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   1.1357    9.1046 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.9514   10.0560 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.7044   10.7604 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.2893   11.0497 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.1665   11.2162 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.4870   11.7032 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0034   11.7065 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+            11.7065   data arrival time
+
+  20.0000   20.0000   clock clk_i (fall edge)
+   0.0000   20.0000   clock network delay (ideal)
+   0.0000   20.0000   clock reconvergence pessimism
+            20.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   0.0000   20.0000   time borrowed from endpoint
+            20.0000   data required time
+-------------------------------------------------------------
+            20.0000   data required time
+           -11.7065   data arrival time
+-------------------------------------------------------------
+             8.2935   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      20.0000
+library setup time                     -0.2559
+----------------------------------------------
+max time borrow                        19.7441
+actual time borrow                      0.0000
+----------------------------------------------
+
+
+LATCH_END
+
+===== ff_n40C_1v95 40.0 ns =====
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0227] LEF file: build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+SIZE	macros	8
+SIZE	logic_launch	2818
+SIZE	logic_capture	2856
+SIZE	macro_inputs	472
+SIZE	async_pins	2780
+SIZE	muldiv_output_pins	3385
+GROUP	logic_reg_to_reg	setup	32.003464	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_reg_to_reg	hold	0.209713	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	macro_launched	setup	17.867344	setup	u_fabric/g_isram_1rw1r.u_isram/g_bank[3].u_macro/dout0[23]	u_core/u_cve2_core/register_file_i/_7231_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_launched	hold	20.721020	hold	u_fabric/u_dsram/g_bank[3].u_macro/dout0[31]	u_core/u_cve2_core/load_store_unit_i/_933_/D	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	setup	32.854832	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[1].u_macro/csb1	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	macro_captured	hold	0.486175	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_421_/Q	u_fabric/g_isram_1rw1r.u_isram/g_bank[0].u_macro/addr1[0]	macro paths use the `TT_1p8V_25C` view — not signoff
+GROUP	latch_setup_hold	setup	17.055033	latch setup	u_fabric/u_timer/_1584_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	latch_setup_hold	hold	0.456069	hold	u_core/_8_/Q	u_core/core_clock_gate_i/_4_/D
+GROUP	clock_gating	setup	19.770071	clock gating setup	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	clock_gating	hold	0.146187	clock gating hold	u_core/core_clock_gate_i/_4_/Q	u_core/core_clock_gate_i/_3_/B
+GROUP	reset_recovery_removal	setup	-19.408651	recovery	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	reset_recovery_removal	hold	31.465071	removal	u_rst_sync/_1_/Q	u_core/_7_/RESET_B
+GROUP	logic_through_multdiv	setup	32.554832	setup	u_core/u_cve2_core/if_stage_i/_707_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_through_multdiv	hold	0.293632	hold	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/Q	u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6457_/D
+GROUP	logic_core_to_core	setup	32.003464	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_627_/D
+GROUP	logic_core_to_core	hold	0.209713	hold	u_rst_sync/_2_/Q	u_rst_sync/_1_/D
+GROUP	logic_fabric_to_fabric	setup	33.993229	setup	u_fabric/u_timer/_1584_/Q	u_fabric/u_rom/_279_/D
+GROUP	logic_fabric_to_fabric	hold	0.209713	hold	u_fabric/u_gpio/_250_/Q	u_fabric/u_gpio/_258_/D
+GROUP	logic_core_to_fabric	setup	32.305870	setup	u_core/u_cve2_core/if_stage_i/_716_/Q	u_fabric/u_rom/_279_/D
+GROUP	logic_core_to_fabric	hold	0.435114	hold	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_430_/Q	u_fabric/g_isram_1rw1r.u_isram/_114_/D
+GROUP	logic_fabric_to_core	setup	34.084751	setup	u_fabric/u_timer/_1584_/Q	u_core/u_cve2_core/load_store_unit_i/_879_/D
+GROUP	logic_fabric_to_core	hold	0.333806	hold	u_fabric/u_xbar/_428_/Q	u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_454_/D
+LATCH_BEGIN
+Startpoint: u_fabric/u_timer/_1584_
+            (rising edge-triggered flip-flop clocked by clk_i)
+Endpoint: u_core/core_clock_gate_i/_4_
+          (negative level-sensitive latch clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk_i (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ u_fabric/u_timer/_1584_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.2589    0.2589 v u_fabric/u_timer/_1584_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.1038    0.3627 v u_fabric/u_timer/_1251_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.1781    0.5408 v u_fabric/u_timer/_1252_/X (sky130_fd_sc_hd__maj3_1)
+   0.1827    0.7235 v u_fabric/u_timer/_1253_/X (sky130_fd_sc_hd__maj3_1)
+   0.1776    0.9011 v u_fabric/u_timer/_1254_/X (sky130_fd_sc_hd__maj3_1)
+   0.0582    0.9593 ^ u_fabric/u_timer/_1255_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0514    1.0107 v u_fabric/u_timer/_1257_/Y (sky130_fd_sc_hd__o2bb2ai_1)
+   0.1739    1.1846 v u_fabric/u_timer/_1258_/X (sky130_fd_sc_hd__maj3_1)
+   0.0587    1.2434 ^ u_fabric/u_timer/_1259_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0262    1.2696 v u_fabric/u_timer/_1260_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0490    1.3186 ^ u_fabric/u_timer/_1261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0456    1.3642 v u_fabric/u_timer/_1262_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.1290    1.4932 ^ u_fabric/u_timer/_1264_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.0387    1.5319 v u_fabric/u_timer/_1268_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.0520    1.5839 ^ u_fabric/u_timer/_1269_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0430    1.6269 v u_fabric/u_timer/_1270_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0492    1.6761 ^ u_fabric/u_timer/_1276_/Y (sky130_fd_sc_hd__nand3_1)
+   0.0417    1.7178 v u_fabric/u_timer/_1277_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.0547    1.7725 ^ u_fabric/u_timer/_1281_/Y (sky130_fd_sc_hd__nand4_1)
+   0.0485    1.8210 v u_fabric/u_timer/_1282_/Y (sky130_fd_sc_hd__o2111ai_1)
+   0.0493    1.8703 ^ u_fabric/u_timer/_1352_/Y (sky130_fd_sc_hd__nand2_1)
+   0.0465    1.9168 v u_fabric/u_timer/_1378_/Y (sky130_fd_sc_hd__nand4_1)
+   0.0876    2.0045 v u_core/u_cve2_core/cs_registers_i/_06959_/X (sky130_fd_sc_hd__and2_1)
+   0.2730    2.2775 v u_core/u_cve2_core/cs_registers_i/_07147_/X (sky130_fd_sc_hd__or4_1)
+   0.2142    2.4916 v u_core/u_cve2_core/cs_registers_i/_07148_/X (sky130_fd_sc_hd__or4_1)
+   0.1787    2.6703 v u_core/u_cve2_core/cs_registers_i/_07149_/X (sky130_fd_sc_hd__or2_2)
+   0.1103    2.7806 ^ u_core/_3_/Y (sky130_fd_sc_hd__nor4_2)
+   0.0291    2.8097 v u_core/_5_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1316    2.9413 v u_core/core_clock_gate_i/_2_/X (sky130_fd_sc_hd__or2_1)
+   0.0036    2.9450 v u_core/core_clock_gate_i/_4_/D (sky130_fd_sc_hd__dlxtn_1)
+             2.9450   data arrival time
+
+  20.0000   20.0000   clock clk_i (fall edge)
+   0.0000   20.0000   clock network delay (ideal)
+   0.0000   20.0000   clock reconvergence pessimism
+            20.0000 v u_core/core_clock_gate_i/_4_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+   0.0000   20.0000   time borrowed from endpoint
+            20.0000   data required time
+-------------------------------------------------------------
+            20.0000   data required time
+            -2.9450   data arrival time
+-------------------------------------------------------------
+            17.0550   slack (MET)
+
+Time Borrowing Information
+----------------------------------------------
+clk_i pulse width                      20.0000
+library setup time                     -0.0729
+----------------------------------------------
+max time borrow                        19.9271
+actual time borrow                      0.0000
+----------------------------------------------
+
+
+LATCH_END

@@ -25,8 +25,14 @@
 # fetch + hash-verify the pinned CVE2 sources and SRAM macro views, convert the
 # core with sv2v, then run klt at the repo's one klt pin, PIN_KLT in
 # scripts/setup-env.sh. KLT_SPEC overrides that pin; a run that overrides it
-# must state the value used in its record's provenance.json. Every image runs
-# in sequence: one Yosys at a time.
+# must state the value used in its record's provenance.json. The Makefile
+# targets set KLT_SPEC to the klt that synthesized the committed netlist
+# (0.9.2), which PIN_KLT has moved away from: a scratch netlist from the pinned
+# klt no longer reproduces the committed one, and soc-gate-compare's control
+# would fail (record soc-synth/20261225T203000Z-924c1b6). Every image runs
+# in sequence: one Yosys at a time. On a dispatch worker run with TMPDIR unset:
+# klt synthesize deadlocks in Yosys' abc pass under the loom-sandbox TMPDIR,
+# as every records/soc-synth provenance.json notes.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

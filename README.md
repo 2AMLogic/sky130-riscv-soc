@@ -105,8 +105,9 @@ applied by the build
 [Decision record 0007](spec/decision-records/0007-archtest-self-check-halt.md)
 (proposed) still awaits ratification. `soc_top` has
 also been synthesized ahead of that rung
-([record](verification/records/soc-synth/20261126T082834Z-69d441b/), and the
-banner test passes on the netlist), but the *next* rung is "synthesized with
+([record](verification/records/soc-synth/20261126T082834Z-69d441b/), and all
+four firmware tests pass on netlists, the banner on the committed one and each
+other image on a netlist of its own), but the *next* rung is "synthesized with
 timing met at the target" — timing met at the slow corner `ss_100C_1v60`. The
 only timing run recorded is a pre-route, netlist-level estimate at
 `tt_025C_1v80`
@@ -146,7 +147,8 @@ make -C verification boot                       # SoC top boots firmware/boot (n
 make -C verification soc                        # firmware tests: banner, echo, GPIO, timer interrupt (checked-in firmware/soc/*.hex)
 make -C verification archtest                   # riscv-arch-test (ACT4) on the SoC, through klt; builds the images first (needs the ACT4 toolchain: scripts/setup-env.sh --check-act4)
 scripts/synth-soc.sh                            # fetch, convert, klt synthesize soc_top -> netlist/soc_top_synth.v, rewrites attest/item1.json (needs klt, Yosys, sv2v, the sky130A PDK)
-make -C verification soc-gate                   # banner on the synthesized netlist, ~6 min, local only (needs the PDK cell models)
+make -C verification soc-gate                   # the four firmware tests on gate-level netlists, ~10 min, local only (needs the PDK cell models; echo/GPIO/timer synthesize a netlist per image)
+make -C verification soc-gate-compare            # those netlists against the committed one, module by module; Yosys proves any other difference
 firmware/soc/build.sh --check                   # soc hex files match their .S sources (needs the pinned RISC-V GCC)
 firmware/boot/build.sh --check                  # boot_rom.hex matches boot.S (needs the pinned RISC-V GCC)
 VER="$(sed -n 's/^PIN_KLT="\([0-9][0-9.]*\)".*/\1/p' scripts/setup-env.sh)"

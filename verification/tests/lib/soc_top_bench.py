@@ -15,12 +15,16 @@ release it on a falling edge.  `reset` is callable on its own, separately from
 SoC three times in one test.
 
 **The D-SRAM peek.**  The firmware writes its result block into the first
-words of D-SRAM, a behavioural memory (`u_fabric.u_dsram.mem`) the tests read
-straight out of.  `words` lets a bench address those words by name
-(the boot firmware's block has a fixed, documented layout) as well as by
-index.  Set `SOC_GATE=1` and the DUT is the synthesized netlist instead, whose
-D-SRAM is the macro stand-in rather than `soc_sram_i.mem`: `mem` is then None
-and `word`/`wait_word` are unavailable, so only tests that decode the UART run.
+words of D-SRAM, and the tests read them straight out of the memory array.
+`words` lets a bench address those words by name (the boot firmware's block
+has a fixed, documented layout) as well as by index.  On RTL the array is
+`u_fabric.u_dsram.mem`, the behavioural `soc_sram_i` memory.  With
+`SOC_GATE=1` the DUT is the synthesized netlist instead, whose D-SRAM is four
+macro stand-ins (`u_fabric.u_dsram.g_bank[k].u_macro`, 512 words each, bank =
+addr[10:9]), so the block is bank 0's `mem`: the stand-in model's memory, not
+a model of the macro's own (verification/models/).  Either way the same
+`word`/`wait_word`/`preload` run, so every assertion that runs on RTL also
+runs on a netlist (issue #333).
 
 **Not shared, deliberately: what each bench watches.**  The boot test's
 data-side OBI error monitor (verification/tests/boot/test_boot.py) and the
@@ -44,6 +48,11 @@ RESET_CYCLES = 4
 #: earlier run cannot pass for one the firmware wrote this time.
 PRELOAD_WORDS = 8
 
+#: Netlist D-SRAM, bank 0 (`g_bank[0].u_macro` in soc_sram_i: bank = addr[10:9],
+#: 512 words a bank), which holds the first 512 words of D-SRAM: the whole
+#: result block. Icarus reports the escaped instance name without its backslash.
+GATE_DSRAM_BANK0 = "g_bank[0].u_macro"
+
 
 class SocTop:
     """`soc_top`'s shared half: clock, reset, and the D-SRAM result block.
@@ -56,18 +65,35 @@ class SocTop:
     def __init__(self, dut, words=None):
         self.dut = dut
         self.gate = os.environ.get("SOC_GATE") == "1"
-        self.mem = None if self.gate else dut.u_fabric.u_dsram.mem
+        self.mem = self.dsram_words()
         self.words = words or {}
 
+    def dsram_words(self):
+        """The D-SRAM word array: `soc_sram_i.mem` on RTL, bank 0 of the macro
+        stand-ins on the netlist (module docstring, "The D-SRAM peek")."""
+        if not self.gate:
+            return self.dut.u_fabric.u_dsram.mem
+        # The instance name is escaped in the netlist (`\\g_bank[0].u_macro`), and
+        # under Icarus nothing below it can be looked up by name: a lookup of the
+        # instance hands back a second, array-typed handle with no children, and
+        # `mem` is not found under the instance either. Iterating the children
+        # does reach them, so both the bank and its `mem` are found that way.
+        for bank in self.dut.u_fabric.u_dsram:
+            if bank._name == GATE_DSRAM_BANK0:
+                for child in bank:
+                    if child._name == "mem":
+                        return child
+                break
+        raise LookupError(f"no {GATE_DSRAM_BANK0}.mem under u_fabric.u_dsram: the netlist's D-SRAM changed")
+
     def word(self, i):
-        """D-SRAM word `i`, an index or a `words` name (RTL builds only)."""
+        """D-SRAM word `i`, an index or a `words` name."""
         return int(self.mem[self.words.get(i, i)].value)
 
     def preload(self, nwords=PRELOAD_WORDS):
-        """Zero the result block; a no-op on the netlist, which has no peek."""
-        if not self.gate:
-            for i in range(nwords):
-                self.mem[i].value = 0
+        """Zero the result block."""
+        for i in range(nwords):
+            self.mem[i].value = 0
 
     def start_clock(self):
         """Idle the non-bus inputs and start `clk_i`.  Does not reset."""

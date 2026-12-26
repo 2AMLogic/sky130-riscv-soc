@@ -494,9 +494,10 @@ another value or a further attempt needs a new ruling.
 ## 10. The same run for twelve hours (2026-12-25)
 
 Record `verification/records/soc-pnr/20251225T130436Z-0b0c472/`: the request of § 9 (`dd86b8d2…`) launched again
-on `loom-crew-5` as a user service with a 12 h limit, with two OpenROAD threads and nothing else changed, so that
-the detailed route § 9.3 left running could run unattended. It repeats § 9 as far as § 9 goes, then continues to
-iteration 35.
+under the operator ruling of 2026-12-24 on #37 (one more run of the same request, detached, with two threads and a
+12-hour limit; its evidence committed whether or not it converges), as a user service on `loom-crew-5` with
+nothing else changed, so that the detailed route § 9.3 left running could run unattended. It repeats § 9 as far as
+§ 9 goes, then continues to iteration 35.
 
 ### 10.1 The same placement and the same global route
 

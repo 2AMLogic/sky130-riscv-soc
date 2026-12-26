@@ -56,7 +56,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   `verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow
   after 11 of 50 iterations; its detailed routing had not finished when its record was closed.
   Launched again for twelve hours
-  (`verification/records/soc-pnr/20251225T130436Z-0b0c472/`), the same request and the same
+  (`verification/records/soc-pnr/20261225T130436Z-0b0c472/`), the same request and the same
   route, its detailed routing removed 99.2% of its first violations in 35 iterations and had
   not converged (264 left) when the time ran out.
 - **Timing.** A pre-route, netlist-level estimate of the current netlist at three standard-cell
@@ -86,7 +86,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   ends at `GRT-0116` with 166 on klt 0.10.8 (`PIN_KLT` in `scripts/setup-env.sh`). The one run at 0.35
   that ruling r49-w04 authorized (`verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes
   global route with zero overflow. Launched for twelve hours
-  (`verification/records/soc-pnr/20251225T130436Z-0b0c472/`), its detailed routing fell from 34 590
+  (`verification/records/soc-pnr/20261225T130436Z-0b0c472/`), its detailed routing fell from 34 590
   violations to 264 in 35 iterations and had not converged when the time ran out: neither routed nor
   shown not to converge. The evidence is with the operator.
   *Done when:* a completed run of that request has its routed DEF, GDS, Verilog, SPEF and klt response

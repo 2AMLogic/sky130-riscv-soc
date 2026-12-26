@@ -19,7 +19,7 @@ Section 8 measures the fill of that gap's placeable strip and of the corridor be
 the unchanged request (operator ruling r49-q60, 2026-12-24; record `verification/records/soc-pnr/20261224T020712Z-f2521e7/`).
 Section 9 is the one full run at `placement_density` 0.35 (operator ruling r49-w04, 2026-12-24; record
 `verification/records/soc-pnr/20261224T092656Z-5d62f67/`). Section 10 is that run's launch for twelve hours
-(record `verification/records/soc-pnr/20251225T130436Z-0b0c472/`).
+(record `verification/records/soc-pnr/20261225T130436Z-0b0c472/`).
 
 ## 1. Channel capacity against facing pins (done first)
 
@@ -493,7 +493,7 @@ another value or a further attempt needs a new ruling.
 
 ## 10. The same run for twelve hours (2026-12-25)
 
-Record `verification/records/soc-pnr/20251225T130436Z-0b0c472/`: the request of § 9 (`dd86b8d2…`) launched again
+Record `verification/records/soc-pnr/20261225T130436Z-0b0c472/`: the request of § 9 (`dd86b8d2…`) launched again
 under the operator ruling of 2026-12-24 on #37 (one more run of the same request, detached, with two threads and a
 12-hour limit; its evidence committed whether or not it converges), as a user service on `loom-crew-5` with
 nothing else changed, so that the detailed route § 9.3 left running could run unattended. It repeats § 9 as far as
@@ -503,7 +503,7 @@ nothing else changed, so that the detailed route § 9.3 left running could run u
 
 The place and CTS DEF files, the three ODB files and the three metrics files are byte-identical to those of record
 `20261224T092656Z-5d62f67`; the floorplan, place and CTS logs, the global-route section of the route log and its
-detailed-route iterations 0 to 2 have 0 differing lines once paths, the thread count and times are normalised. So
+detailed-route iterations 0 to 2 match after normalising paths, the thread count, runtimes and memory figures. So
 this is the third launch of one run and not a second data point: § 9.1 is its global route and § 9.2 its
 placement. Against the 166-unit baseline the comparison is that of § 9.1: zero overflow on every layer, no
 blocked edge, no CUGR detour, none of the baseline's 75 units in the gap between instruction banks 1 and 2 and
@@ -519,7 +519,8 @@ the times are OpenROAD's own, per iteration.
 | Optimization iterations | 36 started, 35 completed (0 to 34); 35 in progress at its 50 % line |
 | Violations after iteration 0 / 34 | 34 590 / 264 |
 | Elapsed per iteration, mean | 13 min 20 s over 0–16; 23 min 16 s over 17–34 |
-| Iterations 28 to 34 | 280, 271, 269, 267, 267, 267, 264, in 2 h 12 min |
+| Iterations 28–34 | 399 → 264 (135 fewer in 2 h 12 min 13 s) |
+| Iterations 29–34 | 280 → 264 (16 fewer in 1 h 30 min 24 s) |
 | After 34, by layer | met1 134, met2 121, met4 5, met3 3, mcon 1 |
 
 | Iteration | 0 | 3 | 7 | 10 | 14 | 17 | 21 | 25 | 28 | 31 | 34 |
@@ -527,8 +528,9 @@ the times are OpenROAD's own, per iteration.
 | Violations | 34 590 | 7 162 | 3 162 | 2 173 | 761 | 1 404 | 427 | 1 104 | 280 | 267 | 264 |
 | Elapsed | 10:21 | 11:57 | 8:04 | 18:13 | 33:19 | 7:12 | 4:29 | 2:46 | 41:49 | 12:57 | 19:43 |
 
-- **Falling, then nearly flat.** The count is under 10 000 from iteration 3, under 1 000 from 14, under 300 from
-  28. Of the 34 iterations after the first, 29 ended lower, 3 level (23 as 22; 32 and 33 as 31) and 2 higher (17:
+- **Falling, then nearly flat.** The count stayed below 10 000 from iteration 3. It first fell below 1 000 at iteration 14
+  and below 500 at 21. It stayed below 1 000 from iteration 26, below 500 from 27 and below 300 from 28.
+  Of the 34 iterations after the first, 29 ended lower, 3 level (23 as 22; 32 and 33 as 31) and 2 higher (17:
   637 → 1 404; 25: 318 → 1 104).
 - **Slower as it goes.** The 35 completed iterations took 10 h 45 min 50 s: the first 17 3 h 47 min, the last 18
   6 h 59 min. Iteration 35 ran 1 h 09 min without reaching 60 % when the service stopped it.
@@ -540,8 +542,7 @@ the times are OpenROAD's own, per iteration.
 and that the detailed route of the 0.35 placement is deterministic at least through its first three iterations.
 That this detailed route removes 99.2 % of its first count and is still removing violations after 35 iterations.
 
-**Does not support.** That `soc_top` is routed: 264 violations remained, no klt response, routed DEF, GDS or SPEF
-exists, and item 2 remains open. That the detailed route does not converge: it was still falling at the end.
-That it does converge, or in what time: the last seven iterations removed 16 violations in 2 h 12 min and the
-iterations were getting longer, so the record cannot say whether more time would finish it or how much. Any
-timing statement. A further attempt, any other value, or a macro, die, netlist or spec change needs a new ruling.
+**Limits.** The run ended with 264 violations and produced no klt response, routed DEF, GDS or SPEF. Item 2 remains
+open. The last six completed iterations (29–34) removed 16 violations in 1 h 30 min 24 s. Whether the router would
+reach zero with more time is still open. The run provides no timing result. A further attempt, any other value,
+or a macro, die, netlist or spec change needs a new ruling.

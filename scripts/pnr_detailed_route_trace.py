@@ -6,13 +6,13 @@
 Reads the OpenROAD stdout of the route stage and tabulates every
 ``detailed_route`` optimization iteration: the count ``DRT-0199`` reports, its
 breakdown by violation type and layer (the ``Viol/Layer`` table, which must sum
-to that count) and the CPU and elapsed time of the ``DRT-0267`` line that
-follows it.  An iteration the log leaves without a ``DRT-0199`` line, because
-the process was stopped inside it, is reported as ``in_progress`` with its last
-``Completing N%`` line.  Saved logs only: nothing is placed or routed.  The log
-carries no clock timestamps: the times are OpenROAD's own per-iteration figures
-and do not say when the run ended; that is in the run's service record.
+to that count and may be omitted at zero) and the CPU and elapsed time of the
+``DRT-0267`` line that follows it.  An iteration interrupted before ``DRT-0199``
+is reported as ``in_progress`` with its last ``Completing N%`` line.  This script
+reads saved logs.  OpenROAD reports per-iteration runtimes.  The service
+record gives the wall-clock time when the run ended.
 """
+import argparse
 import csv
 import json
 import re
@@ -38,29 +38,42 @@ def hms(total):
     return f"{total // 3600}:{total % 3600 // 60:02d}:{total % 60:02d}"
 
 
-def parse_table(lines, i, path):
-    """Layers and {type: {layer: count}} from the Viol/Layer table at line ``i``."""
+def parse_table(lines, i, path, violations):
+    """Return the layers, counts by type, and index of the first unconsumed line."""
     header = HEADER.match(lines[i]) if i < len(lines) else None
     if header is None:
+        if violations == 0:
+            return [], {}, i
         sys.exit(f"{path}: line {i + 1}: expected a Viol/Layer header after DRT-0199")
+    header_line = i + 1
     layers = header.group(1).split()
     types = {}
-    while (row := ROW.match(lines[i + 1 + len(types)]) if i + 1 + len(types) < len(lines) else None):
+    i += 1
+    while i < len(lines) and (row := ROW.match(lines[i])):
+        name = row.group(1).strip()
+        if name in types:
+            sys.exit(f"{path}: line {i + 1}: duplicate violation type {name!r}")
         cells = [int(c) for c in row.group(2).split()]
         if len(cells) != len(layers):
-            sys.exit(f"{path}: line {i + 2 + len(types)}: {len(cells)} counts for {len(layers)} layers")
-        types[row.group(1).strip()] = dict(zip(layers, cells))
+            sys.exit(f"{path}: line {i + 1}: {len(cells)} counts for {len(layers)} layers")
+        types[name] = dict(zip(layers, cells))
+        i += 1
     if not types:
-        sys.exit(f"{path}: line {i + 2}: no violation rows after the Viol/Layer header")
-    return layers, types
+        sys.exit(f"{path}: line {i + 1}: no violation rows after the Viol/Layer header")
+    total = sum(sum(row.values()) for row in types.values())
+    if total != violations:
+        sys.exit(f"{path}: line {header_line}: Viol/Layer table sums to {total}, DRT-0199 says {violations}")
+    return layers, types, i
 
 
 def parse(path):
-    lines = open(path).read().splitlines()
+    with open(path) as log:
+        lines = log.read().splitlines()
     passes, iterations, cur = 0, [], None
     i = 0
     while i < len(lines):
         line = lines[i]
+        i += 1
         if PASS.match(line):
             passes += 1
         elif (m := START.match(line)):
@@ -70,11 +83,7 @@ def parse(path):
             cur["progress"].append([int(m.group(1)), int(m.group(2))])
         elif cur is not None and (m := COUNT.match(line)):
             cur.update(violations=int(m.group(1)), state="completed")
-            cur["layers"], cur["types"] = parse_table(lines, i + 1, path)
-            total = sum(sum(row.values()) for row in cur["types"].values())
-            if total != cur["violations"]:
-                sys.exit(f"{path}: line {i + 2}: Viol/Layer table sums to {total}, DRT-0199 says {cur['violations']}")
-            i += 1 + len(cur["types"])
+            cur["layers"], cur["types"], i = parse_table(lines, i, path, cur["violations"])
         elif cur is not None and cur["state"] == "completed":
             if (m := TIME.match(line)) and "elapsed_s" not in cur:
                 cur["cpu_s"], cur["elapsed_s"] = seconds(*m.groups()[:3]), seconds(*m.groups()[3:])
@@ -82,7 +91,6 @@ def parse(path):
                 cur["wirelength_um"] = int(m.group(1))
             elif (m := VIAS.match(line)) and "vias" not in cur:
                 cur["vias"] = int(m.group(1))
-        i += 1
     return passes, iterations
 
 
@@ -127,9 +135,11 @@ def summary(passes, iterations):
     if not done:
         return out
     first, last = done[0], done[-1]
-    out.append(f"violations after iteration {first['iteration']}: {first['violations']}; "
-               f"after iteration {last['iteration']}: {last['violations']} "
-               f"({(last['violations'] / first['violations'] - 1) * 100:+.1f} %)")
+    counts = (f"violations after iteration {first['iteration']}: {first['violations']}; "
+              f"after iteration {last['iteration']}: {last['violations']}")
+    if first["violations"]:
+        counts += f" ({(last['violations'] / first['violations'] - 1) * 100:+.1f} %)"
+    out.append(counts)
     up = [(a, b) for a, b in zip(done, done[1:]) if b["violations"] > a["violations"]]
     out.append(f"iterations that ended with more violations than the one before: {len(up)}"
                + ("" if not up else " (" + ", ".join(f"{b['iteration']}: {a['violations']} -> {b['violations']}"
@@ -152,20 +162,22 @@ def summary(passes, iterations):
 
 
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("--")]
-    outs = {a.split("=", 1)[0][2:]: a.split("=", 1)[1] for a in argv[1:] if re.match(r"^--(json|csv)=", a)}
-    if len(args) != 1 or set(outs) - {"json", "csv"}:
-        sys.exit(__doc__)
-    passes, iterations = parse(args[0])
+    parser = argparse.ArgumentParser(description="Summarize detailed-route iterations in an OpenROAD log.",
+                                     allow_abbrev=False)
+    parser.add_argument("log", metavar="ROUTE_STAGE.log")
+    parser.add_argument("--json", metavar="OUT.json", help="write the full iteration trace")
+    parser.add_argument("--csv", metavar="OUT.csv", help="write one row per iteration")
+    args = parser.parse_args(argv[1:])
+    passes, iterations = parse(args.log)
     for line in summary(passes, iterations):
         print(line)
-    if "json" in outs:
-        with open(outs["json"], "w") as f:
-            json.dump({"log": args[0], "passes_started": passes, "iterations": iterations}, f, indent=1)
+    if args.json:
+        with open(args.json, "w") as f:
+            json.dump({"log": args.log, "passes_started": passes, "iterations": iterations}, f, indent=1)
             f.write("\n")
-    if "csv" in outs:
+    if args.csv:
         rows = list(csv_rows(iterations))
-        with open(outs["csv"], "w", newline="") as f:
+        with open(args.csv, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["pass", "iteration", "state"])
             writer.writeheader()
             writer.writerows(rows)

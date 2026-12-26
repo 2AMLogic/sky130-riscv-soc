@@ -1,4 +1,4 @@
-"""Detailed-route trace: completed and interrupted iterations, and a table that does not sum."""
+"""Exercise the detailed-route trace CLI on completed, interrupted and malformed logs."""
 import csv
 import io
 import json
@@ -45,15 +45,21 @@ Total number of vias = 12.
 """
 
 
+CLEAN_COUNT = """[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:42, elapsed time = 00:00:41, memory = 1.00 (MB), peak = 1.00 (MB)
+Total wire length = 110 um.
+Total number of vias = 12.
+"""
+
+
 class DetailedRouteTrace(unittest.TestCase):
-    def run_trace(self, log=LOG):
+    def run_trace(self, log=LOG, options=("--json", "trace.json", "--csv", "trace.csv")):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "route.log").write_text(log)
             proc = subprocess.run(
-                [sys.executable, "-I", SCRIPT, str(root / "route.log"),
-                 f"--json={root / 'trace.json'}", f"--csv={root / 'trace.csv'}"],
-                capture_output=True, text=True)
+                [sys.executable, "-I", SCRIPT, "route.log", *options],
+                cwd=root, capture_output=True, text=True, timeout=5)
             trace = json.loads((root / "trace.json").read_text()) if (root / "trace.json").exists() else None
             rows = list(csv.DictReader(io.StringIO((root / "trace.csv").read_text()))) \
                 if (root / "trace.csv").exists() else []
@@ -75,7 +81,8 @@ class DetailedRouteTrace(unittest.TestCase):
         self.assertNotIn("violations", third)
 
     def test_csv_delta_and_breakdown(self):
-        _, _, rows = self.run_trace()
+        proc, _, rows = self.run_trace(options=("--json=trace.json", "--csv=trace.csv"))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual([(r["iteration"], r["state"]) for r in rows],
                          [("0", "completed"), ("1", "completed"), ("2", "in_progress")])
         self.assertEqual((rows[0]["delta"], rows[1]["delta"]), ("", "-6"))
@@ -96,6 +103,47 @@ class DetailedRouteTrace(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("Viol/Layer table sums to 8, DRT-0199 says 9", proc.stderr)
         self.assertIsNone(trace)
+
+    def test_convergence_without_table_keeps_the_timing_line(self):
+        proc, trace, rows = self.run_trace(LOG + CLEAN_COUNT)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        last = trace["iterations"][-1]
+        self.assertEqual((last["state"], last["violations"], last["layers"], last["types"]),
+                         ("completed", 0, [], {}))
+        self.assertEqual((last["cpu_s"], last["elapsed_s"], last["wirelength_um"], last["vias"]),
+                         (42, 41, 110, 12))
+        self.assertEqual((rows[-1]["violations"], rows[-1]["delta"], rows[-1]["by_type"]),
+                         ("0", "-3", ""))
+        self.assertIn("after iteration 2: 0 (-100.0 %)", proc.stdout)
+
+    def test_clean_first_iteration_with_or_without_table(self):
+        start = ("[INFO DRT-0194] Start detail routing.\n"
+                 "[INFO DRT-0195] Start 0th optimization iteration.\n")
+        for table in ("", "Viol/Layer        met1\nShort                0\n"):
+            with self.subTest(table=table):
+                count, timing = CLEAN_COUNT.split("\n", 1)
+                proc, trace, rows = self.run_trace(start + count + "\n" + table + timing)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(trace["iterations"][0]["elapsed_s"], 41)
+                self.assertEqual((rows[0]["violations"], rows[0]["delta"]), ("0", ""))
+                self.assertIn("violations after iteration 0: 0; after iteration 0: 0", proc.stdout.splitlines())
+
+    def test_positive_count_requires_a_table(self):
+        proc, trace, _ = self.run_trace(LOG + CLEAN_COUNT.replace("violations = 0.", "violations = 1."))
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("expected a Viol/Layer header after DRT-0199", proc.stderr)
+        self.assertIsNone(trace)
+
+    def test_duplicate_type_reports_its_line(self):
+        proc, trace, _ = self.run_trace(LOG.replace("Short                0      4", "Cut Spacing          0      4"))
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("route.log: line 11: duplicate violation type 'Cut Spacing'", proc.stderr)
+        self.assertIsNone(trace)
+
+    def test_unknown_option_is_rejected(self):
+        proc, _, _ = self.run_trace(options=("--unknown",))
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("--unknown", proc.stderr)
 
 
 if __name__ == "__main__":

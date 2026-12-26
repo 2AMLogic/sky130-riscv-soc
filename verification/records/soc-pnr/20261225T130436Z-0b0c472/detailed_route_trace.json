@@ -1,5 +1,5 @@
 {
- "log": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/verification/records/soc-pnr/20251225T130436Z-0b0c472/route_stage.log",
+ "log": "route_stage.log",
  "passes_started": 1,
  "iterations": [
   {

@@ -1,0 +1,662 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+[WARNING STA-1140] /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/repo/build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib line 1, library sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_lib already exists.
+Found 8 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 7096
+[INFO PPL-0002] Number of I/O             29
+[INFO PPL-0003] Number of I/O w/sink      29
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 31347.47 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: ( 10.120 10.880 ) ( 1939.820 1939.360 ) um
+[INFO GPL-0016] Core area:                  3721387.856 um^2
+[INFO GPL-0036] Movable instances area:     222019.184 um^2
+[INFO GPL-0037] Total instances area:       2534460.749 um^2
+[INFO GPL-0035] Pin density area adjust:     13629.589 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:             49754
+[INFO GPL-0007] Movable instances:               27579
+[INFO GPL-0008] Fixed instances:                 18667
+[INFO GPL-0009] Dummy instances:                  3508
+[INFO GPL-0010] Number of nets:                  28125
+[INFO GPL-0011] Number of pins:                  85682
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 1950.000 1950.000 ) um
+[INFO GPL-0013] Placement BBox: ( 10.120 10.880 ) ( 1939.820 1939.360 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                3721387.856 um^2
+[INFO GPL-0017] Fixed instances area:       2430424.720 um^2
+[INFO GPL-0018] Movable instances area:     235648.773 um^2
+[INFO GPL-0019] Utilization:                    18.254 %
+[INFO GPL-0020] Standard cells area:        235648.773 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 27579	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00834863 HPWL: 1594569460
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00024020 HPWL: 1270374483
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00018573 HPWL: 1251683547
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00010040 HPWL: 1217434358
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00008875 HPWL: 1198998803
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00007300 HPWL: 1211390060
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00006359 HPWL: 1217009353
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00003401 HPWL: 1219630878
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00003874 HPWL: 1219788426
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00003596 HPWL: 1219844030
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00004643 HPWL: 1218982537
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00002544 HPWL: 1217128665
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00003120 HPWL: 1216494039
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00002588 HPWL: 1214656328
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00001654 HPWL: 1212701995
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00001397 HPWL: 1212433726
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00001038 HPWL: 1210543134
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00000539 HPWL: 1210364696
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.3500
+[INFO GPL-0024] Movable insts average area:      8.544 um^2
+[INFO GPL-0025] Ideal bin area:                 24.413 um^2
+[INFO GPL-0026] Ideal bin count:                152435
+[INFO GPL-0027] Total bin area:             3721387.856 um^2
+[INFO GPL-0028] Bin count (X, Y):         256 ,    256
+[INFO GPL-0029] Bin size (W * H):       7.538 *  7.533 um
+[INFO GPL-0030] Number of bins:                  65536
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9876 |  4.425391e+05 |   +0.00% |  2.96e-16 |      
+       10 |   0.9811 |  4.818167e+05 |   +8.88% |  4.79e-16 |      
+       20 |   0.9784 |  4.909739e+05 |   +1.90% |  7.80e-16 |      
+       30 |   0.9767 |  4.981936e+05 |   +1.47% |  1.27e-15 |      
+       40 |   0.9759 |  5.030828e+05 |   +0.98% |  2.07e-15 |      
+       50 |   0.9757 |  5.056110e+05 |   +0.50% |  3.36e-15 |      
+       60 |   0.9755 |  5.062216e+05 |   +0.12% |  5.48e-15 |      
+       70 |   0.9754 |  5.060756e+05 |   -0.03% |  8.93e-15 |      
+       80 |   0.9755 |  5.057474e+05 |   -0.06% |  1.45e-14 |      
+       90 |   0.9756 |  5.054117e+05 |   -0.07% |  2.37e-14 |      
+      100 |   0.9757 |  5.051911e+05 |   -0.04% |  3.86e-14 |      
+      110 |   0.9758 |  5.051976e+05 |   +0.00% |  6.28e-14 |      
+      120 |   0.9758 |  5.054741e+05 |   +0.05% |  1.02e-13 |      
+      130 |   0.9758 |  5.060797e+05 |   +0.12% |  1.67e-13 |      
+      140 |   0.9756 |  5.072945e+05 |   +0.24% |  2.71e-13 |      
+      150 |   0.9754 |  5.098611e+05 |   +0.51% |  4.42e-13 |      
+      160 |   0.9745 |  5.155854e+05 |   +1.12% |  7.20e-13 |      
+      170 |   0.9713 |  5.281403e+05 |   +2.44% |  1.17e-12 |      
+      180 |   0.9622 |  5.511193e+05 |   +4.35% |  1.90e-12 |      
+      190 |   0.9463 |  5.857807e+05 |   +6.29% |  3.09e-12 |      
+      200 |   0.9279 |  6.178244e+05 |   +5.47% |  5.01e-12 |      
+      210 |   0.9029 |  6.478147e+05 |   +4.85% |  8.14e-12 |      
+      220 |   0.8699 |  6.800218e+05 |   +4.97% |  1.32e-11 |      
+      230 |   0.8481 |  7.178615e+05 |   +5.56% |  2.14e-11 |      
+      240 |   0.8462 |  7.754389e+05 |   +8.02% |  3.47e-11 |      
+      250 |   0.8493 |  8.532111e+05 |  +10.03% |  5.60e-11 |      
+      260 |   0.8398 |  9.469998e+05 |  +10.99% |  9.04e-11 |      
+      270 |   0.7947 |  1.027489e+06 |   +8.50% |  1.46e-10 |      
+      280 |   0.7413 |  1.077907e+06 |   +4.91% |  2.36e-10 |      
+      290 |   0.7026 |  1.119284e+06 |   +3.84% |  3.83e-10 |      
+      300 |   0.6599 |  1.155616e+06 |   +3.25% |  6.22e-10 |      
+[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false.
+[INFO GPL-0101]    Iter: 308, overflow: 0.632, keep resizer changes at: 1, HPWL: 1192017486
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     35403
+    final |     +0.4% |      85 |     809 |           284 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 91 slew violations.
+[INFO RSZ-0036] Found 213 capacitance violations.
+[INFO RSZ-0039] Resized 85 instances.
+[INFO RSZ-0038] Inserted 809 buffers in 284 nets.
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |     18973
+     1800 |     -0.0% |      40 |        6 |     17173
+     3600 |     -0.0% |     260 |       28 |     15373
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_288_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_288_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_285_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_285_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_282_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_282_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_279_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_279_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_276_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_276_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_273_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_273_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_270_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_270_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_267_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_267_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_264_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_264_/Y after 1 rounds of buffering (no solution meets design rules)
+     5400 |     -0.1% |     381 |       45 |     13573
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_706_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_706_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_461_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_461_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1925_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1925_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1917_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1917_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_464_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_464_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1922_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1922_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1920_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1920_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_749_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_749_/X after 1 rounds of buffering (no solution meets design rules)
+     7200 |     -0.1% |     671 |      217 |     11773
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1977_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1977_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1984_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1984_/X after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_2044_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_2044_/X after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1983_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1983_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1979_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1979_/Y after 1 rounds of buffering (no solution meets design rules)
+     9000 |     -0.2% |     767 |      242 |      9973
+    10800 |     -0.2% |     953 |      300 |      8173
+    12600 |     -0.2% |    1087 |      346 |      6373
+    14400 |     -0.2% |    1217 |      365 |      4573
+    16200 |     -0.2% |    1353 |      381 |      2773
+    18000 |     -0.3% |    1631 |      411 |       973
+    final |     -0.5% |    2158 |      446 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 3.3473295e-09
+[INFO GPL-0107] Timing-driven: repair_design delta area: -2062.243 um^2 (-0.88%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: -903 (-3.27%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 1255, deleted: 2158
+[INFO GPL-0110] Timing-driven: new target density: 0.34840256
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      310 |   0.6050 |  1.166286e+06 |   +0.92% |  1.01e-09 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 312
+      311 |   0.5991 |  1.156370e+06 |          |           |      
+      320 |   0.5243 |  1.184713e+06 |   +1.58% |  1.63e-09 |      
+      330 |   0.4895 |  1.161445e+06 |   -1.96% |  2.65e-09 |      
+      340 |   0.4305 |  1.186778e+06 |   +2.18% |  4.30e-09 |      
+      350 |   0.3900 |  1.200030e+06 |   +1.12% |  6.99e-09 |      
+      360 |   0.3508 |  1.204654e+06 |   +0.39% |  1.14e-08 |      
+      370 |   0.3165 |  1.209360e+06 |   +0.39% |  1.71e-08 |      
+[INFO GPL-0040] Routability iteration: 1
+[WARNING GRT-0281] Net u_core/clk has a large fanout of 2422 terminals.
+[INFO GPL-0041] Total routing overflow: 869.4853
+[INFO GPL-0042] Number of overflowed tiles: 45755 (57.54%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1582
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1374
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1140
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0876
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1478
+[INFO GPL-0048] Routing congestion (1.1478) lower than previous minimum (1e+30). Updating minimum.
+[INFO GPL-0086] Inflated area:                 782.577 um^2 (+0.34%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26724, After: 26628 (-0.36%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 216188.327, After: 215408.271 (-0.36%)
+[INFO GPL-0078] Removed fillers count: 96, area removed: 776.596 um^2. Remaining area to be compensated by modifying density: 5.981 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          215408.271 um^2 (-0.36%)
+[INFO GPL-0061] Total non-inflated area:    449777.378 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450559.955 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      380 |   0.5569 |  1.190298e+06 |   -1.58% |  1.20e-09 |      
+      390 |   0.5222 |  1.156369e+06 |   -2.85% |  1.76e-09 |      
+      400 |   0.4893 |  1.144646e+06 |   -1.01% |  2.59e-09 |      
+      410 |   0.4427 |  1.159161e+06 |   +1.27% |  3.81e-09 |      
+      420 |   0.4101 |  1.173445e+06 |   +1.23% |  5.61e-09 |      
+      430 |   0.3798 |  1.178918e+06 |   +0.47% |  8.25e-09 |      
+      440 |   0.3434 |  1.177946e+06 |   -0.08% |  1.21e-08 |      
+      450 |   0.3164 |  1.176467e+06 |   -0.13% |  1.79e-08 |      
+[INFO GPL-0040] Routability iteration: 2
+[INFO GPL-0041] Total routing overflow: 862.1625
+[INFO GPL-0042] Number of overflowed tiles: 45737 (57.51%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1434
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1274
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1091
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0857
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1354
+[INFO GPL-0048] Routing congestion (1.1354) lower than previous minimum (1.148). Updating minimum.
+[INFO GPL-0086] Inflated area:                 578.661 um^2 (+0.25%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26628, After: 26557 (-0.27%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 215408.271, After: 214833.914 (-0.27%)
+[INFO GPL-0078] Removed fillers count: 71, area removed: 574.357 um^2. Remaining area to be compensated by modifying density: 4.304 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          214833.914 um^2 (-0.27%)
+[INFO GPL-0061] Total non-inflated area:    449781.681 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450360.342 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      460 |   0.5396 |  1.171461e+06 |   -0.43% |  1.34e-09 |      
+      470 |   0.5183 |  1.149220e+06 |   -1.90% |  1.98e-09 |      
+      480 |   0.4750 |  1.152985e+06 |   +0.33% |  2.91e-09 |      
+      490 |   0.4347 |  1.170702e+06 |   +1.54% |  4.27e-09 |      
+      500 |   0.3999 |  1.179799e+06 |   +0.78% |  6.29e-09 |      
+      510 |   0.3707 |  1.181827e+06 |   +0.17% |  9.25e-09 |      
+      520 |   0.3372 |  1.181002e+06 |   -0.07% |  1.36e-08 |      
+      530 |   0.3053 |  1.180213e+06 |   -0.07% |  2.01e-08 |      
+[INFO GPL-0040] Routability iteration: 3
+[INFO GPL-0041] Total routing overflow: 862.0356
+[INFO GPL-0042] Number of overflowed tiles: 45753 (57.53%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1455
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1282
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1092
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0854
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1369
+[INFO GPL-0049] Routing congestion (1.1369) higher than minimum (1.1354). Consecutive non-improvement count: 1.
+[INFO GPL-0086] Inflated area:                 620.846 um^2 (+0.26%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26557, After: 26481 (-0.29%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 214833.914, After: 214219.109 (-0.29%)
+[INFO GPL-0078] Removed fillers count: 76, area removed: 614.805 um^2. Remaining area to be compensated by modifying density: 6.041 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          214219.109 um^2 (-0.29%)
+[INFO GPL-0061] Total non-inflated area:    449787.723 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450408.569 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      540 |   0.5338 |  1.179558e+06 |   -0.06% |  1.45e-09 |      
+      550 |   0.5116 |  1.144372e+06 |   -2.98% |  2.13e-09 |      
+      560 |   0.4652 |  1.156101e+06 |   +1.02% |  3.14e-09 |      
+      570 |   0.4279 |  1.170370e+06 |   +1.23% |  4.62e-09 |      
+      580 |   0.3972 |  1.177842e+06 |   +0.64% |  6.80e-09 |      
+      590 |   0.3609 |  1.180043e+06 |   +0.19% |  1.00e-08 |      
+      600 |   0.3335 |  1.177425e+06 |   -0.22% |  1.47e-08 |      
+      610 |   0.3017 |  1.178907e+06 |   +0.13% |  2.17e-08 |      
+[INFO GPL-0040] Routability iteration: 4
+[INFO GPL-0041] Total routing overflow: 863.6392
+[INFO GPL-0042] Number of overflowed tiles: 45749 (57.53%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1425
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1273
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1083
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0853
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1349
+[INFO GPL-0049] Routing congestion (1.1349) higher than minimum (1.1354). Consecutive non-improvement count: 2.
+[INFO GPL-0086] Inflated area:                 639.889 um^2 (+0.27%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26481, After: 26402 (-0.30%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 214219.109, After: 213580.035 (-0.30%)
+[INFO GPL-0078] Removed fillers count: 79, area removed: 639.074 um^2. Remaining area to be compensated by modifying density: 0.815 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          213580.035 um^2 (-0.30%)
+[INFO GPL-0061] Total non-inflated area:    449788.538 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450428.427 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      620 |   0.5314 |  1.179855e+06 |   +0.08% |  1.51e-09 |      
+      630 |   0.5093 |  1.143424e+06 |   -3.09% |  2.22e-09 |      
+      640 |   0.4612 |  1.157012e+06 |   +1.19% |  3.27e-09 |      
+      650 |   0.4254 |  1.172189e+06 |   +1.31% |  4.80e-09 |      
+      660 |   0.3937 |  1.179353e+06 |   +0.61% |  7.07e-09 |      
+      670 |   0.3607 |  1.181747e+06 |   +0.20% |  1.04e-08 |      
+      680 |   0.3307 |  1.179612e+06 |   -0.18% |  1.53e-08 |      
+      690 |   0.2986 |  1.179545e+06 |   -0.01% |  2.26e-08 |      
+[INFO GPL-0040] Routability iteration: 5
+[INFO GPL-0041] Total routing overflow: 862.0410
+[INFO GPL-0042] Number of overflowed tiles: 45754 (57.53%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1406
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1271
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1086
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0852
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1339
+[INFO GPL-0048] Routing congestion (1.1339) lower than previous minimum (1.135). Updating minimum.
+[INFO GPL-0086] Inflated area:                 770.544 um^2 (+0.33%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26402, After: 26307 (-0.36%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 213580.035, After: 212811.529 (-0.36%)
+[INFO GPL-0078] Removed fillers count: 95, area removed: 768.506 um^2. Remaining area to be compensated by modifying density: 2.037 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          212811.529 um^2 (-0.36%)
+[INFO GPL-0061] Total non-inflated area:    449790.576 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450561.119 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      700 |   0.5331 |  1.171706e+06 |   -0.66% |  1.57e-09 |      
+      710 |   0.5056 |  1.145412e+06 |   -2.24% |  2.31e-09 |      
+      720 |   0.4574 |  1.161410e+06 |   +1.40% |  3.39e-09 |      
+      730 |   0.4239 |  1.175022e+06 |   +1.17% |  4.99e-09 |      
+      740 |   0.3894 |  1.182644e+06 |   +0.65% |  7.35e-09 |      
+      750 |   0.3565 |  1.183573e+06 |   +0.08% |  1.08e-08 |      
+      760 |   0.3282 |  1.177579e+06 |   -0.51% |  1.59e-08 |      
+[INFO GPL-0040] Routability iteration: 6
+[INFO GPL-0041] Total routing overflow: 858.8632
+[INFO GPL-0042] Number of overflowed tiles: 45750 (57.53%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1424
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1284
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1085
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0851
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1354
+[INFO GPL-0049] Routing congestion (1.1354) higher than minimum (1.1339). Consecutive non-improvement count: 1.
+[INFO GPL-0086] Inflated area:                 825.117 um^2 (+0.35%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26307, After: 26206 (-0.38%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 212811.529, After: 211994.485 (-0.38%)
+[INFO GPL-0078] Removed fillers count: 101, area removed: 817.044 um^2. Remaining area to be compensated by modifying density: 8.073 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          211994.485 um^2 (-0.38%)
+[INFO GPL-0061] Total non-inflated area:    449798.649 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450623.766 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      770 |   0.5870 |  1.177180e+06 |   -0.03% |  1.11e-09 |      
+      780 |   0.5301 |  1.168200e+06 |   -0.76% |  1.63e-09 |      
+      790 |   0.5020 |  1.146879e+06 |   -1.83% |  2.40e-09 |      
+      800 |   0.4532 |  1.160399e+06 |   +1.18% |  3.54e-09 |      
+      810 |   0.4216 |  1.172474e+06 |   +1.04% |  5.20e-09 |      
+      820 |   0.3882 |  1.180862e+06 |   +0.72% |  7.65e-09 |      
+      830 |   0.3547 |  1.180962e+06 |   +0.01% |  1.13e-08 |      
+      840 |   0.3254 |  1.181998e+06 |   +0.09% |  1.66e-08 |      
+[INFO GPL-0040] Routability iteration: 7
+[INFO GPL-0041] Total routing overflow: 853.9616
+[INFO GPL-0042] Number of overflowed tiles: 45748 (57.53%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1375
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1227
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1030
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0829
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1301
+[INFO GPL-0048] Routing congestion (1.1301) lower than previous minimum (1.134). Updating minimum.
+[INFO GPL-0086] Inflated area:                 717.414 um^2 (+0.30%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26206, After: 26118 (-0.34%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 211994.485, After: 211282.606 (-0.34%)
+[INFO GPL-0078] Removed fillers count: 88, area removed: 711.880 um^2. Remaining area to be compensated by modifying density: 5.535 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          211282.606 um^2 (-0.34%)
+[INFO GPL-0061] Total non-inflated area:    449804.184 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450521.598 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      850 |   0.5882 |  1.177180e+06 |   -0.41% |  1.11e-09 |      
+      860 |   0.5308 |  1.168458e+06 |   -0.74% |  1.63e-09 |      
+      870 |   0.5022 |  1.147606e+06 |   -1.78% |  2.40e-09 |      
+      880 |   0.4538 |  1.164368e+06 |   +1.46% |  3.53e-09 |      
+      890 |   0.4225 |  1.176079e+06 |   +1.01% |  5.20e-09 |      
+      900 |   0.3894 |  1.182873e+06 |   +0.58% |  7.65e-09 |      
+      910 |   0.3554 |  1.182225e+06 |   -0.05% |  1.13e-08 |      
+      920 |   0.3271 |  1.182689e+06 |   +0.04% |  1.66e-08 |      
+[INFO GPL-0040] Routability iteration: 8
+[INFO GPL-0041] Total routing overflow: 847.7108
+[INFO GPL-0042] Number of overflowed tiles: 45745 (57.52%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1421
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1243
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1034
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0828
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1332
+[INFO GPL-0049] Routing congestion (1.1332) higher than minimum (1.1301). Consecutive non-improvement count: 1.
+[INFO GPL-0086] Inflated area:                 703.025 um^2 (+0.29%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26118, After: 26032 (-0.33%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 211282.606, After: 210586.905 (-0.33%)
+[INFO GPL-0078] Removed fillers count: 86, area removed: 695.700 um^2. Remaining area to be compensated by modifying density: 7.325 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          210586.905 um^2 (-0.33%)
+[INFO GPL-0061] Total non-inflated area:    449811.509 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450514.534 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      930 |   0.5804 |  1.182765e+06 |   +0.01% |  1.15e-09 |      
+      940 |   0.5307 |  1.162907e+06 |   -1.68% |  1.70e-09 |      
+      950 |   0.4983 |  1.145223e+06 |   -1.52% |  2.50e-09 |      
+      960 |   0.4508 |  1.164872e+06 |   +1.72% |  3.67e-09 |      
+      970 |   0.4203 |  1.173602e+06 |   +0.75% |  5.40e-09 |      
+      980 |   0.3862 |  1.179560e+06 |   +0.51% |  7.94e-09 |      
+      990 |   0.3509 |  1.185356e+06 |   +0.49% |  1.17e-08 |      
+     1000 |   0.3223 |  1.183488e+06 |   -0.16% |  1.72e-08 |      
+[INFO GPL-0040] Routability iteration: 9
+[INFO GPL-0041] Total routing overflow: 847.3091
+[INFO GPL-0042] Number of overflowed tiles: 45736 (57.51%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1438
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1248
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1034
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0823
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1343
+[INFO GPL-0049] Routing congestion (1.1343) higher than minimum (1.1301). Consecutive non-improvement count: 2.
+[INFO GPL-0086] Inflated area:                 750.935 um^2 (+0.31%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 26032, After: 25940 (-0.35%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 210586.905, After: 209842.668 (-0.35%)
+[INFO GPL-0078] Removed fillers count: 92, area removed: 744.238 um^2. Remaining area to be compensated by modifying density: 6.697 um^2
+[INFO GPL-0058] White space area:           1290963.136 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     449774.846 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          209842.668 um^2 (-0.35%)
+[INFO GPL-0061] Total non-inflated area:    449818.205 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        450569.140 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.3484
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to snapshot.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+     1010 |   0.5653 |  1.190218e+06 |   +0.57% |  1.20e-09 |      
+     1020 |   0.5274 |  1.162669e+06 |   -2.31% |  1.76e-09 |      
+     1030 |   0.4948 |  1.150869e+06 |   -1.01% |  2.60e-09 |      
+     1040 |   0.4483 |  1.166529e+06 |   +1.36% |  3.82e-09 |      
+     1050 |   0.4167 |  1.178453e+06 |   +1.02% |  5.61e-09 |      
+     1060 |   0.3854 |  1.181920e+06 |   +0.29% |  8.26e-09 |      
+     1070 |   0.3494 |  1.186721e+06 |   +0.41% |  1.22e-08 |      
+     1080 |   0.3176 |  1.185030e+06 |   -0.14% |  1.79e-08 |      
+[INFO GPL-0040] Routability iteration: 10
+[INFO GPL-0041] Total routing overflow: 847.1585
+[INFO GPL-0042] Number of overflowed tiles: 45756 (57.54%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1413
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1248
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1033
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.0819
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1330
+[INFO GPL-0049] Routing congestion (1.1330) higher than minimum (1.1301). Consecutive non-improvement count: 3.
+[INFO GPL-0086] Inflated area:                 764.195 um^2 (+0.32%)
+[INFO GPL-0052] Placement target density:       0.3484
+[INFO GPL-0076] Removing fillers, count: Before: 25940, After: 25846 (-0.36%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 209842.668, After: 209082.251 (-0.36%)
+[INFO GPL-0078] Removed fillers count: 94, area removed: 760.417 um^2. Remaining area to be compensated by modifying density: 3.778 um^2
+[INFO GPL-0054] No improvement in routing congestion for 3 consecutive iterations (limit is 3).
+[INFO GPL-0055] Reverting inflation values and target density from the iteration with minimum observed routing congestion.
+[INFO GPL-0056] Minimum observed routing congestion: 1.1301
+[INFO GPL-0057] Target density at minimum routing congestion: 0.3484
+[INFO GPL-0080] Restoring 360 previously removed fillers.
+[INFO GPL-0081] Number of fillers before restoration 25846 and after 26206 . Relative change: +1.39%%
+[INFO GPL-0082] Total filler area before restoration 209082.25 and after 211994.49 (um^2). Relative change: +1.39%%
+[INFO GPL-0089] Routability finished. Reverting to minimal observed routing congestion, could not reach target.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+     1090 |   0.5574 |  1.190426e+06 |   +0.46% |  1.20e-09 |      
+     1100 |   0.5236 |  1.157641e+06 |   -2.75% |  1.76e-09 |      
+     1110 |   0.4906 |  1.146977e+06 |   -0.92% |  2.59e-09 |      
+     1120 |   0.4431 |  1.163456e+06 |   +1.44% |  3.81e-09 |      
+     1130 |   0.4123 |  1.176430e+06 |   +1.12% |  5.60e-09 |      
+     1140 |   0.3800 |  1.183478e+06 |   +0.60% |  8.25e-09 |      
+     1150 |   0.3450 |  1.180981e+06 |   -0.21% |  1.21e-08 |      
+     1160 |   0.3136 |  1.181637e+06 |   +0.06% |  1.79e-08 |      
+     1170 |   0.2860 |  1.177588e+06 |   -0.34% |  2.63e-08 |      
+     1180 |   0.2581 |  1.173730e+06 |   -0.33% |  3.88e-08 |      
+     1190 |   0.2303 |  1.168136e+06 |   -0.48% |  5.71e-08 |      
+     1200 |   0.2022 |  1.163567e+06 |   -0.39% |  8.41e-08 |      
+[INFO GPL-0100] Timing-driven iteration 2/2, virtual: false.
+[INFO GPL-0101]    Iter: 1205, overflow: 0.193, keep resizer changes at: 1, HPWL: 1161524647
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     34500
+    final |     +0.2% |      17 |     627 |           504 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 182 slew violations.
+[INFO RSZ-0036] Found 323 capacitance violations.
+[INFO RSZ-0039] Resized 17 instances.
+[INFO RSZ-0038] Inserted 627 buffers in 504 nets.
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |     18973
+     1800 |     -0.0% |       6 |        5 |     17173
+     3600 |     -0.0% |      28 |       23 |     15373
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_288_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_288_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_285_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_285_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_282_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_282_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_279_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_279_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_276_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_276_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_273_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_273_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_270_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_270_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_267_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_267_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_264_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_264_/Y after 1 rounds of buffering (no solution meets design rules)
+     5400 |     +0.0% |      45 |       49 |     13573
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_706_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_706_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_461_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_461_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1925_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1925_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1917_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1917_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_464_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_464_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1922_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1922_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1920_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1920_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/load_store_unit_i/_749_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/load_store_unit_i/_749_/X after 1 rounds of buffering (no solution meets design rules)
+     7200 |     -0.0% |     247 |      228 |     11773
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1977_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1977_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1984_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1984_/X after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_2044_/X.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_2044_/X after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1983_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1983_/Y after 1 rounds of buffering (no solution meets design rules)
+[WARNING RSZ-2009] Skipping buffering because no valid buffering solution satisfying the design rules can be found for net connected to pin u_core/u_cve2_core/ex_block_i/alu_i/_1979_/Y.
+[WARNING RSZ-2005] cannot find a viable buffering solution on pin u_core/u_cve2_core/ex_block_i/alu_i/_1979_/Y after 1 rounds of buffering (no solution meets design rules)
+     9000 |     -0.0% |     272 |      265 |      9973
+    10800 |     -0.0% |     335 |      356 |      8173
+    12600 |     -0.0% |     381 |      417 |      6373
+    14400 |     -0.0% |     402 |      453 |      4573
+    16200 |     +0.0% |     419 |      487 |      2773
+    18000 |     +0.0% |     449 |      547 |       973
+    final |     -0.1% |     933 |      598 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 2.8289247e-09
+[INFO GPL-0107] Timing-driven: repair_design delta area: 2115.283 um^2 (+0.88%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 292 (+1.09%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 1225, deleted: 933
+[INFO GPL-0110] Timing-driven: new target density: 0.3517415
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+     1210 |   0.1751 |  1.182827e+06 |   +1.66% |  1.24e-07 |      
+     1220 |   0.1544 |  1.163811e+06 |   -1.61% |  1.82e-07 |      
+     1230 |   0.1347 |  1.152880e+06 |   -0.94% |  2.68e-07 |      
+     1240 |   0.1159 |  1.145713e+06 |   -0.62% |  3.95e-07 |      
+     1250 |   0.1005 |  1.142689e+06 |   -0.26% |  5.82e-07 |      
+     1251 |   0.0987 |  1.142428e+06 |          |  6.29e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 1251
+[INFO GPL-1017] Routability mode iteration count: 844
+[INFO GPL-1005] Routability final weighted congestion: 1.1019
+[INFO GPL-1002] Placed Cell Area            239919.4466
+[INFO GPL-1003] Available Free Area         1290963.1360
+[INFO GPL-1004] Minimum Feasible Density        0.1900 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.2065
+[INFO GPL-1008]     - For 80% usage of free space: 0.2323
+[INFO GPL-1009]     - For 50% usage of free space: 0.3717
+[INFO GPL-1011] Original area (um^2): 235648.77
+[INFO GPL-1012] Total routability artificial inflation: 4217.63 (+1.79%)
+[INFO GPL-1013] Total timing-driven delta area: 53.04 (+0.02%)
+[INFO GPL-1014] Final placement area: 239919.45 (+1.81%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     34792
+    final |     +0.2% |       0 |     602 |           474 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 154 slew violations.
+[INFO RSZ-0036] Found 320 capacitance violations.
+[INFO RSZ-0038] Inserted 602 buffers in 474 nets.
+[INFO RSZ-0504] Runtime: 3.09s
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.94s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.07s
+[INFO DPL-0006] Core area: 3721387.86 um^2
+[INFO DPL-0007] Movable instances area: 226997.71 um^2
+[INFO DPL-0008] Fixed instances area within core: 2299653.93 um^2
+[INFO DPL-0009] Utilization: 67.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 46229 cells
+[INFO DPL-0393]   height 154 row(s): 8 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          8 |         2 |         6
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.80s
+Placement Analysis
+---------------------------------
+total displacement     141946.2 u
+average displacement        3.1 u
+max displacement          426.8 u
+original HPWL         1145063.2 u
+legalized HPWL        1205392.6 u
+delta HPWL                    5 %
+
+===KLT_SETUP_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_SETUP_VIOLATIONS_END===
+===KLT_HOLD_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_HOLD_VIOLATIONS_END===

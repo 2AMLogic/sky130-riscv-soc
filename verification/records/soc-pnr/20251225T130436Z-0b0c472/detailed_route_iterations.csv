@@ -1,0 +1,37 @@
+pass,iteration,state,violations,delta,last_progress_pct,progress_violations,cpu_s,elapsed_s,wirelength_um,vias,by_type,by_layer
+1,0,completed,34590,,100,31769,1238,621,1793104,194697,Cut Spacing:77;Metal Spacing:6255;Min Hole:16;NS Metal:1;Recheck:2821;Short:25420,li1:16;mcon:79;met1:23790;via:24;met2:7556;via2:6;met3:2167;via3:3;met4:733;via4:9;met5:207
+1,1,completed,22219,-12371,100,22219,1052,530,1785370,194122,Cut Spacing:84;Metal Spacing:4833;Min Hole:3;NS Metal:1;Short:17298,mcon:80;met1:17939;via:3;met2:3535;via2:1;met3:492;via3:5;met4:140;met5:24
+1,2,completed,19489,-2730,100,19489,1005,506,1782109,193043,Cut Spacing:79;Metal Spacing:4373;Min Hole:2;NS Metal:1;Short:15034,mcon:75;met1:15836;via:3;met2:3075;via2:4;met3:378;met4:107;met5:11
+1,3,completed,7162,-12327,100,7162,1417,717,1783472,200144,Cut Spacing:22;Metal Spacing:1936;Short:5204,mcon:18;met1:5398;via:6;met2:1532;met3:198;met4:10
+1,4,completed,4707,-2455,100,4707,809,427,1783576,200395,Cut Spacing:15;Metal Spacing:1118;Short:3574,mcon:14;met1:3379;via:3;met2:1091;met3:210;met4:10
+1,5,completed,3742,-965,100,3742,794,466,1783906,200714,Cut Spacing:13;Metal Spacing:768;Short:2961,mcon:12;met1:2447;via:5;met2:1153;met3:114;met4:11
+1,6,completed,3578,-164,100,3578,956,548,1783881,200771,Cut Spacing:7;Metal Spacing:758;Short:2813,mcon:6;met1:2296;via:4;met2:1148;met3:113;met4:11
+1,7,completed,3162,-416,100,3162,769,484,1783968,200837,Cut Spacing:6;Metal Spacing:637;Short:2519,mcon:5;met1:1949;via:4;met2:1051;met3:129;met4:24
+1,8,completed,3041,-121,100,3041,1051,817,1783967,200896,Cut Spacing:3;Metal Spacing:737;Min Hole:2;NS Metal:1;Short:2298,mcon:2;met1:1989;via:2;met2:938;met3:86;met4:24
+1,9,completed,2912,-129,100,2912,851,566,1783984,200897,Cut Spacing:3;Metal Spacing:710;Min Hole:1;Short:2198,mcon:2;met1:1871;via:2;met2:927;met3:86;met4:24
+1,10,completed,2173,-739,100,2173,1377,1093,1784327,201057,Cut Spacing:2;Metal Spacing:545;Short:1626,mcon:1;met1:1410;via:1;met2:650;met3:87;met4:24
+1,11,completed,1547,-626,100,1547,969,771,1784302,201103,Cut Spacing:1;Metal Spacing:405;Short:1141,met1:834;via:2;met2:605;met3:85;met4:21
+1,12,completed,1351,-196,100,1351,1288,1240,1784319,201158,Cut Spacing:2;Metal Spacing:376;Short:973,mcon:2;met1:732;via:1;met2:575;met3:39;met4:2
+1,13,completed,1127,-224,100,1127,1789,1598,1784206,201146,Cut Spacing:1;Metal Spacing:295;Short:831,mcon:1;met1:633;met2:471;met3:14;met4:8
+1,14,completed,761,-366,100,761,2076,1999,1784326,201164,Cut Spacing:3;Metal Spacing:205;Short:553,mcon:3;met1:442;met2:300;met3:16
+1,15,completed,696,-65,100,696,624,620,1784250,201136,Metal Spacing:197;Short:499,met1:413;met2:272;met3:2;met4:9
+1,16,completed,637,-59,100,637,608,609,1784251,201168,Cut Spacing:2;Metal Spacing:145;Short:490,mcon:1;met1:368;via:2;met2:213;met3:34;met4:19
+1,17,completed,1404,767,100,1404,548,432,1784351,201178,Cut Spacing:2;Metal Spacing:338;Short:1064,mcon:1;met1:668;via:2;met2:571;met3:117;met4:45
+1,18,completed,576,-828,100,576,1408,1392,1784299,201207,Metal Spacing:151;Min Hole:1;Short:424,met1:277;met2:247;met3:13;met4:39
+1,19,completed,559,-17,100,559,733,734,1784237,201221,Metal Spacing:155;Short:404,met1:262;met2:234;met3:27;met4:36
+1,20,completed,502,-57,100,502,506,506,1784279,201208,Metal Spacing:108;Short:394,met1:287;met2:178;met3:26;met4:11
+1,21,completed,427,-75,100,427,276,269,1784292,201209,Metal Spacing:108;Short:319,met1:164;met2:222;met3:34;met4:7
+1,22,completed,351,-76,100,351,1479,1464,1784464,201209,Metal Spacing:102;Short:249,met1:189;met2:142;met3:16;met4:4
+1,23,completed,351,0,100,351,2967,2960,1784464,201209,Metal Spacing:102;Short:249,met1:189;met2:142;met3:16;met4:4
+1,24,completed,318,-33,100,318,1811,1800,1784439,201188,Metal Spacing:86;Short:232,met1:190;met2:107;met3:17;met4:4
+1,25,completed,1104,786,100,1104,214,166,1784512,201142,Cut Spacing:1;Metal Spacing:224;Short:879,mcon:1;met1:601;met2:398;via2:1;met3:92;met4:11
+1,26,completed,528,-576,100,528,4559,4540,1784728,201272,Cut Spacing:1;Metal Spacing:146;Short:381,mcon:1;met1:329;met2:192;met3:2;met4:4
+1,27,completed,399,-129,100,399,2960,2942,1784782,201279,Metal Spacing:142;Short:257,met1:186;met2:165;met3:31;met4:17
+1,28,completed,280,-119,100,280,2533,2509,1784755,201293,Cut Spacing:1;Metal Spacing:76;Short:203,mcon:1;met1:158;met2:113;met3:3;met4:5
+1,29,completed,271,-9,100,271,295,285,1784772,201299,Cut Spacing:1;Metal Spacing:76;Short:194,mcon:1;met1:141;met2:121;met3:3;met4:5
+1,30,completed,269,-2,100,269,913,904,1784770,201298,Cut Spacing:1;Metal Spacing:74;Short:194,mcon:1;met1:139;met2:121;met3:3;met4:5
+1,31,completed,267,-2,100,267,773,777,1784760,201297,Cut Spacing:1;Metal Spacing:71;Short:195,mcon:1;met1:134;met2:124;met3:3;met4:5
+1,32,completed,267,0,100,267,2206,2229,1784760,201297,Cut Spacing:1;Metal Spacing:71;Short:195,mcon:1;met1:134;met2:124;met3:3;met4:5
+1,33,completed,267,0,100,267,86,46,1784760,201297,Cut Spacing:1;Metal Spacing:71;Short:195,mcon:1;met1:134;met2:124;met3:3;met4:5
+1,34,completed,264,-3,100,264,1169,1183,1784760,201296,Cut Spacing:1;Metal Spacing:68;Short:195,mcon:1;met1:134;met2:121;met3:3;met4:5
+1,35,in_progress,,,50,264,,,,,,

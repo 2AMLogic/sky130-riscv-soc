@@ -1,0 +1,3020 @@
+{
+ "log": "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-37/verification/records/soc-pnr/20251225T130436Z-0b0c472/route_stage.log",
+ "passes_started": 1,
+ "iterations": [
+  {
+   "pass": 1,
+   "iteration": 0,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     7572
+    ],
+    [
+     40,
+     7572
+    ],
+    [
+     50,
+     7572
+    ],
+    [
+     60,
+     16184
+    ],
+    [
+     70,
+     16184
+    ],
+    [
+     80,
+     23467
+    ],
+    [
+     90,
+     23467
+    ],
+    [
+     100,
+     31769
+    ]
+   ],
+   "violations": 34590,
+   "layers": [
+    "li1",
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "via2",
+    "met3",
+    "via3",
+    "met4",
+    "via4",
+    "met5"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "li1": 0,
+     "mcon": 75,
+     "met1": 0,
+     "via": 0,
+     "met2": 0,
+     "via2": 1,
+     "met3": 0,
+     "via3": 0,
+     "met4": 0,
+     "via4": 1,
+     "met5": 0
+    },
+    "Metal Spacing": {
+     "li1": 0,
+     "mcon": 0,
+     "met1": 3944,
+     "via": 0,
+     "met2": 1541,
+     "via2": 0,
+     "met3": 609,
+     "via3": 0,
+     "met4": 126,
+     "via4": 0,
+     "met5": 35
+    },
+    "Min Hole": {
+     "li1": 0,
+     "mcon": 0,
+     "met1": 16,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "via3": 0,
+     "met4": 0,
+     "via4": 0,
+     "met5": 0
+    },
+    "NS Metal": {
+     "li1": 0,
+     "mcon": 0,
+     "met1": 1,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "via3": 0,
+     "met4": 0,
+     "via4": 0,
+     "met5": 0
+    },
+    "Recheck": {
+     "li1": 16,
+     "mcon": 0,
+     "met1": 1474,
+     "via": 0,
+     "met2": 791,
+     "via2": 0,
+     "met3": 205,
+     "via3": 0,
+     "met4": 262,
+     "via4": 0,
+     "met5": 73
+    },
+    "Short": {
+     "li1": 0,
+     "mcon": 4,
+     "met1": 18355,
+     "via": 24,
+     "met2": 5224,
+     "via2": 5,
+     "met3": 1353,
+     "via3": 3,
+     "met4": 345,
+     "via4": 8,
+     "met5": 99
+    }
+   },
+   "cpu_s": 1238,
+   "elapsed_s": 621,
+   "wirelength_um": 1793104,
+   "vias": 194697
+  },
+  {
+   "pass": 1,
+   "iteration": 1,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     34590
+    ],
+    [
+     20,
+     34590
+    ],
+    [
+     30,
+     31585
+    ],
+    [
+     40,
+     31585
+    ],
+    [
+     50,
+     31585
+    ],
+    [
+     60,
+     28926
+    ],
+    [
+     70,
+     28926
+    ],
+    [
+     80,
+     25475
+    ],
+    [
+     90,
+     25475
+    ],
+    [
+     100,
+     22219
+    ]
+   ],
+   "violations": 22219,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "via2",
+    "met3",
+    "via3",
+    "met4",
+    "met5"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 80,
+     "met1": 0,
+     "via": 0,
+     "met2": 0,
+     "via2": 1,
+     "met3": 0,
+     "via3": 3,
+     "met4": 0,
+     "met5": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 3477,
+     "via": 0,
+     "met2": 996,
+     "via2": 0,
+     "met3": 261,
+     "via3": 0,
+     "met4": 87,
+     "met5": 12
+    },
+    "Min Hole": {
+     "mcon": 0,
+     "met1": 3,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "via3": 0,
+     "met4": 0,
+     "met5": 0
+    },
+    "NS Metal": {
+     "mcon": 0,
+     "met1": 1,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "via3": 0,
+     "met4": 0,
+     "met5": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 14458,
+     "via": 3,
+     "met2": 2539,
+     "via2": 0,
+     "met3": 231,
+     "via3": 2,
+     "met4": 53,
+     "met5": 12
+    }
+   },
+   "cpu_s": 1052,
+   "elapsed_s": 530,
+   "wirelength_um": 1785370,
+   "vias": 194122
+  },
+  {
+   "pass": 1,
+   "iteration": 2,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     22219
+    ],
+    [
+     20,
+     22219
+    ],
+    [
+     30,
+     21351
+    ],
+    [
+     40,
+     21351
+    ],
+    [
+     50,
+     21351
+    ],
+    [
+     60,
+     20611
+    ],
+    [
+     70,
+     20611
+    ],
+    [
+     80,
+     20100
+    ],
+    [
+     90,
+     20100
+    ],
+    [
+     100,
+     19489
+    ]
+   ],
+   "violations": 19489,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "via2",
+    "met3",
+    "met4",
+    "met5"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 75,
+     "met1": 0,
+     "via": 0,
+     "met2": 0,
+     "via2": 4,
+     "met3": 0,
+     "met4": 0,
+     "met5": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 3182,
+     "via": 0,
+     "met2": 884,
+     "via2": 0,
+     "met3": 244,
+     "met4": 58,
+     "met5": 5
+    },
+    "Min Hole": {
+     "mcon": 0,
+     "met1": 2,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "met4": 0,
+     "met5": 0
+    },
+    "NS Metal": {
+     "mcon": 0,
+     "met1": 1,
+     "via": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "met4": 0,
+     "met5": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 12651,
+     "via": 3,
+     "met2": 2191,
+     "via2": 0,
+     "met3": 134,
+     "met4": 49,
+     "met5": 6
+    }
+   },
+   "cpu_s": 1005,
+   "elapsed_s": 506,
+   "wirelength_um": 1782109,
+   "vias": 193043
+  },
+  {
+   "pass": 1,
+   "iteration": 3,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     19489
+    ],
+    [
+     20,
+     19489
+    ],
+    [
+     30,
+     16493
+    ],
+    [
+     40,
+     16493
+    ],
+    [
+     50,
+     16493
+    ],
+    [
+     60,
+     13731
+    ],
+    [
+     70,
+     13731
+    ],
+    [
+     80,
+     10618
+    ],
+    [
+     90,
+     10618
+    ],
+    [
+     100,
+     7162
+    ]
+   ],
+   "violations": 7162,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 18,
+     "met1": 0,
+     "via": 4,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 1419,
+     "via": 0,
+     "met2": 426,
+     "met3": 90,
+     "met4": 1
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 3979,
+     "via": 2,
+     "met2": 1106,
+     "met3": 108,
+     "met4": 9
+    }
+   },
+   "cpu_s": 1417,
+   "elapsed_s": 717,
+   "wirelength_um": 1783472,
+   "vias": 200144
+  },
+  {
+   "pass": 1,
+   "iteration": 4,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     7162
+    ],
+    [
+     20,
+     7162
+    ],
+    [
+     30,
+     6415
+    ],
+    [
+     40,
+     6415
+    ],
+    [
+     50,
+     6415
+    ],
+    [
+     60,
+     5850
+    ],
+    [
+     70,
+     5850
+    ],
+    [
+     80,
+     5166
+    ],
+    [
+     90,
+     5166
+    ],
+    [
+     100,
+     4707
+    ]
+   ],
+   "violations": 4707,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 14,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 756,
+     "via": 0,
+     "met2": 263,
+     "met3": 98,
+     "met4": 1
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 2623,
+     "via": 2,
+     "met2": 828,
+     "met3": 112,
+     "met4": 9
+    }
+   },
+   "cpu_s": 809,
+   "elapsed_s": 427,
+   "wirelength_um": 1783576,
+   "vias": 200395
+  },
+  {
+   "pass": 1,
+   "iteration": 5,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     4707
+    ],
+    [
+     20,
+     4707
+    ],
+    [
+     30,
+     4202
+    ],
+    [
+     40,
+     4202
+    ],
+    [
+     50,
+     4202
+    ],
+    [
+     60,
+     4165
+    ],
+    [
+     70,
+     4165
+    ],
+    [
+     80,
+     3841
+    ],
+    [
+     90,
+     3841
+    ],
+    [
+     100,
+     3742
+    ]
+   ],
+   "violations": 3742,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 12,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 460,
+     "via": 0,
+     "met2": 275,
+     "met3": 32,
+     "met4": 1
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1987,
+     "via": 4,
+     "met2": 878,
+     "met3": 82,
+     "met4": 10
+    }
+   },
+   "cpu_s": 794,
+   "elapsed_s": 466,
+   "wirelength_um": 1783906,
+   "vias": 200714
+  },
+  {
+   "pass": 1,
+   "iteration": 6,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     3742
+    ],
+    [
+     20,
+     3742
+    ],
+    [
+     30,
+     3685
+    ],
+    [
+     40,
+     3685
+    ],
+    [
+     50,
+     3685
+    ],
+    [
+     60,
+     3636
+    ],
+    [
+     70,
+     3636
+    ],
+    [
+     80,
+     3583
+    ],
+    [
+     90,
+     3583
+    ],
+    [
+     100,
+     3578
+    ]
+   ],
+   "violations": 3578,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 6,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 443,
+     "via": 0,
+     "met2": 283,
+     "met3": 31,
+     "met4": 1
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1853,
+     "via": 3,
+     "met2": 865,
+     "met3": 82,
+     "met4": 10
+    }
+   },
+   "cpu_s": 956,
+   "elapsed_s": 548,
+   "wirelength_um": 1783881,
+   "vias": 200771
+  },
+  {
+   "pass": 1,
+   "iteration": 7,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     3578
+    ],
+    [
+     20,
+     3578
+    ],
+    [
+     30,
+     3355
+    ],
+    [
+     40,
+     3355
+    ],
+    [
+     50,
+     3355
+    ],
+    [
+     60,
+     3319
+    ],
+    [
+     70,
+     3319
+    ],
+    [
+     80,
+     3204
+    ],
+    [
+     90,
+     3204
+    ],
+    [
+     100,
+     3162
+    ]
+   ],
+   "violations": 3162,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 5,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 368,
+     "via": 0,
+     "met2": 232,
+     "met3": 36,
+     "met4": 1
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1581,
+     "via": 3,
+     "met2": 819,
+     "met3": 93,
+     "met4": 23
+    }
+   },
+   "cpu_s": 769,
+   "elapsed_s": 484,
+   "wirelength_um": 1783968,
+   "vias": 200837
+  },
+  {
+   "pass": 1,
+   "iteration": 8,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     3162
+    ],
+    [
+     20,
+     3162
+    ],
+    [
+     30,
+     3140
+    ],
+    [
+     40,
+     3140
+    ],
+    [
+     50,
+     3140
+    ],
+    [
+     60,
+     3126
+    ],
+    [
+     70,
+     3126
+    ],
+    [
+     80,
+     3083
+    ],
+    [
+     90,
+     3083
+    ],
+    [
+     100,
+     3041
+    ]
+   ],
+   "violations": 3041,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 2,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 472,
+     "via": 0,
+     "met2": 238,
+     "met3": 26,
+     "met4": 1
+    },
+    "Min Hole": {
+     "mcon": 0,
+     "met1": 2,
+     "via": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "NS Metal": {
+     "mcon": 0,
+     "met1": 1,
+     "via": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1514,
+     "via": 1,
+     "met2": 700,
+     "met3": 60,
+     "met4": 23
+    }
+   },
+   "cpu_s": 1051,
+   "elapsed_s": 817,
+   "wirelength_um": 1783967,
+   "vias": 200896
+  },
+  {
+   "pass": 1,
+   "iteration": 9,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     3041
+    ],
+    [
+     20,
+     3041
+    ],
+    [
+     30,
+     3040
+    ],
+    [
+     40,
+     3040
+    ],
+    [
+     50,
+     3040
+    ],
+    [
+     60,
+     2967
+    ],
+    [
+     70,
+     2967
+    ],
+    [
+     80,
+     2965
+    ],
+    [
+     90,
+     2965
+    ],
+    [
+     100,
+     2912
+    ]
+   ],
+   "violations": 2912,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 2,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 442,
+     "via": 0,
+     "met2": 241,
+     "met3": 26,
+     "met4": 1
+    },
+    "Min Hole": {
+     "mcon": 0,
+     "met1": 1,
+     "via": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1428,
+     "via": 1,
+     "met2": 686,
+     "met3": 60,
+     "met4": 23
+    }
+   },
+   "cpu_s": 851,
+   "elapsed_s": 566,
+   "wirelength_um": 1783984,
+   "vias": 200897
+  },
+  {
+   "pass": 1,
+   "iteration": 10,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     2912
+    ],
+    [
+     20,
+     2912
+    ],
+    [
+     30,
+     2786
+    ],
+    [
+     40,
+     2786
+    ],
+    [
+     50,
+     2786
+    ],
+    [
+     60,
+     2769
+    ],
+    [
+     70,
+     2769
+    ],
+    [
+     80,
+     2217
+    ],
+    [
+     90,
+     2217
+    ],
+    [
+     100,
+     2173
+    ]
+   ],
+   "violations": 2173,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 311,
+     "via": 0,
+     "met2": 185,
+     "met3": 44,
+     "met4": 5
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 1099,
+     "via": 0,
+     "met2": 465,
+     "met3": 43,
+     "met4": 19
+    }
+   },
+   "cpu_s": 1377,
+   "elapsed_s": 1093,
+   "wirelength_um": 1784327,
+   "vias": 201057
+  },
+  {
+   "pass": 1,
+   "iteration": 11,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     2173
+    ],
+    [
+     20,
+     2173
+    ],
+    [
+     30,
+     2160
+    ],
+    [
+     40,
+     2160
+    ],
+    [
+     50,
+     2160
+    ],
+    [
+     60,
+     1743
+    ],
+    [
+     70,
+     1743
+    ],
+    [
+     80,
+     1734
+    ],
+    [
+     90,
+     1734
+    ],
+    [
+     100,
+     1547
+    ]
+   ],
+   "violations": 1547,
+   "layers": [
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "met1": 191,
+     "via": 0,
+     "met2": 173,
+     "met3": 36,
+     "met4": 5
+    },
+    "Short": {
+     "met1": 643,
+     "via": 1,
+     "met2": 432,
+     "met3": 49,
+     "met4": 16
+    }
+   },
+   "cpu_s": 969,
+   "elapsed_s": 771,
+   "wirelength_um": 1784302,
+   "vias": 201103
+  },
+  {
+   "pass": 1,
+   "iteration": 12,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     1547
+    ],
+    [
+     20,
+     1547
+    ],
+    [
+     30,
+     1547
+    ],
+    [
+     40,
+     1547
+    ],
+    [
+     50,
+     1547
+    ],
+    [
+     60,
+     1370
+    ],
+    [
+     70,
+     1370
+    ],
+    [
+     80,
+     1370
+    ],
+    [
+     90,
+     1370
+    ],
+    [
+     100,
+     1351
+    ]
+   ],
+   "violations": 1351,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 2,
+     "met1": 0,
+     "via": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 174,
+     "via": 0,
+     "met2": 168,
+     "met3": 34,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 558,
+     "via": 1,
+     "met2": 407,
+     "met3": 5,
+     "met4": 2
+    }
+   },
+   "cpu_s": 1288,
+   "elapsed_s": 1240,
+   "wirelength_um": 1784319,
+   "vias": 201158
+  },
+  {
+   "pass": 1,
+   "iteration": 13,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     1351
+    ],
+    [
+     20,
+     1351
+    ],
+    [
+     30,
+     1351
+    ],
+    [
+     40,
+     1351
+    ],
+    [
+     50,
+     1351
+    ],
+    [
+     60,
+     1350
+    ],
+    [
+     70,
+     1350
+    ],
+    [
+     80,
+     1350
+    ],
+    [
+     90,
+     1350
+    ],
+    [
+     100,
+     1127
+    ]
+   ],
+   "violations": 1127,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 135,
+     "met2": 150,
+     "met3": 10,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 498,
+     "met2": 321,
+     "met3": 4,
+     "met4": 8
+    }
+   },
+   "cpu_s": 1789,
+   "elapsed_s": 1598,
+   "wirelength_um": 1784206,
+   "vias": 201146
+  },
+  {
+   "pass": 1,
+   "iteration": 14,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     1127
+    ],
+    [
+     20,
+     1127
+    ],
+    [
+     30,
+     764
+    ],
+    [
+     40,
+     764
+    ],
+    [
+     50,
+     764
+    ],
+    [
+     60,
+     764
+    ],
+    [
+     70,
+     764
+    ],
+    [
+     80,
+     761
+    ],
+    [
+     90,
+     761
+    ],
+    [
+     100,
+     761
+    ]
+   ],
+   "violations": 761,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 3,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 116,
+     "met2": 81,
+     "met3": 8
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 326,
+     "met2": 219,
+     "met3": 8
+    }
+   },
+   "cpu_s": 2076,
+   "elapsed_s": 1999,
+   "wirelength_um": 1784326,
+   "vias": 201164
+  },
+  {
+   "pass": 1,
+   "iteration": 15,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     761
+    ],
+    [
+     20,
+     761
+    ],
+    [
+     30,
+     753
+    ],
+    [
+     40,
+     753
+    ],
+    [
+     50,
+     753
+    ],
+    [
+     60,
+     717
+    ],
+    [
+     70,
+     717
+    ],
+    [
+     80,
+     696
+    ],
+    [
+     90,
+     696
+    ],
+    [
+     100,
+     696
+    ]
+   ],
+   "violations": 696,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 118,
+     "met2": 74,
+     "met3": 2,
+     "met4": 3
+    },
+    "Short": {
+     "met1": 295,
+     "met2": 198,
+     "met3": 0,
+     "met4": 6
+    }
+   },
+   "cpu_s": 624,
+   "elapsed_s": 620,
+   "wirelength_um": 1784250,
+   "vias": 201136
+  },
+  {
+   "pass": 1,
+   "iteration": 16,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     696
+    ],
+    [
+     20,
+     696
+    ],
+    [
+     30,
+     685
+    ],
+    [
+     40,
+     685
+    ],
+    [
+     50,
+     685
+    ],
+    [
+     60,
+     637
+    ],
+    [
+     70,
+     637
+    ],
+    [
+     80,
+     637
+    ],
+    [
+     90,
+     637
+    ],
+    [
+     100,
+     637
+    ]
+   ],
+   "violations": 637,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 63,
+     "via": 0,
+     "met2": 60,
+     "met3": 22,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 305,
+     "via": 1,
+     "met2": 153,
+     "met3": 12,
+     "met4": 19
+    }
+   },
+   "cpu_s": 608,
+   "elapsed_s": 609,
+   "wirelength_um": 1784251,
+   "vias": 201168
+  },
+  {
+   "pass": 1,
+   "iteration": 17,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     637
+    ],
+    [
+     20,
+     637
+    ],
+    [
+     30,
+     637
+    ],
+    [
+     40,
+     637
+    ],
+    [
+     50,
+     637
+    ],
+    [
+     60,
+     637
+    ],
+    [
+     70,
+     637
+    ],
+    [
+     80,
+     637
+    ],
+    [
+     90,
+     637
+    ],
+    [
+     100,
+     1404
+    ]
+   ],
+   "violations": 1404,
+   "layers": [
+    "mcon",
+    "met1",
+    "via",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "via": 1,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 118,
+     "via": 0,
+     "met2": 179,
+     "met3": 38,
+     "met4": 3
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 550,
+     "via": 1,
+     "met2": 392,
+     "met3": 79,
+     "met4": 42
+    }
+   },
+   "cpu_s": 548,
+   "elapsed_s": 432,
+   "wirelength_um": 1784351,
+   "vias": 201178
+  },
+  {
+   "pass": 1,
+   "iteration": 18,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     1404
+    ],
+    [
+     20,
+     1404
+    ],
+    [
+     30,
+     1404
+    ],
+    [
+     40,
+     1404
+    ],
+    [
+     50,
+     1404
+    ],
+    [
+     60,
+     1397
+    ],
+    [
+     70,
+     1397
+    ],
+    [
+     80,
+     1387
+    ],
+    [
+     90,
+     1387
+    ],
+    [
+     100,
+     576
+    ]
+   ],
+   "violations": 576,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 51,
+     "met2": 87,
+     "met3": 2,
+     "met4": 11
+    },
+    "Min Hole": {
+     "met1": 0,
+     "met2": 1,
+     "met3": 0,
+     "met4": 0
+    },
+    "Short": {
+     "met1": 226,
+     "met2": 159,
+     "met3": 11,
+     "met4": 28
+    }
+   },
+   "cpu_s": 1408,
+   "elapsed_s": 1392,
+   "wirelength_um": 1784299,
+   "vias": 201207
+  },
+  {
+   "pass": 1,
+   "iteration": 19,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     576
+    ],
+    [
+     20,
+     576
+    ],
+    [
+     30,
+     576
+    ],
+    [
+     40,
+     576
+    ],
+    [
+     50,
+     576
+    ],
+    [
+     60,
+     576
+    ],
+    [
+     70,
+     576
+    ],
+    [
+     80,
+     576
+    ],
+    [
+     90,
+     576
+    ],
+    [
+     100,
+     559
+    ]
+   ],
+   "violations": 559,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 37,
+     "met2": 85,
+     "met3": 19,
+     "met4": 14
+    },
+    "Short": {
+     "met1": 225,
+     "met2": 149,
+     "met3": 8,
+     "met4": 22
+    }
+   },
+   "cpu_s": 733,
+   "elapsed_s": 734,
+   "wirelength_um": 1784237,
+   "vias": 201221
+  },
+  {
+   "pass": 1,
+   "iteration": 20,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     559
+    ],
+    [
+     20,
+     559
+    ],
+    [
+     30,
+     559
+    ],
+    [
+     40,
+     559
+    ],
+    [
+     50,
+     559
+    ],
+    [
+     60,
+     559
+    ],
+    [
+     70,
+     559
+    ],
+    [
+     80,
+     523
+    ],
+    [
+     90,
+     523
+    ],
+    [
+     100,
+     502
+    ]
+   ],
+   "violations": 502,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 48,
+     "met2": 46,
+     "met3": 12,
+     "met4": 2
+    },
+    "Short": {
+     "met1": 239,
+     "met2": 132,
+     "met3": 14,
+     "met4": 9
+    }
+   },
+   "cpu_s": 506,
+   "elapsed_s": 506,
+   "wirelength_um": 1784279,
+   "vias": 201208
+  },
+  {
+   "pass": 1,
+   "iteration": 21,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     502
+    ],
+    [
+     20,
+     502
+    ],
+    [
+     30,
+     502
+    ],
+    [
+     40,
+     502
+    ],
+    [
+     50,
+     502
+    ],
+    [
+     60,
+     501
+    ],
+    [
+     70,
+     501
+    ],
+    [
+     80,
+     491
+    ],
+    [
+     90,
+     491
+    ],
+    [
+     100,
+     427
+    ]
+   ],
+   "violations": 427,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 39,
+     "met2": 52,
+     "met3": 15,
+     "met4": 2
+    },
+    "Short": {
+     "met1": 125,
+     "met2": 170,
+     "met3": 19,
+     "met4": 5
+    }
+   },
+   "cpu_s": 276,
+   "elapsed_s": 269,
+   "wirelength_um": 1784292,
+   "vias": 201209
+  },
+  {
+   "pass": 1,
+   "iteration": 22,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     427
+    ],
+    [
+     20,
+     427
+    ],
+    [
+     30,
+     355
+    ],
+    [
+     40,
+     355
+    ],
+    [
+     50,
+     355
+    ],
+    [
+     60,
+     355
+    ],
+    [
+     70,
+     355
+    ],
+    [
+     80,
+     351
+    ],
+    [
+     90,
+     351
+    ],
+    [
+     100,
+     351
+    ]
+   ],
+   "violations": 351,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 42,
+     "met2": 51,
+     "met3": 9,
+     "met4": 0
+    },
+    "Short": {
+     "met1": 147,
+     "met2": 91,
+     "met3": 7,
+     "met4": 4
+    }
+   },
+   "cpu_s": 1479,
+   "elapsed_s": 1464,
+   "wirelength_um": 1784464,
+   "vias": 201209
+  },
+  {
+   "pass": 1,
+   "iteration": 23,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     351
+    ],
+    [
+     20,
+     351
+    ],
+    [
+     30,
+     351
+    ],
+    [
+     40,
+     351
+    ],
+    [
+     50,
+     351
+    ],
+    [
+     60,
+     351
+    ],
+    [
+     70,
+     351
+    ],
+    [
+     80,
+     351
+    ],
+    [
+     90,
+     351
+    ],
+    [
+     100,
+     351
+    ]
+   ],
+   "violations": 351,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 42,
+     "met2": 51,
+     "met3": 9,
+     "met4": 0
+    },
+    "Short": {
+     "met1": 147,
+     "met2": 91,
+     "met3": 7,
+     "met4": 4
+    }
+   },
+   "cpu_s": 2967,
+   "elapsed_s": 2960,
+   "wirelength_um": 1784464,
+   "vias": 201209
+  },
+  {
+   "pass": 1,
+   "iteration": 24,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     351
+    ],
+    [
+     20,
+     351
+    ],
+    [
+     30,
+     318
+    ],
+    [
+     40,
+     318
+    ],
+    [
+     50,
+     318
+    ],
+    [
+     60,
+     318
+    ],
+    [
+     70,
+     318
+    ],
+    [
+     80,
+     318
+    ],
+    [
+     90,
+     318
+    ],
+    [
+     100,
+     318
+    ]
+   ],
+   "violations": 318,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 40,
+     "met2": 37,
+     "met3": 7,
+     "met4": 2
+    },
+    "Short": {
+     "met1": 150,
+     "met2": 70,
+     "met3": 10,
+     "met4": 2
+    }
+   },
+   "cpu_s": 1811,
+   "elapsed_s": 1800,
+   "wirelength_um": 1784439,
+   "vias": 201188
+  },
+  {
+   "pass": 1,
+   "iteration": 25,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     318
+    ],
+    [
+     20,
+     318
+    ],
+    [
+     30,
+     318
+    ],
+    [
+     40,
+     318
+    ],
+    [
+     50,
+     318
+    ],
+    [
+     60,
+     1104
+    ],
+    [
+     70,
+     1104
+    ],
+    [
+     80,
+     1104
+    ],
+    [
+     90,
+     1104
+    ],
+    [
+     100,
+     1104
+    ]
+   ],
+   "violations": 1104,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "via2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "via2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 118,
+     "met2": 80,
+     "via2": 0,
+     "met3": 26,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 483,
+     "met2": 318,
+     "via2": 1,
+     "met3": 66,
+     "met4": 11
+    }
+   },
+   "cpu_s": 214,
+   "elapsed_s": 166,
+   "wirelength_um": 1784512,
+   "vias": 201142
+  },
+  {
+   "pass": 1,
+   "iteration": 26,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     1104
+    ],
+    [
+     20,
+     1104
+    ],
+    [
+     30,
+     1104
+    ],
+    [
+     40,
+     1104
+    ],
+    [
+     50,
+     1104
+    ],
+    [
+     60,
+     1104
+    ],
+    [
+     70,
+     1104
+    ],
+    [
+     80,
+     1102
+    ],
+    [
+     90,
+     1102
+    ],
+    [
+     100,
+     528
+    ]
+   ],
+   "violations": 528,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 83,
+     "met2": 61,
+     "met3": 2,
+     "met4": 0
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 246,
+     "met2": 131,
+     "met3": 0,
+     "met4": 4
+    }
+   },
+   "cpu_s": 4559,
+   "elapsed_s": 4540,
+   "wirelength_um": 1784728,
+   "vias": 201272
+  },
+  {
+   "pass": 1,
+   "iteration": 27,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     528
+    ],
+    [
+     20,
+     528
+    ],
+    [
+     30,
+     528
+    ],
+    [
+     40,
+     528
+    ],
+    [
+     50,
+     528
+    ],
+    [
+     60,
+     528
+    ],
+    [
+     70,
+     528
+    ],
+    [
+     80,
+     528
+    ],
+    [
+     90,
+     528
+    ],
+    [
+     100,
+     399
+    ]
+   ],
+   "violations": 399,
+   "layers": [
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Metal Spacing": {
+     "met1": 57,
+     "met2": 69,
+     "met3": 11,
+     "met4": 5
+    },
+    "Short": {
+     "met1": 129,
+     "met2": 96,
+     "met3": 20,
+     "met4": 12
+    }
+   },
+   "cpu_s": 2960,
+   "elapsed_s": 2942,
+   "wirelength_um": 1784782,
+   "vias": 201279
+  },
+  {
+   "pass": 1,
+   "iteration": 28,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     399
+    ],
+    [
+     20,
+     399
+    ],
+    [
+     30,
+     399
+    ],
+    [
+     40,
+     399
+    ],
+    [
+     50,
+     399
+    ],
+    [
+     60,
+     399
+    ],
+    [
+     70,
+     399
+    ],
+    [
+     80,
+     399
+    ],
+    [
+     90,
+     399
+    ],
+    [
+     100,
+     280
+    ]
+   ],
+   "violations": 280,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 43,
+     "met2": 30,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 115,
+     "met2": 83,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 2533,
+   "elapsed_s": 2509,
+   "wirelength_um": 1784755,
+   "vias": 201293
+  },
+  {
+   "pass": 1,
+   "iteration": 29,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     280
+    ],
+    [
+     20,
+     280
+    ],
+    [
+     30,
+     280
+    ],
+    [
+     40,
+     280
+    ],
+    [
+     50,
+     280
+    ],
+    [
+     60,
+     275
+    ],
+    [
+     70,
+     275
+    ],
+    [
+     80,
+     271
+    ],
+    [
+     90,
+     271
+    ],
+    [
+     100,
+     271
+    ]
+   ],
+   "violations": 271,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 37,
+     "met2": 36,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 104,
+     "met2": 85,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 295,
+   "elapsed_s": 285,
+   "wirelength_um": 1784772,
+   "vias": 201299
+  },
+  {
+   "pass": 1,
+   "iteration": 30,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     271
+    ],
+    [
+     20,
+     271
+    ],
+    [
+     30,
+     271
+    ],
+    [
+     40,
+     271
+    ],
+    [
+     50,
+     271
+    ],
+    [
+     60,
+     269
+    ],
+    [
+     70,
+     269
+    ],
+    [
+     80,
+     269
+    ],
+    [
+     90,
+     269
+    ],
+    [
+     100,
+     269
+    ]
+   ],
+   "violations": 269,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 35,
+     "met2": 36,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 104,
+     "met2": 85,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 913,
+   "elapsed_s": 904,
+   "wirelength_um": 1784770,
+   "vias": 201298
+  },
+  {
+   "pass": 1,
+   "iteration": 31,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     269
+    ],
+    [
+     20,
+     269
+    ],
+    [
+     30,
+     267
+    ],
+    [
+     40,
+     267
+    ],
+    [
+     50,
+     267
+    ],
+    [
+     60,
+     267
+    ],
+    [
+     70,
+     267
+    ],
+    [
+     80,
+     267
+    ],
+    [
+     90,
+     267
+    ],
+    [
+     100,
+     267
+    ]
+   ],
+   "violations": 267,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 33,
+     "met2": 35,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 101,
+     "met2": 89,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 773,
+   "elapsed_s": 777,
+   "wirelength_um": 1784760,
+   "vias": 201297
+  },
+  {
+   "pass": 1,
+   "iteration": 32,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     267
+    ],
+    [
+     20,
+     267
+    ],
+    [
+     30,
+     267
+    ],
+    [
+     40,
+     267
+    ],
+    [
+     50,
+     267
+    ],
+    [
+     60,
+     267
+    ],
+    [
+     70,
+     267
+    ],
+    [
+     80,
+     267
+    ],
+    [
+     90,
+     267
+    ],
+    [
+     100,
+     267
+    ]
+   ],
+   "violations": 267,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 33,
+     "met2": 35,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 101,
+     "met2": 89,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 2206,
+   "elapsed_s": 2229,
+   "wirelength_um": 1784760,
+   "vias": 201297
+  },
+  {
+   "pass": 1,
+   "iteration": 33,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     267
+    ],
+    [
+     20,
+     267
+    ],
+    [
+     30,
+     267
+    ],
+    [
+     40,
+     267
+    ],
+    [
+     50,
+     267
+    ],
+    [
+     60,
+     267
+    ],
+    [
+     70,
+     267
+    ],
+    [
+     80,
+     267
+    ],
+    [
+     90,
+     267
+    ],
+    [
+     100,
+     267
+    ]
+   ],
+   "violations": 267,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 33,
+     "met2": 35,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 101,
+     "met2": 89,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 86,
+   "elapsed_s": 46,
+   "wirelength_um": 1784760,
+   "vias": 201297
+  },
+  {
+   "pass": 1,
+   "iteration": 34,
+   "state": "completed",
+   "progress": [
+    [
+     10,
+     267
+    ],
+    [
+     20,
+     267
+    ],
+    [
+     30,
+     267
+    ],
+    [
+     40,
+     267
+    ],
+    [
+     50,
+     267
+    ],
+    [
+     60,
+     267
+    ],
+    [
+     70,
+     267
+    ],
+    [
+     80,
+     264
+    ],
+    [
+     90,
+     264
+    ],
+    [
+     100,
+     264
+    ]
+   ],
+   "violations": 264,
+   "layers": [
+    "mcon",
+    "met1",
+    "met2",
+    "met3",
+    "met4"
+   ],
+   "types": {
+    "Cut Spacing": {
+     "mcon": 1,
+     "met1": 0,
+     "met2": 0,
+     "met3": 0,
+     "met4": 0
+    },
+    "Metal Spacing": {
+     "mcon": 0,
+     "met1": 33,
+     "met2": 32,
+     "met3": 1,
+     "met4": 2
+    },
+    "Short": {
+     "mcon": 0,
+     "met1": 101,
+     "met2": 89,
+     "met3": 2,
+     "met4": 3
+    }
+   },
+   "cpu_s": 1169,
+   "elapsed_s": 1183,
+   "wirelength_um": 1784760,
+   "vias": 201296
+  },
+  {
+   "pass": 1,
+   "iteration": 35,
+   "state": "in_progress",
+   "progress": [
+    [
+     10,
+     264
+    ],
+    [
+     20,
+     264
+    ],
+    [
+     30,
+     264
+    ],
+    [
+     40,
+     264
+    ],
+    [
+     50,
+     264
+    ]
+   ]
+  }
+ ]
+}

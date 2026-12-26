@@ -1,0 +1,14 @@
+# Diff of the run-local openroad wrapper against the host's ~/.local/bin/openroad (loom-crew-5, 2026-12-26).
+# Paths in the headers are the two files compared; the run-local copy was first in PATH.
+# The same image digest; the only change is --init, so that the container's PID 1 reaps and forwards SIGTERM.
+--- /home/ubuntu/.local/bin/openroad	2026-11-22 06:50:36.446472025 +0000
++++ /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/bin/openroad	2026-12-25 13:04:36.202767685 +0000
+@@ -100,7 +100,7 @@
+ while IFS= read -r v; do
+     [[ -n "$v" ]] && ENV_ARGS+=(-e "$v")
+ done < <(compgen -e OPENROAD_ || true)
+-exec docker run --rm -i \
++exec docker run --rm -i --init \
+     --platform linux/amd64 \
+     --user "$(id -u):$(id -g)" \
+     -e HOME="${TMPDIR:-/tmp}" \

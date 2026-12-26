@@ -23,7 +23,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 | Item | Verdict | Evidence or owning issue |
 |---|---|---|
 | 1 Design sources | met | `rtl/`, `netlist/soc_top_synth.v`, `evidence/item1.json` (PR #84) |
-| 2 Layout | unmet | #37: six global-route failures recorded, the last on klt 0.10.8; one run at `placement_density` 0.35 passes global route and has not finished detailed routing; no routed GDS |
+| 2 Layout | unmet | #37: six global-route failures recorded, the last on klt 0.10.8; one run at `placement_density` 0.35 passes global route, and after twelve hours its detailed route had not converged (264 violations); no routed GDS |
 | 3 DRC clean | unmet | #38, waits on #37 |
 | 4 LVS clean | unmet | #39, waits on #37 |
 | 5 Corner verification | unmet | #40, split into #49 (riscv-arch-test) and #50 (`klt sta`) |
@@ -55,6 +55,10 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   instead of 0.45 and nothing else changed (operator ruling r49-w04,
   `verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow
   after 11 of 50 iterations; its detailed routing had not finished when its record was closed.
+  Launched again for twelve hours
+  (`verification/records/soc-pnr/20261225T130436Z-0b0c472/`), the same request and the same
+  route, its detailed routing removed 99.2% of its first violations in 35 iterations and had
+  not converged (264 left) when the time ran out.
 - **Timing.** A pre-route, netlist-level estimate of the current netlist at three standard-cell
   corners
   ([`verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/`](../verification/records/soc-sta-preroute/20261225T140716Z-0b0c472/README.md),
@@ -77,15 +81,18 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Next
 
-- **Finish the `soc_top` run at `placement_density` 0.35 (#37).** The arrangement search is closed (ruling of
-  2026-11-11) and the committed request (`placement_density` 0.45) still ends at `GRT-0116` with 166 on klt
-  0.10.8 (`PIN_KLT` in `scripts/setup-env.sh`). The one run at 0.35 that ruling r49-w04 authorized
-  (`verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes global route with zero overflow; its
-  detailed routing did not finish within the session that ran it, so no klt response or routed output exists.
+- **Decide the next step for the `soc_top` run at `placement_density` 0.35 (#37).** The arrangement
+  search is closed (ruling of 2026-11-11) and the committed request (`placement_density` 0.45) still
+  ends at `GRT-0116` with 166 on klt 0.10.8 (`PIN_KLT` in `scripts/setup-env.sh`). The one run at 0.35
+  that ruling r49-w04 authorized (`verification/records/soc-pnr/20261224T092656Z-5d62f67/`) passes
+  global route with zero overflow. Launched for twelve hours
+  (`verification/records/soc-pnr/20261225T130436Z-0b0c472/`), its detailed routing fell from 34 590
+  violations to 264 in 35 iterations and had not converged when the time ran out: neither routed nor
+  shown not to converge. The evidence is with the operator.
   *Done when:* a completed run of that request has its routed DEF, GDS, Verilog, SPEF and klt response
-  committed with `power.pdn: true`, and the item-2 envelope is created; or its detailed route is shown not
-  to converge and the evidence returns to the operator. Any other value, or a die or spec change, needs a
-  ruling. *Blocked by:* the detailed route of that run.
+  committed with `power.pdn: true`, and the item-2 envelope is created; or its detailed route is shown
+  not to converge. A further attempt, any other value, or a die or spec change needs a ruling.
+  *Blocked by:* the operator's decision.
 - **Item 9 attestation (#43, PR #55).** *Done when:* the PR is merged onto current `main`, the
   item-9 envelope is regenerated from a run of the cold-start commands, and item 9 renders
   `met`. *Blocked by:* the operator's hold on the PR and its conflict with `main`; the host run

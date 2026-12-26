@@ -1,0 +1,10 @@
+detailed_route passes started (DRT-0194): 1
+optimization iterations: 36 started, 35 completed, 1 in progress at the end of the log
+  iteration 35 of pass 1: last line "Completing 50% with 264 violations."
+violations after iteration 0: 34590; after iteration 34: 264 (-99.2 %)
+iterations that ended with more violations than the one before: 2 (17: 637 -> 1404, 25: 318 -> 1104)
+elapsed time per completed iteration: least 0:00:46 (iteration 33), most 1:15:40 (iteration 26); sum over the 35 timed iterations 10:45:50, cpu 12:15:09
+mean elapsed per iteration: 0:13:20 over iterations 0-16; 0:23:16 over iterations 17-34
+by type after iteration 34: Cut Spacing:1;Metal Spacing:68;Short:195
+by layer after iteration 34: mcon:1;met1:134;met2:121;met3:3;met4:5
+wire length after iteration 34: 1784760 um; vias 201296

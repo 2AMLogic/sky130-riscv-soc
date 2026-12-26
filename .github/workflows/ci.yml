@@ -37,6 +37,7 @@ jobs:
           python3 -I verification/tools/tests/test_pnr_congestion_by_region.py
           python3 -I verification/tools/tests/test_pnr_gap_overflow.py
           python3 -I verification/tools/tests/test_pnr_place_density.py
+          python3 -I verification/tools/tests/test_pnr_detailed_route_trace.py
           verification/tools/tests/test_fetch_cve2.sh
           verification/tools/tests/test_lint_rtl.sh
           verification/tools/tests/test_setup_env_check.sh

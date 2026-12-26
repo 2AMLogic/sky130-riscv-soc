@@ -1,0 +1,655 @@
+{
+  "commit": "0b0c472ae2a492d321d03834f267e3b3d18cce4c",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt": "0.10.8 (klayout-tools 0.10.8, installed in the run's own venv on Python 3.14.10; the PIN_KLT of scripts/setup-env.sh at the commit; invoked directly, not through scripts/pnr-soc.sh). klt did not finish, so there is no response document with a provenance block",
+    "openroad": "26Q3-1510-g6cb3f2b704 (openroad/orfs image sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b; run through a copy of the host wrapper, first in PATH, that adds `docker run --init` to the same image: openroad_wrapper.diff; invoked with -threads 2)",
+    "pdk": "sky130A from ciel 3.1.0 at /home/ubuntu/.ciel (PIN_CIEL); the pdk_revision above is the open_pdks revision pinned in scripts/setup-env.sh",
+    "python": "3.12.3 (scripts/pnr_detailed_route_trace.py on route_stage.log; scripts/pnr_channel_capacity.py)",
+    "host": "loom-crew-5 (AWS dispatch worker), one launch as the transient user service sky130-soc-issue37-pnr with a 12 h runtime limit; its other load during the run is not recorded"
+  },
+  "command": "klt place-and-route flow/soc/pnr_request.json --threads 2 --format json   (cwd repo/ of the run directory, PDK=sky130A; run.sh, committed here, is the launcher; stdout to build/pnr_result.json, stderr to klt.stderr.log)",
+  "note": "Authorisation: the operator ruling of 2026-12-24 on issue #37 (one more run of the same request at placement_density 0.35, to completion; detached and outside any worktree; two threads; a 12-hour limit; commit the evidence whether or not it converges; a further attempt needs a new ruling), which rests on ruling r49-w04 (2026-12-23). The one full run at placement_density 0.35 authorised by r49-w04 is record 20261224T092656Z-5d62f67. This record is a later launch of that same request (sha256 dd86b8d2...), made so that its detailed route, still running when that record was closed, could run unattended for 12 hours. Nothing in the request differs and no other request was run. The commit is the clone's HEAD plus that one uncommitted line in flow/soc/pnr_request.json. The flow is deterministic here: the place and CTS DEF files, the three ODB files and the three metrics files are byte-identical to that record's, the floorplan, place and CTS logs have 0 differing lines once the repository root, the thread count and the runtimes are normalised, as does the global-route section of the route log. Detailed-route iterations 0 to 2 match after normalising runtimes and memory figures. The service reached its runtime limit at 2026-12-26T01:04:36Z with detailed routing in its 36th optimization iteration; run.sh did not get to write exit_code or end_utc. Layout state: global route complete with zero overflow; detailed route not converged after 35 completed iterations (264 violations from 34590) and not finished; no klt response, routed DEF, GDS or SPEF; no timing or Fmax figure is claimed.",
+  "launch": {
+    "run_directory": "/home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z",
+    "service": "sky130-soc-issue37-pnr (transient user unit; service_journal.txt is its whole journal)",
+    "start_utc": "2026-12-25T13:04:36Z",
+    "ended_utc": "2026-12-26T01:04:36Z",
+    "how_it_ended": "Service reached runtime time limit. Stopping. / Failed with result 'timeout'. The route stage's OpenROAD stderr reads 'got 3 SIGTERM/SIGINTs, forcefully exiting' and its invocation record says outcome interrupted, returncode null",
+    "exit_code_file": "absent",
+    "end_utc_file": "absent",
+    "stage_wall_clock_utc": {
+      "floorplan": "13:04:37 - 13:04:42",
+      "place": "13:04:44 - 13:07:04",
+      "cts": "13:07:04 - 13:07:35",
+      "route": "13:07:35 - 01:04:36 (11 h 57 min 01 s)"
+    },
+    "route_stage_stdout_last_write_utc": "2026-12-26T00:29:13Z (iteration 35 at its 50 % line)",
+    "deviations_from_scripts_pnr-soc.sh": [
+      "klt invoked directly with --threads 2: OMP_NUM_THREADS did not set the thread count (ORD-0030 reads 2 in all four stages)",
+      "a run-local copy of the openroad wrapper, first in PATH, adds `docker run --init` so that the container answers SIGTERM (openroad_wrapper.diff); same image digest"
+    ],
+    "host_restarted_during_run": false
+  },
+  "request": {
+    "committed": {
+      "file": "flow/soc/pnr_request.json",
+      "sha256": "e2c4d740a5ca72ff6ca504ed03400cbcda7da0dc437894baef19996c0dc31b43",
+      "placement_density": 0.45
+    },
+    "run": {
+      "file": "flow/soc/pnr_request.json at the run (committed as pnr_request.json)",
+      "sha256": "dd86b8d210361730d91c68f27c0cbd4287c1491f8a117d8c3f616bb2dbfca527",
+      "placement_density": 0.35
+    },
+    "difference": "one line: \"placement_density\": 0.45 -> 0.35; everything else is byte for byte the committed request",
+    "equals_record_20261224T092656Z-5d62f67_request": true
+  },
+  "netlist": {
+    "file": "netlist/soc_top_synth.v",
+    "sha256": "527458fbc1adf6415b3201c0420cba6c9e1d3a4ff3010e966c0040eefeea8c0a"
+  },
+  "pinned_inputs": {
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sram_macro_commit": "ebfbf5775c8cd433ad38a4d825e46c2275231511",
+    "sram_macro_files_sha256": {
+      "sky130_sram_2kbyte_1rw1r_32x512_8.gds": "c91d35525d6aa4f42053773eef80ecfc9e3e6eba20c6c6f3ca792a2a1422bb2c",
+      "sky130_sram_2kbyte_1rw1r_32x512_8.lef": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+      "sky130_sram_2kbyte_1rw1r_32x512_8.v": "2712357fbc3d1ee3343c4bcb7d630de92ca87d869fb5d50d1d3cea967f288208",
+      "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba"
+    }
+  },
+  "lef_sha256": {
+    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef": "5de46c6f7c2cf82599b93d30a6459465f770f63c85b36182c672782219938519",
+    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef": "3a3ea4e9d0973402702764d897659e52fe3d413eb48c306cd811de40a75264fa"
+  },
+  "stage_scripts_sha256": {
+    "pnr_soc_top_cts.tcl": "a3480684d3dec6e18dd781693c23c4d5f541219ae42b425ba1215e59cfff3fb6",
+    "pnr_soc_top_floorplan.tcl": "cae24a4374c529e2479411954a7144a718e258deccc2d6a7203c2dc1c5ff3a51",
+    "pnr_soc_top_place.tcl": "2b4130cc475959b7dd175352d2b8549bdc89a5b6c8f90ab53264145ac548ee45",
+    "pnr_soc_top_route.tcl": "9209e51ed61b915a6d596067b17476830e5e1ed0b7cbcbebb04238ea2b12fed2"
+  },
+  "stage_scripts_equal_record_20261224T092656Z-5d62f67_modulo_repo_root": true,
+  "openroad_invocations": {
+    "floorplan": "4c544d68af2b4a6895cd5b522c11bb28 (exited, returncode 0); argv: openroad -no_init -exit -threads 2 -metrics build/pnr/soc_top_floorplan_metrics.json build/pnr/pnr_soc_top_floorplan.tcl",
+    "place": "f100779158f04598befbf9d68ccf07b1 (exited, returncode 0); argv: openroad -no_init -exit -threads 2 -metrics build/pnr/soc_top_place_metrics.json build/pnr/pnr_soc_top_place.tcl",
+    "cts": "ed5530c8d0654d66add056c0f2950367 (exited, returncode 0); argv: openroad -no_init -exit -threads 2 -metrics build/pnr/soc_top_cts_metrics.json build/pnr/pnr_soc_top_cts.tcl",
+    "route": "525616ed4afd4ecb8d7cac30ab66a8e1 (interrupted, returncode None); argv: openroad -no_init -exit -threads 2 -metrics build/pnr/soc_top_route_metrics.json build/pnr/pnr_soc_top_route.tcl"
+  },
+  "not_committed": {
+    "build/pnr/soc_top.place.def": {
+      "sha256": "a47d8dbf03e9e7ff2aac2155365d4a8331908111e24e52fb222c3a7f448c27fe",
+      "bytes": 27821710,
+      "equals_record_20261224T092656Z-5d62f67": true
+    },
+    "build/pnr/soc_top.cts.def": {
+      "sha256": "d094b1dd24daf1e6ce638ba39d2f61ff73d39707583a1a2d86430e034cb5e8ad",
+      "bytes": 27982779,
+      "equals_record_20261224T092656Z-5d62f67": true
+    },
+    "build/pnr/soc_top_floorplan.odb": {
+      "sha256": "d155eadcb3eb838f6b60e25ec135effc8ba8043208eb39a13ed3ec1bbb3bc59a",
+      "bytes": 28226733,
+      "equals_record_20261224T092656Z-5d62f67": true
+    },
+    "build/pnr/soc_top_place.odb": {
+      "sha256": "e8c8fc167cac437a433be1eea43b8b66abadbc8102fb31c719024e8ad40f6ce4",
+      "bytes": 28250084,
+      "equals_record_20261224T092656Z-5d62f67": true
+    },
+    "build/pnr/soc_top_cts.odb": {
+      "sha256": "fbc86ca2e4af7b7681ef7cb8bc01c5749cd0f887f52b985d10944ca02abe7a13",
+      "bytes": 28630739,
+      "equals_record_20261224T092656Z-5d62f67": true
+    },
+    "build/pnr_result.json": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "note": "empty: systemd stopped the service at its runtime limit before klt or run.sh could write it"
+    },
+    "klt.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "note": "empty: systemd stopped the service at its runtime limit before klt or run.sh could write it"
+    }
+  },
+  "artifacts_sha256": {
+    "README.md": "aba557e2718216a6fb567892d9dda7c291b6e9ae6c41151b129b69644dd4d12d",
+    "channel_capacity.txt": "6c649e60774687002cd11b9ac685946dda9567c677457942ce408a6821a51481",
+    "cts.invocation.json": "976023723e9cba0b920c1515205e449d297d5c77de60a524b43deccf3f38a259",
+    "cts_stage.log": "122a948c23c875aabb4dccc7f671572a53caf86ef897cec4193cb6f47b5a7431",
+    "detailed_route_iterations.csv": "bb89b13e88f55559b149bad466635ebed808b3d2f78e8fd79fd6eedb0d81e686",
+    "detailed_route_trace.json": "ddb01e3fb1e5aeaeda13659f258ebe6aa0bca4100c7c7e385fb1455d40934dc9",
+    "detailed_route_trace.txt": "67fc05ee6ad4dccd45adb62abbf3b4871f818b1b743652c1f6e884818eca57e3",
+    "floorplan.invocation.json": "44ccfb6a54182a56a6a709b1a3b135d215fef1da59d167c2f1a27427692b4f1f",
+    "floorplan.log": "59eeee9b66431d26084c8460e26f68f7a8acc1605b405b74080b784d0963a628",
+    "openroad_wrapper.diff": "794cc4d422a12199f3ea98122e91a3d8f7232b74e898b281e8d39f64406ed9e9",
+    "place.invocation.json": "c64591d8cf70e57949c32014ad79634cd0dcf3607bd35d303b4a17ef75210cb7",
+    "place_stage.log": "85bd4781a8a0755f2d8e2b1281f9b4463ae9f2f487d7fd827b030ec9c687f2c9",
+    "pnr_request.json": "dd86b8d210361730d91c68f27c0cbd4287c1491f8a117d8c3f616bb2dbfca527",
+    "pnr_soc_top_cts.tcl": "a3480684d3dec6e18dd781693c23c4d5f541219ae42b425ba1215e59cfff3fb6",
+    "pnr_soc_top_floorplan.tcl": "cae24a4374c529e2479411954a7144a718e258deccc2d6a7203c2dc1c5ff3a51",
+    "pnr_soc_top_place.tcl": "2b4130cc475959b7dd175352d2b8549bdc89a5b6c8f90ab53264145ac548ee45",
+    "pnr_soc_top_route.tcl": "9209e51ed61b915a6d596067b17476830e5e1ed0b7cbcbebb04238ea2b12fed2",
+    "realized_placement.txt": "2da6ac4d3f83e47e9d29540bd0dabd0aa2924a9020c1928b39f6dbd1af6cdc53",
+    "route.invocation.json": "574d5ca27efa474dcbbe9db146f94349d5aaab95bcb6087e7c53575b9f461579",
+    "route_stage.log": "db7a655bf6f73ae65240ca7a9279b6f6fc76b620c88f2d3344a798732bc99cb4",
+    "route_stage.stderr.log": "7a7a0204ab1940bd2dc6e457cc68f660fdb55493a8060c4715d423d2a5921183",
+    "run.sh": "d2282a1e5d50ceb2455d7b9664fac3f8366cde2d987d8bf7ea7c61eeeb168c2f",
+    "service_journal.txt": "584c92c442cfc66c508e2c959b3624ffa0275807ecf64b7bf6ed1d8121b13caf",
+    "soc_top_cts.commit.json": "fa63e32c9b0bf0c333e374b268ca40451a1be920b879897f15bc6d8529e88382",
+    "soc_top_cts_metrics.json": "b50166ab62be9b17a822d11738469316dd2ba43f2bc3e0b97029e4d4471813ff",
+    "soc_top_floorplan.commit.json": "e68ca3fcc999404c0f67594affad366f7cb8c6aa1d9f016fd3c88a3a72010af4",
+    "soc_top_floorplan_metrics.json": "0b664b381d9e8db3eb36fb6da50a999cd4d1af6e2fd5a7f72be7763e80980053",
+    "soc_top_place.commit.json": "10fba49072a1fd296469a513c61cdbc9da7f493e8337644599fa3295ae8f7f75",
+    "soc_top_place_metrics.json": "78311f8ef5bc360022f757f17683d2b7cbdb9c74aa60020ea5ca5348655448d9"
+  },
+  "byte_identical_to_record_20261224T092656Z-5d62f67": [
+    "channel_capacity.txt",
+    "realized_placement.txt",
+    "soc_top_cts_metrics.json",
+    "soc_top_floorplan_metrics.json",
+    "soc_top_place_metrics.json"
+  ],
+  "measurement": {
+    "detailed_route_trace": {
+      "script": {
+        "file": "scripts/pnr_detailed_route_trace.py",
+        "sha256": "89d9f73a2e72a75ac1cb6b3d88fe1869779d9e1472c0b12accea31e056332aa5"
+      },
+      "test": {
+        "file": "verification/tools/tests/test_pnr_detailed_route_trace.py",
+        "sha256": "c5ba29206e65d33f5eaae0ab1ef71d9b9f6cce774c72c418808aa0eb77296111"
+      },
+      "command": "python3 -I ../../../../scripts/pnr_detailed_route_trace.py route_stage.log --json detailed_route_trace.json --csv detailed_route_iterations.csv > detailed_route_trace.txt",
+      "note": "The log carries no clock. Elapsed and CPU times are OpenROAD's own per-iteration figures (DRT-0267).",
+      "cwd": "verification/records/soc-pnr/20261225T130436Z-0b0c472"
+    },
+    "channel_capacity": {
+      "script": {
+        "file": "scripts/pnr_channel_capacity.py",
+        "sha256": "ee339f8234f61f967dda914a19961af9e6009de1d5b3f496808d60dbc95380ed"
+      },
+      "command": "python3 -I scripts/pnr_channel_capacity.py pnr_request.json build/sram_macro/sky130_sram_2kbyte_1rw1r_32x512_8.lef > channel_capacity.txt"
+    },
+    "placement_fill": "not repeated: this run's place DEF is byte-identical to record 20261224T092656Z-5d62f67's, so its fill measurement (analysis section 9.2) is this run's"
+  },
+  "comparison_with_baseline": {
+    "baseline_record": "verification/records/soc-pnr/20261221T110812Z-cab9dbf",
+    "inputs": "netlist, macro digests and die are the baseline's; only placement_density differs",
+    "pdn_0110_count": 79,
+    "tapcells": 18659
+  },
+  "comparison_with_record_20261224T092656Z-5d62f67": {
+    "same_request": true,
+    "threads": "2 here, 1 there",
+    "launcher": "run.sh under a systemd user unit here; scripts/pnr-soc.sh there",
+    "stage_logs": "floorplan, place and cts: 0 differing lines once the repository root, the thread count and the runtimes are normalised",
+    "global_route_section": "0 differing lines once paths and runtimes are normalised",
+    "detailed_route_iterations_0_to_2": "From the start of iteration 0 up to the start of iteration 3, 33 lines differ after normalising runtimes. Normalising memory and peak memory as well gives 0 differing lines.",
+    "elapsed_of_iterations_0_1_2": {
+      "two_threads_this_launch": [
+        "00:10:21",
+        "00:08:50",
+        "00:08:26"
+      ],
+      "one_thread_2026-12-24": [
+        "00:18:30",
+        "00:16:29",
+        "00:14:31"
+      ]
+    },
+    "that_record_closed_at": "2026-12-24T10:41:23Z, in its 3rd optimization iteration"
+  },
+  "outcome": {
+    "stage_reached": "route (global route complete; detailed route interrupted by the service's runtime limit in iteration 35)",
+    "klt_response": null,
+    "global_route": {
+      "total_resource": 1477519,
+      "total_demand": 252252,
+      "total_usage_pct": 17.07,
+      "max_h": 0,
+      "max_v": 0,
+      "total_congestion": 0,
+      "per_layer": {
+        "li1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        },
+        "met1": {
+          "resource": 521452,
+          "demand": 97924,
+          "usage_pct": 18.78,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        },
+        "met2": {
+          "resource": 404335,
+          "demand": 108734,
+          "usage_pct": 26.89,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        },
+        "met3": {
+          "resource": 305456,
+          "demand": 21731,
+          "usage_pct": 7.11,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        },
+        "met4": {
+          "resource": 201701,
+          "demand": 22362,
+          "usage_pct": 11.09,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        },
+        "met5": {
+          "resource": 44575,
+          "demand": 1501,
+          "usage_pct": 3.37,
+          "max_h": 0,
+          "max_v": 0,
+          "total": 0
+        }
+      },
+      "wirelength_um": 2203584,
+      "vias": 181820,
+      "routed_nets": 21811,
+      "usage_3d": 797712,
+      "clock_nets": 567,
+      "blockages": 47452,
+      "max_degree": 173,
+      "extra_iterations_started": 11,
+      "global_route_runtime": "00:00:15"
+    },
+    "global_route_baseline": {
+      "total_congestion": 166,
+      "per_layer": {
+        "met1": 26,
+        "met2": 23,
+        "met3": 57,
+        "met4": 27,
+        "met5": 33
+      },
+      "max_h": 10,
+      "max_v": 2,
+      "total_resource": 1477510,
+      "total_demand": 242779,
+      "total_usage_pct": 16.43,
+      "wirelength_um": 2147079,
+      "vias": 194525,
+      "routed_nets": 21738,
+      "extra_iterations": "50 of 50, then GRT-0116"
+    },
+    "klt_blocked_gcell_marker": false,
+    "cugr_detour_launched": false,
+    "congestion_report_written": false,
+    "gap_between_instruction_banks_1_and_2": {
+      "baseline_units": 75,
+      "baseline_positive_capacity_units": 71,
+      "baseline_zero_capacity_units": 4,
+      "this_run_units": 0
+    },
+    "inside_footprints": {
+      "baseline_units": 91,
+      "this_run_units": 0
+    },
+    "blocked_gcell_segments": {
+      "baseline_edge_count": 85,
+      "baseline_overflow_sum": 89,
+      "baseline_net_count": 14,
+      "this_run_edge_count": 0
+    },
+    "detailed_route": {
+      "reached": true,
+      "finished": false,
+      "converged": false,
+      "passes_started": 1,
+      "iterations_started": 36,
+      "iterations_completed": 35,
+      "completed": [
+        {
+          "iteration": 0,
+          "violations": 34590,
+          "elapsed_s": 621,
+          "cpu_s": 1238,
+          "wirelength_um": 1793104,
+          "vias": 194697
+        },
+        {
+          "iteration": 1,
+          "violations": 22219,
+          "elapsed_s": 530,
+          "cpu_s": 1052,
+          "wirelength_um": 1785370,
+          "vias": 194122
+        },
+        {
+          "iteration": 2,
+          "violations": 19489,
+          "elapsed_s": 506,
+          "cpu_s": 1005,
+          "wirelength_um": 1782109,
+          "vias": 193043
+        },
+        {
+          "iteration": 3,
+          "violations": 7162,
+          "elapsed_s": 717,
+          "cpu_s": 1417,
+          "wirelength_um": 1783472,
+          "vias": 200144
+        },
+        {
+          "iteration": 4,
+          "violations": 4707,
+          "elapsed_s": 427,
+          "cpu_s": 809,
+          "wirelength_um": 1783576,
+          "vias": 200395
+        },
+        {
+          "iteration": 5,
+          "violations": 3742,
+          "elapsed_s": 466,
+          "cpu_s": 794,
+          "wirelength_um": 1783906,
+          "vias": 200714
+        },
+        {
+          "iteration": 6,
+          "violations": 3578,
+          "elapsed_s": 548,
+          "cpu_s": 956,
+          "wirelength_um": 1783881,
+          "vias": 200771
+        },
+        {
+          "iteration": 7,
+          "violations": 3162,
+          "elapsed_s": 484,
+          "cpu_s": 769,
+          "wirelength_um": 1783968,
+          "vias": 200837
+        },
+        {
+          "iteration": 8,
+          "violations": 3041,
+          "elapsed_s": 817,
+          "cpu_s": 1051,
+          "wirelength_um": 1783967,
+          "vias": 200896
+        },
+        {
+          "iteration": 9,
+          "violations": 2912,
+          "elapsed_s": 566,
+          "cpu_s": 851,
+          "wirelength_um": 1783984,
+          "vias": 200897
+        },
+        {
+          "iteration": 10,
+          "violations": 2173,
+          "elapsed_s": 1093,
+          "cpu_s": 1377,
+          "wirelength_um": 1784327,
+          "vias": 201057
+        },
+        {
+          "iteration": 11,
+          "violations": 1547,
+          "elapsed_s": 771,
+          "cpu_s": 969,
+          "wirelength_um": 1784302,
+          "vias": 201103
+        },
+        {
+          "iteration": 12,
+          "violations": 1351,
+          "elapsed_s": 1240,
+          "cpu_s": 1288,
+          "wirelength_um": 1784319,
+          "vias": 201158
+        },
+        {
+          "iteration": 13,
+          "violations": 1127,
+          "elapsed_s": 1598,
+          "cpu_s": 1789,
+          "wirelength_um": 1784206,
+          "vias": 201146
+        },
+        {
+          "iteration": 14,
+          "violations": 761,
+          "elapsed_s": 1999,
+          "cpu_s": 2076,
+          "wirelength_um": 1784326,
+          "vias": 201164
+        },
+        {
+          "iteration": 15,
+          "violations": 696,
+          "elapsed_s": 620,
+          "cpu_s": 624,
+          "wirelength_um": 1784250,
+          "vias": 201136
+        },
+        {
+          "iteration": 16,
+          "violations": 637,
+          "elapsed_s": 609,
+          "cpu_s": 608,
+          "wirelength_um": 1784251,
+          "vias": 201168
+        },
+        {
+          "iteration": 17,
+          "violations": 1404,
+          "elapsed_s": 432,
+          "cpu_s": 548,
+          "wirelength_um": 1784351,
+          "vias": 201178
+        },
+        {
+          "iteration": 18,
+          "violations": 576,
+          "elapsed_s": 1392,
+          "cpu_s": 1408,
+          "wirelength_um": 1784299,
+          "vias": 201207
+        },
+        {
+          "iteration": 19,
+          "violations": 559,
+          "elapsed_s": 734,
+          "cpu_s": 733,
+          "wirelength_um": 1784237,
+          "vias": 201221
+        },
+        {
+          "iteration": 20,
+          "violations": 502,
+          "elapsed_s": 506,
+          "cpu_s": 506,
+          "wirelength_um": 1784279,
+          "vias": 201208
+        },
+        {
+          "iteration": 21,
+          "violations": 427,
+          "elapsed_s": 269,
+          "cpu_s": 276,
+          "wirelength_um": 1784292,
+          "vias": 201209
+        },
+        {
+          "iteration": 22,
+          "violations": 351,
+          "elapsed_s": 1464,
+          "cpu_s": 1479,
+          "wirelength_um": 1784464,
+          "vias": 201209
+        },
+        {
+          "iteration": 23,
+          "violations": 351,
+          "elapsed_s": 2960,
+          "cpu_s": 2967,
+          "wirelength_um": 1784464,
+          "vias": 201209
+        },
+        {
+          "iteration": 24,
+          "violations": 318,
+          "elapsed_s": 1800,
+          "cpu_s": 1811,
+          "wirelength_um": 1784439,
+          "vias": 201188
+        },
+        {
+          "iteration": 25,
+          "violations": 1104,
+          "elapsed_s": 166,
+          "cpu_s": 214,
+          "wirelength_um": 1784512,
+          "vias": 201142
+        },
+        {
+          "iteration": 26,
+          "violations": 528,
+          "elapsed_s": 4540,
+          "cpu_s": 4559,
+          "wirelength_um": 1784728,
+          "vias": 201272
+        },
+        {
+          "iteration": 27,
+          "violations": 399,
+          "elapsed_s": 2942,
+          "cpu_s": 2960,
+          "wirelength_um": 1784782,
+          "vias": 201279
+        },
+        {
+          "iteration": 28,
+          "violations": 280,
+          "elapsed_s": 2509,
+          "cpu_s": 2533,
+          "wirelength_um": 1784755,
+          "vias": 201293
+        },
+        {
+          "iteration": 29,
+          "violations": 271,
+          "elapsed_s": 285,
+          "cpu_s": 295,
+          "wirelength_um": 1784772,
+          "vias": 201299
+        },
+        {
+          "iteration": 30,
+          "violations": 269,
+          "elapsed_s": 904,
+          "cpu_s": 913,
+          "wirelength_um": 1784770,
+          "vias": 201298
+        },
+        {
+          "iteration": 31,
+          "violations": 267,
+          "elapsed_s": 777,
+          "cpu_s": 773,
+          "wirelength_um": 1784760,
+          "vias": 201297
+        },
+        {
+          "iteration": 32,
+          "violations": 267,
+          "elapsed_s": 2229,
+          "cpu_s": 2206,
+          "wirelength_um": 1784760,
+          "vias": 201297
+        },
+        {
+          "iteration": 33,
+          "violations": 267,
+          "elapsed_s": 46,
+          "cpu_s": 86,
+          "wirelength_um": 1784760,
+          "vias": 201297
+        },
+        {
+          "iteration": 34,
+          "violations": 264,
+          "elapsed_s": 1183,
+          "cpu_s": 1169,
+          "wirelength_um": 1784760,
+          "vias": 201296
+        }
+      ],
+      "in_progress_at_end": {
+        "iteration": 35,
+        "last_progress_pct": 50,
+        "last_progress_violations": 264,
+        "elapsed_at_last_progress": "00:33:30",
+        "last_line_written_utc": "2026-12-26T00:29:13Z",
+        "estimated_elapsed_when_stopped": "about 01:08:53"
+      },
+      "violations_first": 34590,
+      "violations_last": 264,
+      "by_type_last": {
+        "Cut Spacing": "1",
+        "Metal Spacing": "68",
+        "Short": "195"
+      },
+      "by_layer_last": {
+        "mcon": "1",
+        "met1": "134",
+        "met2": "121",
+        "met3": "3",
+        "met4": "5"
+      },
+      "elapsed_sum_completed_s": 38750,
+      "cpu_sum_completed_s": 44109,
+      "iterations_ending_higher": [
+        {
+          "iteration": 17,
+          "from": 637,
+          "to": 1404
+        },
+        {
+          "iteration": 25,
+          "from": 318,
+          "to": 1104
+        }
+      ],
+      "iterations_ending_level": [
+        23,
+        32,
+        33
+      ],
+      "not_reached": [
+        "end of the first detailed_route pass",
+        "check_antennas",
+        "repair_antennas",
+        "the second detailed_route pass",
+        "timing reports",
+        "file writes at the end of pnr_soc_top_route.tcl"
+      ]
+    },
+    "routed_outputs": false,
+    "power_pdn_response": false,
+    "timing_or_fmax_claimed": false
+  }
+}

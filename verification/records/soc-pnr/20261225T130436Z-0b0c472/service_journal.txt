@@ -1,0 +1,5 @@
+# journalctl --user -u sky130-soc-issue37-pnr --utc -o short-iso, run on loom-crew-5 on 2026-12-26 (the transient unit's whole journal)
+2026-12-25T13:04:36+00:00 loom-crew-5 systemd[4013504]: Started sky130-soc-issue37-pnr.service - /home/ubuntu/pnr-runs/sky130-riscv-soc-37-20261225T130235Z/run.sh.
+2026-12-26T01:04:36+00:00 loom-crew-5 systemd[4013504]: sky130-soc-issue37-pnr.service: Service reached runtime time limit. Stopping.
+2026-12-26T01:04:36+00:00 loom-crew-5 systemd[4013504]: sky130-soc-issue37-pnr.service: Failed with result 'timeout'.
+2026-12-26T01:04:36+00:00 loom-crew-5 systemd[4013504]: sky130-soc-issue37-pnr.service: Consumed 1min 24.655s CPU time, 185.8M memory peak, 0B memory swap peak.

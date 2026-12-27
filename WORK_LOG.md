@@ -9,6 +9,26 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-27
+
+- **PR #346**: chore(loom): resync installed Loom to v0.20.192
+
+### 2026-12-26
+
+- **PR #344**: chore(loom): resync installed Loom to v0.20.187
+- **PR #342**: feat: record the twelve-hour launch of the soc_top run at placement_density 0.35: detailed route not converged
+- **PR #341**: chore(loom): resync installed Loom to v0.20.186
+
+### 2026-12-25
+
+- **PR #340**: verification: run all four firmware tests on gate-level netlists (issue #333)
+- **Issue #333** (closed): Run the echo, GPIO and timer firmware on the synthesized netlist, not only the banner
+- **PR #338**: verification: DRC and LVS baseline for the pinned 2 KB SRAM macro
+- **Issue #335** (closed): Record a DRC and LVS baseline for the pinned 2 KB SRAM macro before full-chip checks
+- **PR #337**: verification: pre-route STA estimate at the slow and fast standard-cell corners
+- **Issue #334** (closed): Estimate pre-route timing of the current netlist at the slow and fast standard-cell corners
+- **PR #339**: chore(loom): resync installed Loom to v0.20.184
+
 ### 2026-12-24
 
 - **PR #332**: refactor: share the LEF, margin and region-table helpers of the pnr analysis scripts
@@ -261,20 +281,4 @@ Maintained by the Loom Guide role.
 - **Issue #59** (closed): Run firmware boot at default and ISRAM_1RW=1 / 1024-word parameters once the converted CVE2 core is available
 - **PR #73**: refactor: reuse soc_sram_d for ISRAM_1RW=1, drop duplicate soc_sram_i_1rw
 - **Issue #72** (closed): Remove soc_sram_i_1rw: duplicate of soc_sram_d behavioural model
-
-### 2026-10-27
-
-- **PR #67**: refactor: generate xbar test ROM image and drop boot_rom.hex placeholder
-- **Issue #32** (closed): Remove rtl/boot_rom.hex placeholder: firmware image has landed
-- **PR #65**: chore: pin klayout-tools to PyPI 0.8.0 and regenerate signoff records
-- **Issue #64** (closed): Bump klayout-tools pin 6bb7cf233677 → 0.8.0
-- **PR #62**: test: add boot-1rw make target for the 1RW/1024-word SoC boot configuration
-- **PR #56**: feat: attest T1 item 10 repo hygiene and complete README reproduce steps
-- **Issue #44** (closed): T1 item 10 (Repo hygiene): README reproduction steps and klt signoff --attest 10
-- **PR #58**: feat: parametrize SRAM depth and add single-port I-SRAM mode in soc_fabric
-- **Issue #52** (closed): Parametrize SRAM depth and allow a single-port instruction SRAM in soc_fabric
-- **PR #57**: feat: record T1 item 6 as hash-bound not-applicable statement over all spec rows
-- **Issue #41** (closed): T1 item 6 (Monte Carlo): record "not applicable" as a hash-bound statement covering every spec/soc.md row
-- **PR #53**: feat: bank 2 KB sky130 SRAM macros behind SOC_SRAM_MACRO, record row 8a and die budget
-- **Issue #36** (closed): T1 item 2 (Layout): settle SRAM macro organisation (spec row 8a) and die budget, instantiate the macros
 

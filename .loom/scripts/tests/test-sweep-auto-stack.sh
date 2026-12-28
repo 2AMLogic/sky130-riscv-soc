@@ -34,6 +34,7 @@ fi
 SWEEP_SKILL_FILES=(
     sweep.md
     sweep-arguments.md
+    sweep-examples.md
     sweep-execution-model.md
     sweep-backend-detection.md
     sweep-scheduling-signals.md

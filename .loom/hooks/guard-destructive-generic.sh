@@ -2264,9 +2264,7 @@ function has_live_subst(str,    i, c, bs, n, C) {
 # and k+1. Callers that ignore it are unaffected; parse_force_ops() reads it.
 # In multiline mode, qsplit_redir[k] marks a split inside an unquoted
 # descriptor duplication or clobber redirection. The write scan uses it to
-# carry its directory state across the operand without changing segmentation,
-# and pcm_text() reads it the same way (#17916): the cut is no operator, so it
-# is neither a backgrounded list nor a pipeline element.
+# carry its directory state across the operand without changing segmentation.
 # With write_scope, escaped separators stay in their word. qsplit_escape
 # records their positions in the output for conservative write-verb matching.
 #
@@ -8464,16 +8462,6 @@ primary_checkout_document_only() {
 # until the line that carries its closing delimiter, and the rest of that
 # line is read in the enclosing context.
 #
-# DESCRIPTOR DUPLICATION (#17916). qsplit cuts `2>&1`, `<&0`, `>&-`, `>&word`
-# and the clobber `>|word` at the `&` / `|` inside the redirect. Read as an
-# operator, that cut gave both wrong verdicts: from the primary cwd, `cd
-# <worktree> && true 2>&1 && git commit` was denied (the cut is not a `&`,
-# so the commit runs in the worktree), and from a worktree cwd, `cd <primary>
-# && true 2>&1 && git commit` was allowed. A cut qsplit_redir marks is no
-# operator: the halves are one simple command, in the cwd of that command.
-# A real `&` -- one that does not sit right behind an unquoted, unescaped `<`
-# or `>` -- still backgrounds the list.
-#
 # HEREDOC BODIES. The hook reads a command line by line, so it must know where
 # a heredoc body starts and ends -- otherwise `x=$(git commit -m z)` written
 # INSIDE one starts denying, and this repo's own comment idiom writes exactly
@@ -9130,21 +9118,10 @@ resolve_primary_mutations() {
         t = s
         for (k = 1; k <= ne; k++)
             if (B[k, "k"] == "b") t = pcm_blank(t, B[k, "p"], B[k, "e"] - 1)
-        # Multiline mode, for qsplit_redir: only there does qsplit mark the
-        # cut inside a redirect, and skip an escaped \< / \> as the one word
-        # character it is (so the & behind it stays an operator). A line has
-        # no newline, so the line-joining side of that mode never fires.
-        n = split(qsplit(t, 0, 1), segs, "\n")
+        n = split(qsplit(t), segs, "\n")
         # qsplit_op is global and a nested scan below calls qsplit again.
         nops = qsplit_nops
-        for (i = 1; i <= nops; i++) {
-            ops[i] = qsplit_op[i]
-            # A cut inside a redirect is no operator (#17916). qsplit splits
-            # `2>&1`, `<&0`, `>&-` and `>|f` at their `&` / `|`, and a real
-            # `&` there reads as a backgrounded list, which hands the cwd of
-            # the list back. The halves are one simple command: same cwd.
-            if (qsplit_redir[i]) ops[i] = "r"
-        }
+        for (i = 1; i <= nops; i++) ops[i] = qsplit_op[i]
         # Start offset of every segment in s (qsplit keeps every other byte).
         off = 1
         for (i = 1; i <= n; i++) {

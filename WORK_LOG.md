@@ -9,6 +9,16 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-29
+
+- **PR #351**: chore(loom): resync installed Loom to v0.20.200
+- **PR #350**: chore(loom): resync installed Loom to v0.20.199
+
+### 2026-12-28
+
+- **PR #349**: Revert PR #348: required main CI failed
+- **PR #348**: chore(loom): resync installed Loom to v0.20.196
+
 ### 2026-12-27
 
 - **PR #346**: chore(loom): resync installed Loom to v0.20.192

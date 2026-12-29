@@ -29,7 +29,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 | 5 Corner verification | unmet | #40, split into #49 (riscv-arch-test) and #50 (`klt sta`) |
 | 6 Monte Carlo | not applicable | `spec/statistical-claims-na.json`, bound by hash; `spec/statistical-claims-na.md` is its checked human-readable mirror (#41) |
 | 7 Post-layout verification | unmet | #42, waits on #37 and #40 |
-| 8 Characterization report | unmet | #69 |
+| 8 Characterization report | unmet | #353; the skeleton (#69, `characterization/`) is not item 8 evidence |
 | 9 Testbenches shipped | unmet | #43, PR #55 open and conflicting |
 | 10 Repo hygiene | met | `evidence/item10.json` |
 | 11 Power delivery | unmet | #45, waits on #37 and #39 |
@@ -73,11 +73,11 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 
 ## Now
 
-1. **Characterization report skeleton (first landing of #69).** One row per id in
-   `spec/soc.rows.json`, each cited to a record or marked `not_measured` with the issue it waits
-   on, under `characterization/`. *Done when:* the report and `rows.json` are committed and the
-   record linter passes. #69 carries a blocked label for its second landing; the skeleton has
-   no dependency, per the curation note on that issue.
+1. **Characterization report skeleton (#69).** One row per id in `spec/soc.rows.json`, each
+   cited to a record or marked `not_measured`, with Fmax, area and power slots per corner, under
+   [`characterization/`](../characterization/report.md). *Done when:* the report and `rows.json`
+   are committed and `verification/tools/check_characterization.py` passes in CI. The figures
+   and the item 8 attestation are the second landing, #353.
 
 ## Next
 
@@ -108,7 +108,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
   ratification of record 0007, which decides how the all-pass run is read against
   `spec/soc.md` § Verification plan row 1.
 - **After a routed design exists:** DRC (#38), LVS (#39), three-corner `klt sta` (#50), ERC and
-  power delivery (#45), SDF-annotated regression (#42), then the second landing of #69. Each
+  power delivery (#45), SDF-annotated regression (#42), then the second landing of the characterization report (#353). Each
   issue already states its done-criterion.
 
 ## Later
@@ -126,8 +126,7 @@ Graded against the T1 checklist of klayout-tools `docs/design-evidence-tiers.md`
 ## Blocked and waiting
 
 **Nothing in the tracker is dispatchable today.** [`WORK_PLAN.md`](../WORK_PLAN.md), generated
-from the labels, has the live list; this section says only why each item waits. The
-characterization skeleton under Now needs #69 split or released.
+from the labels, has the live list; this section says only why each item waits.
 
 - **#37 waits on a decision.** The 2026-11-11 ruling kept the 3.8 mm² die, allowed at most four
   arrangements and said to stop and return if none routed. That stop was reached. The choices
@@ -137,7 +136,7 @@ characterization skeleton under Now needs #69 split or released.
   still open for a live before-and-after run with one.
 - **PR #55** waits on an operator decision: the hold on PR #55. #49 is complete; ratification
   of record 0007 is the outstanding decision for reading its run against the spec (see Next).
-- Seven issues (#38, #39, #40, #42, #45, #50, #69) wait on #37 directly or through each other.
+- Seven issues (#38, #39, #40, #42, #45, #50, #353) wait on #37 directly or through each other.
 
 ## Not planned
 

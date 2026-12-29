@@ -6,6 +6,9 @@
 #                                   interrupt (checked-in firmware/soc/*.hex; needs the
 #                                   same converted CVE2 as boot, no RISC-V compiler)
 #   make -C verification soc-negative  the banner test with one expected byte perturbed must fail
+#   make -C verification soc-reset  asynchronous rst_ni assertion while firmware/soc/reset.hex runs,
+#                                   five seeds (RESET_SEEDS="3" replays one)
+#   make -C verification soc-reset-negative  its two negative controls must each fail by name
 #   make -C verification soc-gate   the four firmware tests on gate-level netlists
 #                                   (banner on netlist/soc_top_synth.v, the others on
 #                                   scratch netlists from scripts/synth-soc-gate.sh) with
@@ -128,6 +131,55 @@ soc-negative:
 	@if SOC_PERTURB=1 $(MAKE) soc-banner >$(ROOT)/sim_build/soc-negative.log 2>&1; then \
 	    echo "soc-negative: the perturbed transcript was accepted" >&2; exit 1; \
 	else grep -m1 'AssertionError' $(ROOT)/sim_build/soc-negative.log; echo "soc-negative: perturbed transcript rejected, as required"; fi
+
+# Asynchronous reset during operation (issue #352, tests/soc/test_reset.py).
+# RESET_SEEDS picks the seeds; the JSON report (hit counts, canaries, write
+# observations, verdict) goes to RESET_REPORT.
+RESET_SEEDS ?= 1 2 3 4 5
+RESET_BUILD := $(ROOT)/sim_build/soc_reset
+RESET_REPORT ?= $(RESET_BUILD)/report.json
+
+# cocotb.mk on the reset test: $1 sources, $2 sim_build.
+define RESET_MAKE
+$(MAKE) -f $(ROOT)/cocotb.mk \
+    TESTDIR=$(ROOT)/tests/soc TOPLEVEL=soc_top MODULE=test_reset \
+    VERILOG_SOURCES="$(1)" \
+    PLUSARGS=+rom_hex=$(abspath $(ROOT)/../firmware/soc/reset.hex) \
+    SIM_BUILD=$(2)
+endef
+
+.PHONY: soc-reset soc-reset-negative
+soc-reset:
+	$(CHECK_COCOTB)
+	$(CHECK_CVE2)
+	@mkdir -p $(dir $(RESET_REPORT))
+	@rm -f $(RESET_REPORT)
+	RESET_SEEDS="$(RESET_SEEDS)" RESET_NEG= RESET_REPORT=$(abspath $(RESET_REPORT)) \
+	    $(call RESET_MAKE,$(SOC_SRC),$(RESET_BUILD))
+
+# Control 1 builds a scratch gpio.sv whose output and direction registers are
+# cut off from reset (cleared once at time zero instead, so boot still passes);
+# the sed must change exactly those lines. Control 2 runs the unmodified RTL and
+# the bench stops the core from fetching again after a reset in gated sleep.
+# rtl/ is never edited. tools/reset_negative.py accepts only the named failure.
+NEG_GPIO := $(RESET_BUILD)_neg_outreset/gpio.sv
+
+soc-reset-negative:
+	$(CHECK_COCOTB)
+	$(CHECK_CVE2)
+	@rm -rf $(RESET_BUILD)_neg_outreset $(RESET_BUILD)_neg_noreboot
+	@mkdir -p $(RESET_BUILD)_neg_outreset $(RESET_BUILD)_neg_noreboot
+	@sed -e "/^      out_q      <= 8'h0;$$/d" -e "/^      dir_q      <= 8'h0;$$/d" \
+	    -e "s/^endmodule$$/  initial begin out_q = 8'h0; dir_q = 8'h0; end\nendmodule/" $(RTL)/gpio.sv > $(NEG_GPIO)
+	@test $$(diff $(RTL)/gpio.sv $(NEG_GPIO) | grep -c '^<') -eq 2 || \
+	    { echo "soc-reset-negative: rtl/gpio.sv changed; update the mutation" >&2; exit 1; }
+	@for c in outreset noreboot; do \
+	    b=$(RESET_BUILD)_neg_$$c; \
+	    if [ $$c = outreset ]; then src="$(subst $(RTL)/gpio.sv,$(NEG_GPIO),$(SOC_SRC))"; else src="$(SOC_SRC)"; fi; \
+	    rc=0; RESET_SEEDS=1 RESET_NEG=$$c RESET_REPORT=$$b/report.json \
+	        $(call RESET_MAKE,$$src,$$b) >$$b/sim.log 2>&1 || rc=$$?; \
+	    python3 -I $(ROOT)/tools/reset_negative.py $$c $$b/report.json $$rc || { tail -n 20 $$b/sim.log >&2; exit 1; }; \
+	done
 
 # Post-synthesis regression (issues #35, #333): every firmware test on a
 # gate-level netlist. banner runs on netlist/soc_top_synth.v, the committed

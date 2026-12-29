@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the SoC test ROM images (banner, echo, gpio, timer) from firmware/soc/*.S.
+# Build the SoC test ROM images (banner, echo, gpio, timer, reset) from firmware/soc/*.S.
 #
 #   firmware/soc/build.sh           write firmware/soc/<name>.hex for each image
 #   firmware/soc/build.sh --check   rebuild and fail if a checked-in hex differs
@@ -15,4 +15,5 @@ exec "$ROOT/firmware/build-image.sh" "$ROOT/firmware/soc" \
     banner.S:banner.hex \
     echo.S:echo.hex \
     gpio.S:gpio.hex \
-    timer.S:timer.hex "$@"
+    timer.S:timer.hex \
+    reset.S:reset.hex "$@"

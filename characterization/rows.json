@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "id": "1",
+      "title": "Core",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/archtest/20261203T014212Z-fad2157",
+          "commit": "fad21578abfb7b0b7d888dd9374e45f977f88c2d"
+        }
+      ],
+      "scope": "Simulation only. The suite ran on `rtl/soc_top.sv` with the converted CVE2 `d7f21568`. `rtl/obi_xbar.sv`, `rtl/soc_fabric.sv` and `rtl/uart.sv` have changed since this commit (as of `e2320ee`)."
+    },
+    {
+      "id": "2",
+      "title": "ISA configuration",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/archtest/20261203T014212Z-fad2157",
+          "commit": "fad21578abfb7b0b7d888dd9374e45f977f88c2d"
+        }
+      ],
+      "scope": "Simulation only. 132 of 132 selected tests passed, including the I, M, Zca and Zicsr groups. How this is read against the verification plan depends on decision record 0007, still proposed. `rtl/obi_xbar.sv`, `rtl/soc_fabric.sv` and `rtl/uart.sv` have changed since this commit (as of `e2320ee`)."
+    },
+    {
+      "id": "3",
+      "title": "Multiplier variant",
+      "status": "not_measured",
+      "reason": "`rtl/soc_top.sv` selects `RV32MFast`, but no record checks or states the variant as a result."
+    },
+    {
+      "id": "4",
+      "title": "Debug module",
+      "status": "not_measured",
+      "reason": "`rtl/soc_top.sv` ties `debug_req_i` to 0, but no record checks the tie-off."
+    },
+    {
+      "id": "5",
+      "title": "Interconnect",
+      "status": "not_measured",
+      "reason": "The crossbar unit tests run in CI, but no record of their results, including the unmapped-access error responses, is committed.",
+      "issues": [
+        40
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Memory map, reset vector",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "Pre-route, zero-delay gate-level simulation. Banner, echo, GPIO and timer firmware boot and run through the mapped ROM, SRAM and peripheral addresses. Unmapped and forbidden accesses are not covered.",
+      "issues": [
+        40
+      ]
+    },
+    {
+      "id": "7",
+      "title": "SRAM source",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/sram-macro-drc-lvs/20261225T165058Z-0b0c472",
+          "commit": "0b0c472ae2a492d321d03834f267e3b3d18cce4c"
+        }
+      ],
+      "scope": "Identifies the pinned OpenRAM macro (`ebfbf577`). The record is a DRC and LVS baseline of the macro alone, with a mismatching LVS; it is not a signoff of the macro or of the SoC.",
+      "issues": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "8",
+      "title": "SRAM size, die budget",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-pnr/20261225T130436Z-0b0c472",
+          "commit": "0b0c472ae2a492d321d03834f267e3b3d18cce4c"
+        }
+      ],
+      "scope": "Unrouted layout: the eight macros are placed on the 1950 x 1950 um die, and detailed routing did not converge. The die size is an input to that run, not a routed area result.",
+      "issues": [
+        37
+      ]
+    },
+    {
+      "id": "8a",
+      "title": "SRAM macro organization",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-pnr/20261225T130436Z-0b0c472",
+          "commit": "0b0c472ae2a492d321d03834f267e3b3d18cce4c"
+        }
+      ],
+      "scope": "Unrouted layout: eight `32x512` 2 KB macros are placed per decision records 0004 and 0010. No routed layout exists.",
+      "issues": [
+        37
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Peripherals",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "Pre-route, zero-delay gate-level simulation of boot ROM, UART echo, GPIO and timer interrupt firmware. The record does not cover the register-level peripheral tests.",
+      "issues": [
+        40
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Clock and reset",
+      "status": "not_measured",
+      "reason": "No record of the reset-synchroniser test results is committed.",
+      "issues": [
+        40
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Signoff Fmax",
+      "status": "not_measured",
+      "reason": "No routed design exists, so there is no post-route STA. The committed pre-route estimate is not signoff Fmax and is not cited.",
+      "issues": [
+        50,
+        37
+      ]
+    },
+    {
+      "id": "12",
+      "title": "PVT corner set",
+      "status": "not_measured",
+      "reason": "No post-route STA over the three corners exists. The SRAM macros have no Liberty view at `ss_100C_1v60` or `ff_n40C_1v95`.",
+      "issues": [
+        50
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Standard cells",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "Pre-route. The committed netlist of `sky130_fd_sc_hd` cells runs the banner firmware in zero-delay simulation."
+    },
+    {
+      "id": "14",
+      "title": "Signoff",
+      "status": "not_measured",
+      "reason": "No routed design exists, so there is no SoC DRC, LVS or post-route STA.",
+      "issues": [
+        37,
+        38,
+        39,
+        50
+      ]
+    }
+  ],
+  "figures": {
+    "fmax": {
+      "ss_100C_1v60": {
+        "status": "not_measured",
+        "reason": "No post-route STA exists. A signoff Fmax needs a routed design.",
+        "issues": [
+          50,
+          37
+        ]
+      },
+      "tt_025C_1v80": {
+        "status": "not_measured",
+        "reason": "No post-route STA exists. A signoff Fmax needs a routed design.",
+        "issues": [
+          50,
+          37
+        ]
+      },
+      "ff_n40C_1v95": {
+        "status": "not_measured",
+        "reason": "No post-route STA exists. A signoff Fmax needs a routed design.",
+        "issues": [
+          50,
+          37
+        ]
+      }
+    },
+    "area": {
+      "ss_100C_1v60": {
+        "status": "not_measured",
+        "reason": "No routed layout is committed.",
+        "issues": [
+          37
+        ]
+      },
+      "tt_025C_1v80": {
+        "status": "not_measured",
+        "reason": "No routed layout is committed.",
+        "issues": [
+          37
+        ]
+      },
+      "ff_n40C_1v95": {
+        "status": "not_measured",
+        "reason": "No routed layout is committed.",
+        "issues": [
+          37
+        ]
+      }
+    },
+    "power": {
+      "ss_100C_1v60": {
+        "status": "not_measured",
+        "reason": "No power analysis on a routed design exists, and no stated activity has been run.",
+        "issues": [
+          353,
+          37
+        ]
+      },
+      "tt_025C_1v80": {
+        "status": "not_measured",
+        "reason": "No power analysis on a routed design exists, and no stated activity has been run.",
+        "issues": [
+          353,
+          37
+        ]
+      },
+      "ff_n40C_1v95": {
+        "status": "not_measured",
+        "reason": "No power analysis on a routed design exists, and no stated activity has been run.",
+        "issues": [
+          353,
+          37
+        ]
+      }
+    }
+  }
+}

@@ -6,7 +6,9 @@
 rows.json must hold exactly one entry per id of spec/soc.rows.json, plus one
 Fmax, area and power slot per ratified corner. Every entry either cites records
 under verification/records/ (with the commit each was run at, matching its
-provenance.json) or is `not_measured` with a reason. report.md is generated from
+provenance.json) or is `not_measured` with a reason. The figure slots must all be
+`not_measured`: nothing here can yet tell a finished route from an interrupted
+one, so #353 adds that check before any figure is cited. report.md is generated from
 rows.json: --write regenerates it, and without --write any difference fails.
 Stdlib only. Exit 1 on any error.
 """
@@ -16,9 +18,6 @@ from pathlib import Path
 
 CORNERS = ["ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95"]
 METRICS = {"fmax": "Signoff Fmax", "area": "Routed area", "power": "Power"}
-# A figure needs a routed design behind it; these record kinds never have one.
-PRE_ROUTE_KINDS = {"soc-synth", "soc-sta-preroute"}
-ROUTED_STATES = {"post-route", "extracted"}
 REPO_URL = "https://github.com/2AMLogic/sky130-riscv-soc/issues/"
 
 HEADER = """\
@@ -58,7 +57,7 @@ def record_errors(root, where, record):
     return []
 
 
-def entry_errors(root, where, entry, figure=False):
+def entry_errors(root, where, entry):
     if not isinstance(entry, dict):
         return [f"{where}: not an object"]
     status, records = entry.get("status"), entry.get("records")
@@ -77,15 +76,6 @@ def entry_errors(root, where, entry, figure=False):
     errs = [e for r in records for e in record_errors(root, where, r)]
     if not text(entry.get("scope")):
         errs.append(f"{where}: cited without a scope")
-    if figure:
-        if not isinstance(entry.get("value"), (int, float)) or not text(entry.get("unit")):
-            errs.append(f"{where}: a cited figure needs a numeric value and a unit")
-        if entry.get("layout_state") not in ROUTED_STATES:
-            errs.append(f"{where}: layout_state must be one of {sorted(ROUTED_STATES)}")
-        for r in records:
-            parts = str(r.get("path", "")).split("/") if isinstance(r, dict) else []
-            if len(parts) > 2 and parts[2] in PRE_ROUTE_KINDS:
-                errs.append(f"{where}: a {parts[2]} record is pre-route and cannot source a figure")
     return errs
 
 
@@ -108,7 +98,10 @@ def check(root, data):
         if set(slots) != set(CORNERS):
             errs.append(f"figures {metric}: need exactly the corners {CORNERS}, got {sorted(slots)}")
         for corner, slot in slots.items():
-            errs += entry_errors(root, f"figures {metric} {corner}", slot, figure=True)
+            where = f"figures {metric} {corner}"
+            errs += entry_errors(root, where, slot)
+            if isinstance(slot, dict) and slot.get("status") != "not_measured":
+                errs.append(f"{where}: must stay not_measured until #353 validates routed outputs")
     return errs
 
 
@@ -135,9 +128,7 @@ def render(data):
     for metric, label in METRICS.items():
         for corner in CORNERS:
             slot = data["figures"][metric][corner]
-            value = (f"{slot['value']} {slot['unit']} ({slot['layout_state']})"
-                     if slot["status"] == "cited" else "—")
-            out.append(f"| {label} | `{corner}` | {value} | {cells(slot)} |")
+            out.append(f"| {label} | `{corner}` | — | {cells(slot)} |")
     return "\n".join(out) + "\n"
 
 

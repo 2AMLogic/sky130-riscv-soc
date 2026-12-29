@@ -84,12 +84,14 @@ class CheckCharacterization(unittest.TestCase):
         del self.data["figures"]["power"]["ff_n40C_1v95"]
         self.fails("need exactly the corners")
 
-    def test_pre_route_figure(self):
-        source = self.row("13")
+    def test_figure_from_interrupted_route(self):
+        # Row 8's place-and-route record stopped in detailed routing: its die
+        # size must not become a routed area, whatever layout_state claims.
+        source = self.row("8")
         self.data["figures"]["area"]["tt_025C_1v80"] = {
             "status": "cited", "records": source["records"], "scope": "x",
-            "value": 1, "unit": "um2", "layout_state": "post-route"}
-        self.fails("is pre-route and cannot source a figure")
+            "value": 3.8025, "unit": "mm2", "layout_state": "post-route"}
+        self.fails("figures area tt_025C_1v80: must stay not_measured")
 
     def test_stale_report(self):
         with (self.root / "characterization" / "report.md").open("a") as f:

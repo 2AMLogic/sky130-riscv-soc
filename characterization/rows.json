@@ -28,8 +28,14 @@
     {
       "id": "3",
       "title": "Multiplier variant",
-      "status": "not_measured",
-      "reason": "`rtl/soc_top.sv` selects `RV32MFast`, but no record checks or states the variant as a result."
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "Structural, pre-route. `compare_control.json` lists one `cve2_multdiv_fast` instance with `RV32M=2`, the value `rtl/soc_top.sv` names `RV32MFast`, in the netlist compared at this commit. It shows which variant was elaborated, not that the multiplier is correct."
     },
     {
       "id": "4",
@@ -40,8 +46,14 @@
     {
       "id": "5",
       "title": "Interconnect",
-      "status": "not_measured",
-      "reason": "The crossbar unit tests run in CI, but no record of their results, including the unmapped-access error responses, is committed.",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "RTL simulation at this commit: crossbar fabric tests 9/9, which include error responses for unmapped and forbidden accesses and instruction-manager priority at the boot ROM. Only the pass counts in `provenance.json` (`rtl_regression`) are committed for the RTL runs, not their logs.",
       "issues": [
         40
       ]
@@ -56,7 +68,7 @@
           "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
         }
       ],
-      "scope": "Pre-route, zero-delay gate-level simulation. Banner, echo, GPIO and timer firmware boot and run through the mapped ROM, SRAM and peripheral addresses. Unmapped and forbidden accesses are not covered.",
+      "scope": "Two results. Pre-route, zero-delay gate-level simulation: banner, echo, GPIO and timer firmware boot and run through the mapped ROM, SRAM and peripheral addresses; unmapped and forbidden accesses are not covered at gate level. RTL simulation: crossbar 9/9 and window decode 6, which include unmapped and forbidden accesses, and boot 3/3. Only the pass counts in `provenance.json` (`rtl_regression`) are committed for the RTL runs, not their logs.",
       "issues": [
         40
       ]
@@ -117,7 +129,7 @@
           "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
         }
       ],
-      "scope": "Pre-route, zero-delay gate-level simulation of boot ROM, UART echo, GPIO and timer interrupt firmware. The record does not cover the register-level peripheral tests.",
+      "scope": "Two results. Pre-route, zero-delay gate-level simulation: boot ROM, UART echo, GPIO and timer interrupt firmware. RTL simulation: register-level tests of UART 11, GPIO 7 and timer 8, and window decode 6. Only the pass counts in `provenance.json` (`rtl_regression`) are committed for the RTL runs, not their logs.",
       "issues": [
         40
       ]
@@ -125,8 +137,14 @@
     {
       "id": "10",
       "title": "Clock and reset",
-      "status": "not_measured",
-      "reason": "No record of the reset-synchroniser test results is committed.",
+      "status": "cited",
+      "records": [
+        {
+          "path": "verification/records/soc-synth/20261225T203000Z-924c1b6",
+          "commit": "924c1b65577ebfb3e854a493a39beff4ac1d59dc"
+        }
+      ],
+      "scope": "RTL simulation at this commit: reset-synchroniser unit tests 2/2 (asynchronous assert, synchronous release after two edges). They test `rst_sync` alone; they say nothing about the clock tree or post-route reset timing. Only the pass counts in `provenance.json` (`rtl_regression`) are committed for the RTL runs, not their logs.",
       "issues": [
         40
       ]

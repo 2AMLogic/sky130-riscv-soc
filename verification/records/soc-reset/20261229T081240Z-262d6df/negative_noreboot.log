@@ -1,0 +1,47 @@
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/results.xml
+"make" -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/cocotb.mk /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/results.xml
+make[2]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+/home/ubuntu/.local/bin/iverilog -o /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/sim.vvp -s soc_top -g2012 -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/cmds.f  /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/boot_rom.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_sram_i.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/uart.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/gpio.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_fabric.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/rst_sync.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/build/cve2/cve2_top.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_top.sv
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:93: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:96: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:93: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:96: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/results.xml
+COCOTB_TEST_MODULES=test_reset COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         /home/ubuntu/.local/bin/vvp -M /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/sim.vvp  +rom_hex=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/firmware/soc/reset.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798532247
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_reset.reset_during_operation (1/1)
+212060.00ns WARNING  ..operation.reset_during_operation REBOOT-TIMEOUT: no completion after reset in wfi_sleep in 8000 cycles (uart b'')
+                                                        Traceback (most recent call last):
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 407, in reset_during_operation
+                                                            await b.run_seed(seed, targets, negative, report)
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 369, in run_seed
+                                                            await self.inject(target, after_edge, klass, k, rng, byte, negative, report)
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 329, in inject
+                                                            await self.finish_pass(byte, f"after reset in {target}", fetches)
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 212, in finish_pass
+                                                            raise AssertionError(
+                                                        AssertionError: REBOOT-TIMEOUT: no completion after reset in wfi_sleep in 8000 cycles (uart b'')
+212060.00ns WARNING  cocotb.regression                  test_reset.reset_during_operation failed
+212060.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_reset.reset_during_operation   FAIL      212060.00           2.84      74676.56  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                  212060.00           2.85      74372.04  **
+                                                        *******************************************************************************************
+make[2]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_noreboot/results.xml] Error 1
+make[2]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+make[1]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'

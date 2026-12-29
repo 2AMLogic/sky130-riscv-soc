@@ -1,0 +1,4 @@
+make: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+soc-reset-negative outreset: rejected as required: ASYNC-OUTPUT: gpio_oe_o = 11111111 after assertion, before the next rising edge
+soc-reset-negative noreboot: rejected as required: REBOOT-TIMEOUT: no completion after reset in wfi_sleep in 8000 cycles (uart b'')
+make: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'

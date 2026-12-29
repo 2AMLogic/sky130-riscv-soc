@@ -1,0 +1,2852 @@
+{
+ "negative_control": "",
+ "seeds_requested": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "seeds": {
+  "1": {
+   "rx_byte": 68,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0x91b7584a",
+    "dsram[63]": "0xd8f16adf",
+    "dsram[66]": "0xcd613e30",
+    "dsram[1000]": "0xc386bbc4",
+    "dsram[2047]": "0x1027c4d1",
+    "isram[0]": "0x414c343c",
+    "isram[63]": "0x1e2feb89",
+    "isram[66]": "0x7ed4d57b",
+    "isram[1000]": "0xc2ce6f44",
+    "isram[2047]": "0x7311d8a3"
+   }
+  },
+  "2": {
+   "rx_byte": 28,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0x177219d3",
+    "dsram[63]": "0x15ba2bdd",
+    "dsram[66]": "0x5c6e4337",
+    "dsram[1000]": "0xd5e34124",
+    "dsram[2047]": "0x2b491044",
+    "isram[0]": "0xbc688778",
+    "isram[63]": "0xcf1822ff",
+    "isram[66]": "0xab73738f",
+    "isram[1000]": "0xda94e3e8",
+    "isram[2047]": "0x4ee207f8"
+   }
+  },
+  "3": {
+   "rx_byte": 121,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0x97b75092",
+    "dsram[63]": "0x8b529b4a",
+    "dsram[66]": "0x21636369",
+    "dsram[1000]": "0x5eb561a4",
+    "dsram[2047]": "0xea7b5bf5",
+    "isram[0]": "0x9a9a80fd",
+    "isram[63]": "0x795b929e",
+    "isram[66]": "0xa02f34a6",
+    "isram[1000]": "0x94b2b8fd",
+    "isram[2047]": "0x10c67fd9"
+   }
+  },
+  "4": {
+   "rx_byte": 120,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0x4da4f9fc",
+    "dsram[63]": "0x1a6916c7",
+    "dsram[66]": "0xb8a1abcd",
+    "dsram[1000]": "0x656412a9",
+    "dsram[2047]": "0x7a97c643",
+    "isram[0]": "0x27ac435a",
+    "isram[63]": "0x1710cf53",
+    "isram[66]": "0x11072231",
+    "isram[1000]": "0x0512bd13",
+    "isram[2047]": "0x66ceab36"
+   }
+  },
+  "5": {
+   "rx_byte": 130,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0xbde5c099",
+    "dsram[63]": "0x5bc8fbbc",
+    "dsram[66]": "0xcb91ce37",
+    "dsram[1000]": "0xb0c11fde",
+    "dsram[2047]": "0xf1446bea",
+    "isram[0]": "0xd76d4330",
+    "isram[63]": "0xbd69fe29",
+    "isram[66]": "0xa6eb8c9e",
+    "isram[1000]": "0xec1d7da0",
+    "isram[2047]": "0x87b0b125"
+   }
+  }
+ },
+ "checkpoints": {
+  "initial_boot_passed": true,
+  "gpio_active_at_assert": true,
+  "confirmed_gated_sleep": true
+ },
+ "injections": [
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 483,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "seed": 1
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 807,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 17,
+   "seed": 1
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 29,
+   "hits": [
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 15,
+   "seed": 1
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 443,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 2,
+   "seed": 1
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 114,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 16,
+   "seed": 1
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 58,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 12,
+   "seed": 1
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 31,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 3,
+   "seed": 1
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 665,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 14,
+   "seed": 1
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 351,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "core_clock_edges_during_reset": 0,
+   "seed": 1
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 371,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 9,
+   "core_clock_edges_during_reset": 0,
+   "seed": 1
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 1,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 9,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 7,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 5,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 2,
+    "wdata": 16896,
+    "pre": 555885361,
+    "observed": 555885361,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 6,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 5,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 6,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 8,
+    "wdata": 1677721600,
+    "pre": 559104561,
+    "observed": 559104561,
+    "result": "unchanged"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 7,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 6,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885361,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 5,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 13,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 0,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 16,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 6,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885361,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 11,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 3,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 1
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 257,
+   "hits": [
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "seed": 2
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 621,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 7,
+   "seed": 2
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 441,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "seed": 2
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 740,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 13,
+   "seed": 2
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 139,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "seed": 2
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 68,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 2,
+   "seed": 2
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 372,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 11,
+   "seed": 2
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 929,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 18,
+   "seed": 2
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 84,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "core_clock_edges_during_reset": 0,
+   "seed": 2
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 120,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 7,
+   "core_clock_edges_during_reset": 0,
+   "seed": 2
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 6,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 7,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 7,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 2,
+    "wdata": 16896,
+    "pre": 555885361,
+    "observed": 555885361,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 11,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 13,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 1683191158,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 11,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 1683191158,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 10,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683178033,
+    "result": "unchanged"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 16,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 5,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 8,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 4,
+    "wdata": 5439488,
+    "pre": 555893297,
+    "observed": 559104561,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 1,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 4,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 11,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 2
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 620,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "seed": 3
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 265,
+   "hits": [
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 8,
+   "seed": 3
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 734,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "seed": 3
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 562,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 6,
+   "seed": 3
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 59,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "seed": 3
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 133,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 2,
+   "seed": 3
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 687,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "seed": 3
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 163,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 3,
+   "seed": 3
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 154,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "core_clock_edges_during_reset": 0,
+   "seed": 3
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 137,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 14,
+   "core_clock_edges_during_reset": 0,
+   "seed": 3
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 17,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 5,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 0,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 11,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 8,
+    "wdata": 1677721600,
+    "pre": 559104561,
+    "observed": 559104561,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 9,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 8,
+    "wdata": 1677721600,
+    "pre": 559104561,
+    "observed": 559104561,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 5,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 10,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 1683191158,
+    "result": "unchanged"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 13,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 8,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 10,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 4,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 4,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 3,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 16,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 4,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 6,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 4,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885361,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 4,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 3
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 562,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 17,
+   "seed": 4
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 783,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 18,
+   "seed": 4
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 549,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "seed": 4
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 798,
+   "hits": [
+    "gpio_drive",
+    "uart_tx",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 5,
+   "seed": 4
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 67,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "seed": 4
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 6,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 10,
+   "seed": 4
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 819,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 8,
+   "seed": 4
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 168,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 13,
+   "seed": 4
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 44,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "core_clock_edges_during_reset": 0,
+   "seed": 4
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 172,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 18,
+   "core_clock_edges_during_reset": 0,
+   "seed": 4
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 7,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 11,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 0,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 11,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 1683191158,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 2,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 7,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 8,
+    "wdata": 1677721600,
+    "pre": 559104561,
+    "observed": 559104561,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 16,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 6,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 10,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 5,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 6,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 16,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885361,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 10,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 5,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 8,
+   "release_ns_in_cycle": 3,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 4
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 29,
+   "hits": [
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 16,
+   "seed": 5
+  },
+  {
+   "target": "rom_fetch",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 794,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 3,
+   "seed": 5
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 160,
+   "hits": [
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 14,
+   "seed": 5
+  },
+  {
+   "target": "uart_tx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 480,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 14,
+   "seed": 5
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 139,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "seed": 5
+  },
+  {
+   "target": "uart_rx",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_rx",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 15,
+   "seed": 5
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 286,
+   "hits": [
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "seed": 5
+  },
+  {
+   "target": "gpio_drive",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 888,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 5,
+   "release_ns_in_cycle": 7,
+   "seed": 5
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 36,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 13,
+   "core_clock_edges_during_reset": 0,
+   "seed": 5
+  },
+  {
+   "target": "wfi_sleep",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 316,
+   "hits": [
+    "gpio_drive",
+    "wfi_sleep"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 6,
+   "core_clock_edges_during_reset": 0,
+   "seed": 5
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 0,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 9,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 2273867126,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 1,
+   "hits": [
+    "dsram_full",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 3,
+   "release_ns_in_cycle": 7,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 4,
+    "wdata": 5439488,
+    "pre": 555893297,
+    "observed": 555893297,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "dsram_partial",
+    "gpio_drive",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 8,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 8,
+    "wdata": 1677721600,
+    "pre": 559104561,
+    "observed": 559104561,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 6,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 11,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_full",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 3,
+   "hits": [
+    "gpio_drive",
+    "isram_full",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 13,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 286397204,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "sub",
+   "occurrence": 6,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 2,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885348,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": false,
+   "class": "multi",
+   "occurrence": 2,
+   "hits": [
+    "gpio_drive",
+    "isram_partial",
+    "rom_fetch",
+    "uart_tx"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 2,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 4,
+    "wdata": 5439488,
+    "pre": 555893297,
+    "observed": 555893297,
+    "result": "unchanged"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 2,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 7,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "dsram",
+    "word": 65,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 0,
+   "hits": [
+    "dsram_full_committed"
+   ],
+   "assert_ns_in_cycle": 5,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 15,
+    "wdata": 286397204,
+    "pre": 2273867126,
+    "observed": 286397204,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 10,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 2,
+    "wdata": 16896,
+    "pre": 555885361,
+    "observed": 555893297,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "dsram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 4,
+   "hits": [
+    "dsram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 7,
+   "release_ns_in_cycle": 12,
+   "write": {
+    "sram": "dsram",
+    "word": 64,
+    "be": 3,
+    "wdata": 30070,
+    "pre": 1683178033,
+    "observed": 1683191158,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 1,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 4,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 13,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_full",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 1,
+   "hits": [
+    "isram_full_committed"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 4,
+   "release_ns_in_cycle": 2,
+   "write": {
+    "sram": "isram",
+    "word": 64,
+    "be": 15,
+    "wdata": 555885348,
+    "pre": 286397204,
+    "observed": 555885348,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "sub",
+   "occurrence": 11,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 3,
+   "held_rising_edges": 0,
+   "release_ns_in_cycle": 18,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 12,
+    "wdata": 2273837056,
+    "pre": 1683191158,
+    "observed": 2273867126,
+    "result": "applied"
+   },
+   "seed": 5
+  },
+  {
+   "target": "isram_partial",
+   "after_edge": true,
+   "class": "multi",
+   "occurrence": 6,
+   "hits": [
+    "isram_partial_committed"
+   ],
+   "assert_ns_in_cycle": 1,
+   "held_rising_edges": 6,
+   "release_ns_in_cycle": 15,
+   "write": {
+    "sram": "isram",
+    "word": 65,
+    "be": 1,
+    "wdata": 49,
+    "pre": 555885348,
+    "observed": 555885361,
+    "result": "applied"
+   },
+   "seed": 5
+  }
+ ],
+ "verdict": "pass",
+ "failure": null,
+ "first_fetch_word": 0,
+ "hit_counts": {
+  "rom_fetch": {
+   "sub": 38,
+   "multi": 36
+  },
+  "uart_tx": {
+   "sub": 32,
+   "multi": 31
+  },
+  "uart_rx": {
+   "sub": 6,
+   "multi": 6
+  },
+  "gpio_drive": {
+   "sub": 41,
+   "multi": 44
+  },
+  "wfi_sleep": {
+   "sub": 7,
+   "multi": 9
+  },
+  "dsram_full": {
+   "sub": 5,
+   "multi": 5
+  },
+  "dsram_partial": {
+   "sub": 5,
+   "multi": 5
+  },
+  "isram_full": {
+   "sub": 5,
+   "multi": 5
+  },
+  "isram_partial": {
+   "sub": 5,
+   "multi": 5
+  },
+  "dsram_full_committed": {
+   "sub": 5,
+   "multi": 5
+  },
+  "dsram_partial_committed": {
+   "sub": 5,
+   "multi": 5
+  },
+  "isram_full_committed": {
+   "sub": 5,
+   "multi": 5
+  },
+  "isram_partial_committed": {
+   "sub": 5,
+   "multi": 5
+  }
+ },
+ "write_results": {
+  "dsram_full": {
+   "unchanged": 10
+  },
+  "dsram_partial": {
+   "unchanged": 10
+  },
+  "isram_full": {
+   "unchanged": 10
+  },
+  "isram_partial": {
+   "unchanged": 10
+  },
+  "dsram_full_committed": {
+   "applied": 10
+  },
+  "dsram_partial_committed": {
+   "applied": 10
+  },
+  "isram_full_committed": {
+   "applied": 10
+  },
+  "isram_partial_committed": {
+   "applied": 10
+  }
+ }
+}

@@ -1,0 +1,36 @@
+make: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+RESET_SEEDS="1 2 3 4 5" RESET_NEG= RESET_REPORT=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/records/soc-reset/20261229T081240Z-262d6df/report.json \
+    make -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/cocotb.mk TESTDIR=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc TOPLEVEL=soc_top MODULE=test_reset VERILOG_SOURCES="/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/boot_rom.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_sram_i.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/uart.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/gpio.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_fabric.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/rst_sync.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/build/cve2/cve2_top.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_top.sv" PLUSARGS=+rom_hex=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/firmware/soc/reset.hex SIM_BUILD=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset/results.xml
+"make" -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/cocotb.mk /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset/results.xml
+make[2]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset/results.xml
+COCOTB_TEST_MODULES=test_reset COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         /home/ubuntu/.local/bin/vvp -M /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset/sim.vvp  +rom_hex=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/firmware/soc/reset.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798531961
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_reset.reset_during_operation (1/1)
+1178180.00ns INFO     cocotb.soc_top                     seed 1: 26 injections so far
+2371060.00ns INFO     cocotb.soc_top                     seed 2: 52 injections so far
+3555660.00ns INFO     cocotb.soc_top                     seed 3: 78 injections so far
+4750640.00ns INFO     cocotb.soc_top                     seed 4: 104 injections so far
+5921680.00ns INFO     cocotb.soc_top                     seed 5: 130 injections so far
+5921680.00ns INFO     cocotb.regression                  test_reset.reset_during_operation passed
+5921680.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                         ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *******************************************************************************************
+                                                         ** test_reset.reset_during_operation   PASS     5921680.00         276.99      21378.31  **
+                                                         *******************************************************************************************
+                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 5921680.00         277.01      21377.42  **
+                                                         *******************************************************************************************
+make[2]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+make: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'

@@ -1,0 +1,48 @@
+make[1]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/results.xml
+"make" -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/cocotb.mk /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/results.xml
+make[2]: Entering directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+/home/ubuntu/.local/bin/iverilog -o /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/sim.vvp -s soc_top -g2012 -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/cmds.f  /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/boot_rom.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_sram_i.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/uart.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/gpio.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_fabric.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/rst_sync.sv /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/build/cve2/cve2_top.v /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/soc_top.sv
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:93: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:96: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:93: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/obi_xbar.sv:96: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/rtl/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/results.xml
+COCOTB_TEST_MODULES=test_reset COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         /home/ubuntu/.local/bin/vvp -M /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/sim.vvp  +rom_hex=/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/firmware/soc/reset.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798532242
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_reset.reset_during_operation (1/1)
+ 37287.00ns WARNING  ..operation.reset_during_operation ASYNC-OUTPUT: gpio_oe_o = 11111111 after assertion, before the next rising edge
+                                                        Traceback (most recent call last):
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 407, in reset_during_operation
+                                                            await b.run_seed(seed, targets, negative, report)
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 369, in run_seed
+                                                            await self.inject(target, after_edge, klass, k, rng, byte, negative, report)
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 270, in inject
+                                                            self.check_safe("after assertion, before the next rising edge")
+                                                          File "/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/tests/soc/test_reset.py", line 226, in check_safe
+                                                            assert v.is_resolvable and int(v) == want, f"ASYNC-OUTPUT: {name} = {v} {when}"
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: ASYNC-OUTPUT: gpio_oe_o = 11111111 after assertion, before the next rising edge
+ 37287.00ns WARNING  cocotb.regression                  test_reset.reset_during_operation failed
+ 37287.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_reset.reset_during_operation   FAIL       37287.00           2.05      18174.07  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                   37287.00           2.06      18095.14  **
+                                                        *******************************************************************************************
+make[2]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification/sim_build/soc_reset_neg_outreset/results.xml] Error 1
+make[2]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'
+make[1]: *** [/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: Leaving directory '/home/ubuntu/GitHub/sky130-riscv-soc/.loom/worktrees/issue-352/verification'

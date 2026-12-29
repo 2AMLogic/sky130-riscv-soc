@@ -1,0 +1,42 @@
+{
+ "negative_control": "outreset",
+ "seeds_requested": [
+  1
+ ],
+ "seeds": {
+  "1": {
+   "rx_byte": 68,
+   "profile_cycles": {
+    "rom_fetch": 921,
+    "uart_tx": 800,
+    "uart_rx": 152,
+    "gpio_drive": 1005,
+    "wfi_sleep": 385,
+    "dsram_full": 4,
+    "dsram_partial": 12,
+    "isram_full": 4,
+    "isram_partial": 12
+   },
+   "canaries": {
+    "dsram[2]": "0x91b7584a",
+    "dsram[63]": "0xd8f16adf",
+    "dsram[66]": "0xcd613e30",
+    "dsram[1000]": "0xc386bbc4",
+    "dsram[2047]": "0x1027c4d1",
+    "isram[0]": "0x414c343c",
+    "isram[63]": "0x1e2feb89",
+    "isram[66]": "0x7ed4d57b",
+    "isram[1000]": "0xc2ce6f44",
+    "isram[2047]": "0x7311d8a3"
+   }
+  }
+ },
+ "checkpoints": {
+  "initial_boot_passed": true,
+  "gpio_active_at_assert": true
+ },
+ "injections": [],
+ "verdict": "fail",
+ "failure": "ASYNC-OUTPUT: gpio_oe_o = 11111111 after assertion, before the next rising edge",
+ "first_fetch_word": 0
+}

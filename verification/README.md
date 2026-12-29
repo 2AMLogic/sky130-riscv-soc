@@ -7,7 +7,7 @@ cold-start command a third party can run.
 | Path | Holds |
 | --- | --- |
 | `Makefile`, `cocotb.mk` | the single runner entry point (cocotb + Icarus Verilog) |
-| `tests/soc/` | SoC firmware tests (`make soc`): banner, UART echo, GPIO toggle/readback and timer interrupt on `firmware/soc/*.hex`; `make soc-negative` checks a perturbed golden transcript fails. The same four tests run on gate-level netlists (`make soc-gate`, below) |
+| `tests/soc/` | SoC firmware tests (`make soc`): banner, UART echo, GPIO toggle/readback and timer interrupt on `firmware/soc/*.hex`; `make soc-negative` checks a perturbed golden transcript fails. The same four tests run on gate-level netlists (`make soc-gate`, below). `test_reset.py` is separate: asynchronous reset during operation (`make soc-reset`, below) |
 | `tests/boot/` | SoC top boot test (`make boot`): CVE2 + fabric run `firmware/boot`; needs the converted core |
 | `tests/archtest/` | the riscv-arch-test (ACT4) suite on the SoC (`make archtest`): `test_archtest.py` is one cocotb test per selected ACT4 image, `soc_top_archtest.sv` the testbench top, `fv_request.json` the `klt functional-verification` request, `dut/` the SoC's ACT4 configuration (UDB config, linker script, RVMODEL macros, Sail model) and `selection.txt` the generated list of the selected tests and of every other candidate with the reason it is skipped. The images are built, not checked in (`scripts/build-archtest.sh`); needs the ACT4 toolchain |
 | `tests/<name>/` | one directory per testbench (DUT sources + cocotb module); `tests/xbar/` holds the fabric and reset-synchroniser tests, `tests/periph/` the GPIO, timer and peripheral-window decode tests |
@@ -15,6 +15,7 @@ cold-start command a third party can run.
 | `models/` | `sky130_sram_2kbyte_1rw1r_32x512_8_standin.v`, the Icarus-simulable stand-in `make soc-gate` uses in place of the pinned macro model; its header lists every difference |
 | `tools/compare_netlists.py` | compares two Yosys-written netlists module by module -- declaration text, the multiset of instances (cell type and pin-to-net connections), and their order -- so an instance-emission-order difference is not read as a circuit change (stdlib only)
 | `tools/prove_netlist_differences.py` | takes every module `compare_netlists.py` left `differs` to Yosys `equiv` against the Liberty cell functions: proven equivalent, or unproven and the run fails (needs Yosys)
+| `tools/reset_negative.py` | judges one `make soc-reset-negative` control: the simulation must fail, on the named assertion, after the checkpoints that make the failure meaningful |
 | `tools/lint_records.py` | linter for `records/` (stdlib only) |
 | `tools/check_sram_standin.py` | fails unless the SRAM stand-in differs from the pinned macro model (sha256 against `reuse.lock.json`) only in the ways its `ALLOWED_EDITS` list documents |
 | `tools/lint_rtl.sh` | Verilator lint over `../rtl/`; fails if that tree holds no sources |
@@ -41,6 +42,32 @@ Drive reset through `obi_bench.reset_dut` (or, for a `soc_top` DUT, build on
 `soc_top_bench.SocTop`) rather than reimplementing the sequence, and state the
 bus timing by referring to `tests/lib/obi_bench.py` instead of restating it, so
 there stays one copy to keep true.
+
+## Asynchronous reset during operation
+
+```
+make -C verification soc-reset                    # seeds 1 2 3 4 5, about 4 min
+make -C verification soc-reset RESET_SEEDS=3      # replay one seed
+make -C verification soc-reset-negative           # both negative controls, under a minute
+```
+
+Needs what `make soc` needs. The DUT is the unmodified RTL running
+`firmware/soc/reset.hex` (UART TX and RX, GPIO, SB/SH/SW to both SRAMs, WFI).
+For each seed, `rst_ni` is driven low between clock edges during ROM fetch,
+UART TX, UART RX, GPIO drive, gated WFI sleep and full and partial SRAM writes
+(before and after the SRAM takes them), each as a sub-cycle pulse and as a hold
+over several edges. A condition and pulse class with no hit fails the run. The
+checks are listed in `tests/soc/test_reset.py`. The JSON report (hit counts,
+canaries, write observations, verdict) is written to
+`sim_build/soc_reset/report.json` (`RESET_REPORT` to change it). Recorded runs
+are under `records/soc-reset/`.
+
+**Limits.** This is zero-delay RTL with behavioural SRAMs, so it covers logical
+behaviour only. It cannot establish physical torn-write behaviour, reset
+recovery/removal timing or metastability, and it says nothing about the macro
+build or a netlist. An `unchanged` result for a write still on the port means
+the RTL withdraws the request before the clock edge, not that a physical SRAM
+is safe against reset near that edge.
 
 ## Architecture tests (`riscv-arch-test`, ACT4)
 

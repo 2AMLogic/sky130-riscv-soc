@@ -1,0 +1,20 @@
+{
+ "commit": "262d6dfd523605e1cabf6d05fb3daa77162a6731",
+ "pdk_revision": "none: RTL simulation, no PDK file is read",
+ "tool_versions": {
+  "iverilog": "13.0",
+  "cocotb": "2.0.1",
+  "python": "3.12.3",
+  "sv2v": "v0.0.13",
+  "riscv64-unknown-elf-gcc": "16.1.0 (image check only)"
+ },
+ "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "command": "make -C verification soc-reset RESET_REPORT=$PWD/verification/records/soc-reset/20261229T081240Z-262d6df/report.json && make -C verification soc-reset-negative"
+}

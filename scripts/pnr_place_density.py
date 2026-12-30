@@ -59,7 +59,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pnr_common import REGIONS
+from pnr_common import REGIONS, region_of, yosys_module_bodies
 
 AV, A_SYN, A_INS, A_TAP, N_SYN, N_INS, N_TAP = range(7)
 KINDS = ("synthesized", "inserted", "tapcell")
@@ -191,32 +191,28 @@ INST_RE = re.compile(r"^\s+(\S+)\s+(\\\S+|\S+)\s*\(\n", re.MULTILINE)
 
 
 def read_netlist(path, top):
-    """Return (path -> module type for every module instance, instance paths, leaf cell types).
+    """Return module-instance paths and leaf-cell paths mapped to their types.
 
     A path is the hierarchical instance name with ``/`` separators, as the DEF
     writes it once its backslash escapes are removed.  The top module is ``""``.
     """
     mods = {}
-    text = Path(path).read_text()
-    for m in re.finditer(r"^module\s+(\\\S+|\S+?)\s*\(.*?\);\n(.*?)^endmodule", text,
-                        re.DOTALL | re.MULTILINE):
-        mods[m.group(1).lstrip("\\")] = [(c.lstrip("\\"), n.lstrip("\\"))
-                                         for c, n in INST_RE.findall(m.group(2))]
+    for module, body in yosys_module_bodies(path):
+        mods[module] = [(c.lstrip("\\"), n.lstrip("\\")) for c, n in INST_RE.findall(body)]
     if top not in mods:
         sys.exit(f"{path}: no module {top}")
-    path_type, insts, leaf_type, stack = {"": top}, set(), {}, [""]
+    path_type, leaf_type, stack = {"": top}, {}, [""]
     while stack:
         path = stack.pop()
         for cell, name in mods[path_type[path]]:
             child = f"{path}/{name}" if path else name
-            insts.add(child)
             if cell in mods:
                 if child not in path_type:
                     path_type[child] = cell
                     stack.append(child)
             else:
                 leaf_type[child] = cell
-    return path_type, insts, leaf_type
+    return path_type, leaf_type
 
 
 def module_label(module_type):
@@ -225,14 +221,6 @@ def module_label(module_type):
     if module_type.startswith("$paramod"):
         return module_type.split("\\")[1]
     return module_type
-
-
-def area_label(name):
-    best, best_len = "top", 0
-    for prefix, label in REGIONS.items():
-        if name.startswith(prefix) and len(prefix) > best_len:
-            best, best_len = label, len(prefix)
-    return best
 
 
 class Region:
@@ -395,7 +383,7 @@ def main(argv=None):
     missing_sites = sorted({r[0] for r in d["rows"] if r[0] not in height_of})
     if missing_sites:
         sys.exit(f"no SITE size in the LEF files for row site(s) {missing_sites}")
-    path_type, _insts, leaf_type = read_netlist(args.netlist, args.top)
+    path_type, leaf_type = read_netlist(args.netlist, args.top)
     rows = legal_rows(d["rows"], height_of, d["blockages"])
     spans_at_y = collections.defaultdict(list)
     for y, _h, spans in rows:
@@ -456,7 +444,7 @@ def main(argv=None):
         if not available:
             outside[kind] += 1
         for region in regions.values():
-            region.add_cell(kind, module, area_label(name), w, h, x, y, available)
+            region.add_cell(kind, module, region_of(name, REGIONS), w, h, x, y, available)
     in_def = {c[0] for c in d["components"]}
     removed = sum(1 for p in netlist_cells if p not in in_def)
 

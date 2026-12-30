@@ -22,6 +22,24 @@ REGIONS = collections.OrderedDict([
 ])
 
 
+def yosys_module_bodies(path):
+    """Yield (unescaped module name, body) pairs from a Yosys netlist."""
+    with open(path) as netlist:
+        text = netlist.read()
+    for m in re.finditer(r"^module\s+(\\\S+|\S+?)\s*\(.*?\);\n(.*?)^endmodule",
+                         text, re.S | re.M):
+        yield m.group(1).lstrip("\\"), m.group(2)
+
+
+def region_of(inst, regions):
+    """Return the label of the longest matching instance prefix, or top."""
+    best, best_len = "top", 0
+    for prefix, label in regions.items():
+        if inst.startswith(prefix) and len(prefix) > best_len:
+            best, best_len = label, len(prefix)
+    return best
+
+
 def lef_pins(path):
     """Macro ``SIZE`` and the signal pins of a macro LEF, as ``(w, h, pins)``.
 

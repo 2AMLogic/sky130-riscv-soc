@@ -27,30 +27,21 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pnr_common import FLIP_Y, REGIONS, lef_pins, margins
+from pnr_common import FLIP_Y, REGIONS, congestion_violations, lef_pins, margins
 
 OUT_PINS = {"Y", "X", "Q", "Q_N", "HI", "LO"}
 MACRO_OUT_PINS = {"dout0", "dout1"}
 
 
 def parse_report(path):
-    pat = (r"\s*(\w+) congestion\s+srcs: (.*?)\n"
-           r"\s+comment: capacity:(\d+) usage:(\d+) "
-           r"congestion:(\d+)\s+bbox = \(([\d.]+), ([\d.]+)\) - \(([\d.]+), ([\d.]+)\)")
     rows = []
-    with open(path) as report:
-        records = re.split(r"^[ \t]*violation type:", report.read(), flags=re.MULTILINE)
-    # The first part is the preamble. Each declaration must supply its own bbox.
-    for number, record in enumerate(records[1:], start=1):
-        m = re.match(pat, record, re.DOTALL)
-        if m is None:
-            sys.exit(f"{path}: invalid violation record {number} (expected srcs, congestion details and bbox)")
-        d, srcs, cap, use, cong, x1, y1, x2, y2 = m.groups()
+    for v in congestion_violations(path):
+        x1, y1, x2, y2 = v["bbox"]
         rows.append({
-            "dir": "horizontal" if d.startswith("H") else "vertical",
-            "nets": [s[4:] for s in srcs.split()],
-            "capacity": int(cap), "usage": int(use), "overflow": int(cong),
-            "x1": float(x1), "y1": float(y1), "x2": float(x2), "y2": float(y2),
+            "dir": "horizontal" if v["direction"].startswith("H") else "vertical",
+            "nets": [s[4:] for s in v["srcs"]],
+            "capacity": v["capacity"], "usage": v["usage"], "overflow": v["overflow"],
+            "x1": x1, "y1": y1, "x2": x2, "y2": y2,
         })
     return rows
 

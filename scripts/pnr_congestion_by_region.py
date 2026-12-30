@@ -3,8 +3,10 @@
 
     python3 -I scripts/pnr_congestion_by_region.py REQUEST.json MACRO.lef CONG.rpt [MAX_REGIONS]
 
-CONG.rpt is the file written by `global_route -congestion_report_file`.  Each
-violation is assigned to the macro footprint its g-cell centre lies in
+CONG.rpt is the file written by `global_route -congestion_report_file`.  A
+violation record missing its srcs, congestion details or bbox ends the run with
+a diagnostic and no summary (the reader is shared with pnr_gap_overflow.py).
+Each violation is assigned to the macro footprint its g-cell centre lies in
 ("inside"), to the free space between/around the macros of a column
 ("channel/edge", within 20 um of the column's x extent), or to the space
 outside the columns ("open").  The sum of the reported congestion and the
@@ -30,7 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pnr_common import margins
+from pnr_common import congestion_violations, margins
 
 
 def main(req, lef, rpt, max_regions=None):
@@ -63,27 +65,25 @@ def main(req, lef, rpt, max_regions=None):
 
     n, tot, cap0 = collections.Counter(), collections.Counter(), collections.Counter()
     regions = []
-    pat = (r"violation type: (\w+) congestion.*?capacity:(\d+) usage:(\d+) congestion:(\d+)"
-           r"\s+bbox = \(([\d.]+), ([\d.]+)\) - \(([\d.]+), ([\d.]+)\)")
-    for m in re.finditer(pat, open(rpt).read(), re.S):
-        d, cap, use, cong, x1, y1, x2, y2 = m.groups()
-        x1, y1, x2, y2 = map(float, (x1, y1, x2, y2))
+    for v in congestion_violations(rpt):
+        d, cap, cong = v["direction"], v["capacity"], v["overflow"]
+        x1, y1, x2, y2 = v["bbox"]
         x, y = (x1 + x2) / 2, (y1 + y2) / 2
         footprint = footprint_at(x, y)
         if max_regions is None:
             k = (d, table_bin(x, footprint))
             n[k] += 1
-            tot[k] += int(cong)
-            cap0[k] += cap == "0"
+            tot[k] += cong
+            cap0[k] += cap == 0
             continue
         instance, kind = attribution(x, y, footprint)
         regions.append({
             "direction": d.lower(),
             "layer": None,
             "bbox_um": [x1, y1, x2, y2],
-            "capacity": int(cap),
-            "usage": int(use),
-            "overflow": int(cong),
+            "capacity": cap,
+            "usage": v["usage"],
+            "overflow": cong,
             "macro": instance,
             "where": kind,
         })

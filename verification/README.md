@@ -190,7 +190,7 @@ relative to the repository root:
 | --- | --- | --- |
 | `lint` | `apt-get install -y verilator iverilog` | Verilator for RTL lint; Icarus because the CVE2 convert smoke test elaborates with it |
 | `lint` | `verification/tools/lint_records.py`, `verification/tools/tests/test_lint_records.py` | the record linter over `records/`, and its good/bad fixture test |
-| `lint` | `verification/tools/tests/test_pnr_congestion_by_region.py` | table binning and JSON macro attribution for a GCell in a wide keep-out |
+| `lint` | `verification/tools/tests/test_pnr_congestion_by_region.py` | table binning and JSON macro attribution for a GCell in a wide keep-out; an empty report and rejection of an incomplete violation record |
 | `lint` | `verification/tools/tests/test_pnr_gap_overflow.py` | gap tabulation from a saved congestion report: edge classes, pin sides, net kinds, and the recorded totals of the committed baseline report |
 | `lint` | `verification/tools/tests/test_pnr_place_density.py` | per-bin standard-cell fill of a placed DEF on a fixture: the available area after a placement blockage, clipping at bin and region edges, cell kinds against the netlist and the DEF flags, module attribution, and the refusal of an unparsed DEF |
 | `lint` | `verification/tools/tests/test_pnr_detailed_route_trace.py` | the detailed-route trace of a route-stage log on a fixture: completed and interrupted iterations, the per-iteration type and layer breakdown into JSON and CSV, and the refusal of a `Viol/Layer` table that does not sum to its `DRT-0199` count |

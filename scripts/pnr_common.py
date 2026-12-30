@@ -6,6 +6,7 @@ leaves the script's directory off ``sys.path``, so each script inserts
 """
 import collections
 import re
+import sys
 
 # Orientations that swap a macro's N and S sides (only N/S matter for vertical gaps).
 FLIP_Y = {"MX", "R180"}
@@ -53,3 +54,31 @@ def margins(m):
         sides = {s: v for s in out} if isinstance(v, (int, float)) else v
         out = {s: max(base, float(sides.get(s, 0))) for s, base in out.items()}
     return out
+
+
+def congestion_violations(path):
+    """Violations of a ``global_route -congestion_report_file``, in file order.
+
+    Each is a dict with ``direction`` (as spelled in the report), ``srcs``,
+    ``capacity``, ``usage``, ``overflow`` and ``bbox`` (x1, y1, x2, y2).  Every
+    declared violation must supply all of these itself; otherwise the script
+    exits naming the file and the record, before the caller prints anything.
+    A report without violations gives an empty list."""
+    pat = (r"\s*(\w+) congestion\s+srcs: (.*?)\n"
+           r"\s+comment: capacity:(\d+) usage:(\d+) "
+           r"congestion:(\d+)\s+bbox = \(([\d.]+), ([\d.]+)\) - \(([\d.]+), ([\d.]+)\)")
+    with open(path) as report:
+        records = re.split(r"^[ \t]*violation type:", report.read(), flags=re.MULTILINE)
+    rows = []
+    # The first part is the preamble. Each declaration must supply its own bbox.
+    for number, record in enumerate(records[1:], start=1):
+        m = re.match(pat, record, re.DOTALL)
+        if m is None:
+            sys.exit(f"{path}: invalid violation record {number} (expected srcs, congestion details and bbox)")
+        direction, srcs, cap, use, cong, *bbox = m.groups()
+        rows.append({
+            "direction": direction, "srcs": srcs.split(),
+            "capacity": int(cap), "usage": int(use), "overflow": int(cong),
+            "bbox": tuple(map(float, bbox)),
+        })
+    return rows

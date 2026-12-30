@@ -11,6 +11,11 @@ Maintained by the Loom Guide role.
 
 ### 2026-12-29
 
+- **PR #358**: chore(loom): resync installed Loom to v0.20.203
+- **Issue #352** (closed): Test asynchronous rst_ni assertion during operation, including clock-gated sleep and SRAM writes
+- **PR #356**: Test asynchronous rst_ni assertion during operation (#352)
+- **Issue #69** (closed): T1 item 8 (characterization), first landing: per-row report skeleton with every unproduced figure marked not_measured
+- **PR #354**: T1 item 8, first landing: characterization report skeleton and row check
 - **PR #351**: chore(loom): resync installed Loom to v0.20.200
 - **PR #350**: chore(loom): resync installed Loom to v0.20.199
 

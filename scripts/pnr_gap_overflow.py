@@ -27,7 +27,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pnr_common import FLIP_Y, REGIONS, congestion_violations, lef_pins, margins
+from pnr_common import (
+    FLIP_Y, REGIONS, congestion_violations, lef_pins, margins, region_of, yosys_module_bodies,
+)
 
 OUT_PINS = {"Y", "X", "Q", "Q_N", "HI", "LO"}
 MACRO_OUT_PINS = {"dout0", "dout1"}
@@ -103,16 +105,11 @@ def expand(conn, widths):
 def netlist_regions(netlist, regions):
     """Return flat net name -> (driver region, load region) using the prefix
     table ``regions`` (longest prefix wins)."""
-    text = open(netlist).read()
-    mods = {}
-    for m in re.finditer(r"^module\s+(\\\S+|\S+?)\s*\(.*?\);\n(.*?)^endmodule",
-                         text, re.S | re.M):
-        mods[m.group(1).lstrip("\\")] = m.group(2)
     pin_re = re.compile(r"\.(\w+)\((.*?)\)\s*,?\n", re.S)
     inst_re = re.compile(r"^\s+(\S+)\s+(\\\S+|\S+)\s*\(\n(.*?)^\s*\);", re.S | re.M)
     assign_re = re.compile(r"^\s+assign\s+(.*?)\s*=\s*(.*?);\s*$", re.M)
     parsed = {}
-    for name, body in mods.items():
+    for name, body in yosys_module_bodies(netlist):
         widths = {m.group(3).lstrip("\\"): (int(m.group(1)), int(m.group(2))) for m in re.finditer(
             r"^\s+(?:wire|input|output|inout)\s+\[(\d+):(\d+)\]\s+"
             r"(\\[^\s]+|[A-Za-z_]\w*)\s*;", body, re.M)}
@@ -127,13 +124,6 @@ def netlist_regions(netlist, regions):
                      for pm in pin_re.finditer(m.group(3))]
             insts.append((m.group(1).lstrip("\\"), m.group(2).lstrip("\\"), conns))
         parsed[name] = {"widths": widths, "assignments": assignments, "insts": insts}
-
-    def region_of(inst):
-        best, best_len = "top", 0
-        for prefix, label in regions.items():
-            if inst.startswith(prefix) and len(prefix) > best_len:
-                best, best_len = label, len(prefix)
-        return best
 
     # Assignments and port connections join names for the same electrical net.
     # Scope each name to its instance so repeated instances stay independent.
@@ -165,7 +155,7 @@ def netlist_regions(netlist, regions):
                         connect(child_prefix + bit, prefix + net)
                 walk(cell, child_prefix)
             else:
-                region = region_of(ipath)
+                region = region_of(ipath, regions)
                 for pin, nets in conns:
                     is_out = pin in OUT_PINS or (cell.startswith("sky130_sram")
                                                  and pin in MACRO_OUT_PINS)

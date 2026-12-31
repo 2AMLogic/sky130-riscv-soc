@@ -9,6 +9,14 @@ Maintained by the Loom Guide role.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-30
+
+- **Issue #357** (closed): Share Yosys hierarchy lookup for gap overflow and placement density
+- **PR #361**: Share Yosys hierarchy lookup for gap overflow and placement density
+- **Issue #343** (closed): Share one OpenROAD congestion-report parser across the region and gap tools
+- **PR #360**: Share one strict congestion-report parser across the region and gap tools
+- **PR #359**: docs: Guide document maintenance update
+
 ### 2026-12-29
 
 - **PR #358**: chore(loom): resync installed Loom to v0.20.203
